@@ -326,7 +326,7 @@ function Proof() {
               key={`${card.client}-${card.title}`}
               className="rounded-lg border border-white/10 bg-[var(--panel)] p-6"
             >
-              <div className="flex items-start justify-between gap-4">
+              <div className="flex flex-col items-start justify-between gap-4 sm:flex-row">
                 <div>
                   <p className="font-mono text-xs uppercase tracking-[0.2em] text-[var(--signal)]">
                     {card.client}
