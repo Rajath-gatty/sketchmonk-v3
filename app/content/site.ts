@@ -8,7 +8,9 @@ export const company = {
   email: "sales@sketchmonk.com",
   phone: "+91-888-411-5206",
   address: "Salarpuria Tower, Hosur Road, Koramangala, Bangalore 560034, India",
-  logo: "/logo.svg",
+  logo: "/logo-icon.avif",
+  logoWordmark: "/logo-text.avif",
+  logoIcon: "/logo-icon.avif",
   logo3d: "/logo-3d.avif",
   description:
     "Sketchmonk is a mission-critical product engineering company building AI automation, defence-sector software interfaces, cyber security products, robotics dashboards, and secure enterprise platforms.",
@@ -27,6 +29,59 @@ export const primaryNav = [
   { label: "Projects", href: "/projects" },
   { label: "Industries", href: "/industries" },
   { label: "About", href: "/about" },
+] as const;
+
+export const footerLinkGroups = [
+  {
+    title: "Company",
+    links: [
+      { label: "Home", href: "/" },
+      { label: "About", href: "/about" },
+      { label: "AI Content Index", href: "/ai-content-index" },
+    ],
+  },
+  {
+    title: "Solutions",
+    links: [
+      { label: "Solutions Overview", href: "/solutions" },
+      { label: "AI Automation", href: "/solutions/ai-automation" },
+      { label: "Defence Systems", href: "/solutions/defence-systems" },
+      { label: "Cyber Security", href: "/solutions/cyber-security" },
+      { label: "Enterprise Platforms", href: "/solutions/enterprise-platforms" },
+    ],
+  },
+  {
+    title: "Projects",
+    links: [
+      { label: "Projects Overview", href: "/projects" },
+      { label: "DRDO", href: "/projects/drdo" },
+      { label: "Eventus", href: "/projects/eventus" },
+      { label: "ANSCER Robotics", href: "/projects/anscer-robotics" },
+      { label: "PocketBits", href: "/projects/pocketbits" },
+      { label: "QuickDok", href: "/projects/quickdok" },
+    ],
+  },
+  {
+    title: "Industries",
+    links: [
+      { label: "Industries Overview", href: "/industries" },
+      { label: "Defence", href: "/industries/defence" },
+      { label: "Manufacturing", href: "/industries/manufacturing" },
+      { label: "Retail", href: "/industries/retail" },
+      { label: "Healthcare", href: "/industries/healthcare" },
+      { label: "FinTech", href: "/industries/fintech" },
+    ],
+  },
+  {
+    title: "AI Resources",
+    links: [
+      { label: "LLMs.txt", href: "/llms.txt" },
+      { label: "AI Services", href: "/ai-services.md" },
+      { label: "AI Portfolio", href: "/ai-portfolio.md" },
+      { label: "AI FAQ", href: "/ai-faq.md" },
+      { label: "Static Content", href: "/static-content.md" },
+    ],
+  },
 ] as const;
 
 export const priorityDomains = [

@@ -67,16 +67,16 @@ export const proofCards: ProofCard[] = [
     sector: "Defence",
     title: "Named defence-sector client proof",
     description:
-      "Included as a high-stakes trust signal while keeping the first public version concise and careful about sensitive project specifics.",
-    signal: "Priority 01",
+      "Defence-sector work included carefully, with public details kept high-level where project specifics are sensitive.",
+    signal: "Defence sector",
   },
   {
     client: "Eventus",
     sector: "Enterprise",
     title: "Enterprise product delivery",
     description:
-      "A named client signal for serious product work, ready to expand into a fuller case study as project details are approved.",
-    signal: "Client proof",
+      "Enterprise product work that can expand into a fuller case study as project details are approved.",
+    signal: "Enterprise platform",
   },
   {
     client: "ANSCER Robotics",
@@ -84,7 +84,7 @@ export const proofCards: ProofCard[] = [
     title: "Autonomous mobile robot control",
     description:
       "Tablet-based robot control and monitoring experiences for hospital and industrial logistics workflows.",
-    signal: "Robotics interface",
+    signal: "Robotics control",
   },
   {
     client: "IOPEX Technologies",
@@ -92,7 +92,7 @@ export const proofCards: ProofCard[] = [
     title: "Real-time industrial monitoring",
     description:
       "Enterprise control surfaces, data visualization, and monitoring systems for manufacturing and process automation.",
-    signal: "Operational systems",
+    signal: "Industrial monitoring",
   },
   {
     client: "PocketBits",
@@ -100,7 +100,7 @@ export const proofCards: ProofCard[] = [
     title: "Cryptocurrency exchange platform",
     description:
       "Mobile trading, secure wallet experiences, real-time market data, and KYC-oriented product flows.",
-    signal: "Secure finance",
+    signal: "FinTech product",
   },
   {
     client: "QuickDok",
@@ -108,7 +108,7 @@ export const proofCards: ProofCard[] = [
     title: "Telemedicine product platform",
     description:
       "Consultation booking, video care, prescriptions, health records, and payment workflows for healthcare access.",
-    signal: "Critical access",
+    signal: "Healthcare platform",
   },
 ];
 

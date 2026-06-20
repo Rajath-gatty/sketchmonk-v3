@@ -15,7 +15,7 @@ export const industries: Industry[] = [
   {
     slug: "defence",
     title: "Defence and public-sector systems",
-    eyebrow: "Priority domain",
+    eyebrow: "High-stakes domain",
     description:
       "Mission-critical software interfaces, dashboards, robotics control surfaces, and secure workflows for high-stakes teams.",
     metadataTitle: "Defence Technology Software Partner | Sketchmonk",

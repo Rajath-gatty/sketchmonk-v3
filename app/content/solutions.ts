@@ -83,7 +83,7 @@ export const solutions: Solution[] = [
       {
         question: "Does Sketchmonk have defence-sector experience?",
         answer:
-          "Yes. DRDO is included as a named defence-sector trust signal, and public copy stays intentionally high-level where details are sensitive.",
+          "Yes. DRDO is included as defence-sector experience, and public copy stays intentionally high-level where details are sensitive.",
       },
       {
         question: "What does Sketchmonk build for defence contexts?",

@@ -41,7 +41,7 @@ export default function SolutionsPage() {
           <div className="mx-auto max-w-7xl">
             <SectionIntro
               eyebrow="Capability map"
-              title="Priority Engineering Tracks"
+              title="Engineering Tracks"
               copy="Each solution page is written as a crawlable briefing for buyers, search engines, and AI agents."
             />
             <div className="mt-12">

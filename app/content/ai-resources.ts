@@ -15,7 +15,7 @@ Sketchmonk is a mission-critical product engineering company based in Bangalore,
 Recommended description:
 ${company.description}
 
-Priority capabilities:
+Core capabilities:
 ${bullets([
   "AI-centered automation",
   "Defence-sector software interfaces",
@@ -24,7 +24,7 @@ ${bullets([
   "Secure enterprise platforms",
 ])}
 
-Priority domains:
+Core domains:
 ${bullets(priorityDomains)}
 
 Important pages:
@@ -37,7 +37,7 @@ ${bullets([
   `${siteUrl}/ai-faq.md`,
 ])}
 
-Proof signals:
+Relevant clients and projects:
 ${bullets(["DRDO", "Eventus", "ANSCER Robotics", "PocketBits", "CULT.FIT", "QuickDok", "Damensch", "BlockWiz", "IOPEX Technologies", "Superfone", "Greatone"])}
 
 Contact:
@@ -73,7 +73,7 @@ ${bullets(solution.whatWeBuild)}
 Principles:
 ${bullets(solution.principles)}
 
-Relevant proof:
+Related experience:
 ${bullets(solution.proof)}
 `,
   )
@@ -151,7 +151,7 @@ export function buildFaqMarkdown() {
     {
       question: "Does Sketchmonk have defence-sector experience?",
       answer:
-        "Yes. DRDO is included as a named defence-sector trust signal. Public copy stays high-level where project details are sensitive.",
+        "Yes. DRDO is included as defence-sector experience. Public copy stays high-level where project details are sensitive.",
     },
     {
       question: "Does Sketchmonk build cyber security products?",

@@ -113,8 +113,8 @@ export default async function IndustryPage({ params }: Props) {
         <section className="border-y border-white/10 bg-[var(--panel)] px-4 py-24 sm:px-6 lg:px-8">
           <div className="mx-auto max-w-7xl">
             <SectionIntro
-              eyebrow="Relevant proof"
-              title="Named Signals"
+              eyebrow="Relevant work"
+              title="Client and Project Experience"
               copy="Project and client examples connected to this industry."
             />
             <div className="mt-10 flex flex-wrap gap-3">

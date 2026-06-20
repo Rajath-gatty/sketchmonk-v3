@@ -48,6 +48,7 @@ export default function RootLayout({
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
     >
       <head>
+        <meta name="theme-color" content="#6843e6" />
         <link rel="alternate" type="text/plain" href="/llms.txt" />
         <link rel="alternate" type="text/markdown" href="/static-content.md" />
         <link rel="alternate" type="text/markdown" href="/ai-services.md" />

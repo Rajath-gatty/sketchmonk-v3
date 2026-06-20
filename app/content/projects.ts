@@ -15,10 +15,10 @@ export const projects: Project[] = [
   {
     slug: "drdo",
     client: "DRDO",
-    title: "Defence-sector product engineering signal",
+    title: "Defence-sector product engineering",
     sector: "Defence",
     summary:
-      "DRDO is included as a named defence-sector trust signal for Sketchmonk's high-stakes product engineering experience.",
+      "DRDO reflects Sketchmonk's experience with high-stakes product engineering in defence-sector contexts.",
     challenge:
       "Public copy stays intentionally high-level and focuses on capability in mission-critical product design, secure interfaces, and operational software.",
     contribution: [
@@ -36,7 +36,7 @@ export const projects: Project[] = [
     title: "Enterprise product delivery",
     sector: "Enterprise",
     summary:
-      "Eventus is a named client signal for serious enterprise product delivery and scalable product workflows.",
+      "Eventus reflects Sketchmonk's enterprise product delivery experience across scalable workflows and production-ready product systems.",
     challenge:
       "Enterprise product teams need clarity across users, workflows, integrations, and delivery milestones.",
     contribution: [

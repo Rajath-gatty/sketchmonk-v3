@@ -36,7 +36,7 @@ export default function ProjectsPage() {
         <PageHero
           eyebrow="Proof"
           title="Proof across defence, robotics, fintech, healthcare, retail, and automation."
-          copy="Named project and client signals that show Sketchmonk's range across high-stakes and enterprise product engineering."
+          copy="Selected client work that shows Sketchmonk's range across high-stakes and enterprise product engineering."
         />
         <section className="px-4 py-24 sm:px-6 lg:px-8">
           <div className="mx-auto max-w-7xl">
@@ -60,7 +60,7 @@ export default function ProjectsPage() {
         <section className="border-y border-white/10 bg-[var(--panel)] px-4 py-24 sm:px-6 lg:px-8">
           <div className="mx-auto max-w-7xl">
             <SectionIntro
-              eyebrow="More signals"
+              eyebrow="More work"
               title="Supporting Portfolio"
               copy="Additional work across commerce, blockchain, industrial automation, communications, and SaaS."
             />

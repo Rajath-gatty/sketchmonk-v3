@@ -35,13 +35,13 @@ export default function IndustriesPage() {
         <PageHero
           eyebrow="Industries"
           title="Product engineering for operational domains."
-          copy="Sketchmonk prioritizes defence, cyber security, AI automation, robotics, and industrial systems while supporting proven work across commerce, healthcare, FinTech, and SaaS."
+          copy="Sketchmonk builds for defence, cyber security, AI automation, robotics, and industrial systems while supporting proven work across commerce, healthcare, FinTech, and SaaS."
         />
         <section className="px-4 py-24 sm:px-6 lg:px-8">
           <div className="mx-auto grid max-w-7xl gap-12 lg:grid-cols-2">
             <div>
               <p className="font-mono text-xs uppercase tracking-[0.22em] text-[var(--signal)]">
-                Priority domains
+                High-stakes domains
               </p>
               <div className="mt-5 grid gap-4">
                 {priorityDomains.map((domain) => (
@@ -56,7 +56,7 @@ export default function IndustriesPage() {
             </div>
             <div>
               <p className="font-mono text-xs uppercase tracking-[0.22em] text-zinc-500">
-                Secondary domains
+                Enterprise domains
               </p>
               <div className="mt-5 grid gap-4 sm:grid-cols-2">
                 {secondaryDomains.map((domain) => (

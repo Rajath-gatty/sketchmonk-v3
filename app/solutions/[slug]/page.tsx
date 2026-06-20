@@ -134,9 +134,9 @@ export default async function SolutionPage({ params }: Props) {
         <section className="px-4 py-24 sm:px-6 lg:px-8">
           <div className="mx-auto max-w-7xl">
             <SectionIntro
-              eyebrow="Proof signals"
+              eyebrow="Relevant work"
               title="Relevant Experience"
-              copy="Named signals connected to this capability area."
+              copy="Client and project experience connected to this capability area."
             />
             <div className="mt-10 flex flex-wrap gap-3">
               {solution.proof.map((item) => (

@@ -146,7 +146,7 @@ export function RelatedLinks({
 export function FinalCta() {
   return (
     <section className="px-4 py-20 sm:px-6 lg:px-8">
-      <div className="mx-auto max-w-7xl border border-[var(--signal)]/30 bg-[rgba(223,241,64,0.06)] p-8 sm:p-10 lg:p-14">
+      <div className="mx-auto max-w-7xl border border-[var(--signal)]/30 bg-[var(--signal-soft)] p-8 sm:p-10 lg:p-14">
         <p className="font-mono text-xs font-semibold uppercase tracking-[0.28em] text-[var(--signal)]">
           Strategic consultation
         </p>
@@ -162,7 +162,7 @@ export function FinalCta() {
           </div>
           <a
             href={`mailto:${company.email}?subject=Strategic%20consultation`}
-            className="border border-[var(--signal)] bg-[var(--signal)] px-6 py-4 text-center text-sm font-semibold uppercase tracking-[0.18em] text-black transition hover:bg-transparent hover:text-[var(--signal)]"
+            className="border border-[var(--signal)] bg-[var(--signal)] px-6 py-4 text-center text-sm font-semibold uppercase tracking-[0.18em] text-white transition hover:bg-transparent hover:text-[var(--signal)]"
           >
             Book a strategic consultation
           </a>
