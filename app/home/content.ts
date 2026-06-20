@@ -1,3 +1,11 @@
+export {
+  metrics,
+  priorityDomains,
+  secondaryDomains,
+  testimonials,
+  trustLogos,
+} from "../content/site";
+
 export type Metric = {
   value: string;
   label: string;
@@ -26,25 +34,6 @@ export type Testimonial = {
 
 export const navItems = ["Work", "Capabilities", "AI Automation", "Industries", "Testimonials"];
 
-export const trustLogos = [
-  "DRDO",
-  "Eventus",
-  "CULT.FIT",
-  "ANSCER Robotics",
-  "PocketBits",
-  "Damensch",
-  "BlockWiz",
-  "QuickDok",
-];
-
-export const metrics: Metric[] = [
-  { value: "13+", label: "years building digital products" },
-  { value: "300+", label: "clients served globally" },
-  { value: "25+", label: "product, design, and engineering specialists" },
-  { value: "4.8/5", label: "average client satisfaction" },
-  { value: "60%", label: "repeat business" },
-];
-
 export const capabilities: Capability[] = [
   {
     eyebrow: "Defence",
@@ -71,10 +60,6 @@ export const capabilities: Capability[] = [
       "Robotics dashboards, real-time monitoring surfaces, and operator experiences for complex physical and industrial systems.",
   },
 ];
-
-export const priorityDomains = ["Defence", "Cyber security", "Artificial intelligence", "Robotics and automation"];
-
-export const secondaryDomains = ["Manufacturing", "Consumer retail", "Fintech", "Healthcare", "E-commerce", "SaaS"];
 
 export const proofCards: ProofCard[] = [
   {
@@ -134,36 +119,6 @@ export const automationItems = [
   "Process automation",
   "Operational reporting",
   "Enterprise integrations",
-];
-
-export const testimonials: Testimonial[] = [
-  {
-    quote: "Joined them as a client, ended up as a friend.",
-    person: "Mohit Ahuja",
-    role: "Marketing Director, Cultsport",
-    label: "Long-term trust",
-  },
-  {
-    quote:
-      "SketchMonk surpassed all expectations. Their creativity is unparalleled and their attention to detail impeccable.",
-    person: "Rishabh Java",
-    role: "getpaisa.co",
-    label: "Product quality",
-  },
-  {
-    quote:
-      "They created something that I had in mind exactly, perhaps even better. Their experience helped fine tune the product.",
-    person: "Sanu Kurien",
-    role: "Plasma",
-    label: "Product clarity",
-  },
-  {
-    quote:
-      "It has been 2 years working with Fazil and team. Very professional, easy to work with and very responsive.",
-    person: "Rupal Gupta",
-    role: "Operations Manager, Intellero",
-    label: "Partnership",
-  },
 ];
 
 export const engagementSteps = [

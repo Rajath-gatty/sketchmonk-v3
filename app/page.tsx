@@ -3,13 +3,13 @@ import {
   capabilities,
   engagementSteps,
   metrics,
-  navItems,
   priorityDomains,
   proofCards,
   secondaryDomains,
   testimonials,
   trustLogos,
 } from "./home/content";
+import { SiteFooter, SiteNav } from "./components/site-chrome";
 
 export default function Home() {
   return (
@@ -24,39 +24,8 @@ export default function Home() {
       <Testimonials />
       <Engagement />
       <FinalCta />
+      <SiteFooter />
     </main>
-  );
-}
-
-function SiteNav() {
-  return (
-    <header className="fixed inset-x-0 top-0 z-50 border-b border-white/10 bg-[#030405]/80 backdrop-blur-xl">
-      <nav className="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
-        <a
-          href="#top"
-          className="font-mono text-sm uppercase tracking-[0.24em] text-white"
-        >
-          Sketchmonk
-        </a>
-        <div className="hidden items-center gap-7 text-sm text-zinc-300 lg:flex">
-          {navItems.map((item) => (
-            <a
-              key={item}
-              href={`#${item.toLowerCase().replaceAll(" ", "-")}`}
-              className="transition hover:text-white"
-            >
-              {item}
-            </a>
-          ))}
-        </div>
-        <a
-          href="#contact"
-          className="border border-[var(--signal)] px-4 py-2 text-xs font-semibold uppercase tracking-[0.18em] text-[var(--signal)] transition hover:bg-[var(--signal)] hover:text-black"
-        >
-          Book Consultation
-        </a>
-      </nav>
-    </header>
   );
 }
 

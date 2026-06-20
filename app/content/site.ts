@@ -1,0 +1,117 @@
+export const siteUrl = "https://sketchmonk.com";
+
+export const company = {
+  name: "Sketchmonk",
+  legalName: "SketchMonk",
+  founded: "2011",
+  location: "Bangalore, Karnataka, India",
+  email: "sales@sketchmonk.com",
+  phone: "+91-888-411-5206",
+  address: "Salarpuria Tower, Hosur Road, Koramangala, Bangalore 560034, India",
+  logo: "/logo.svg",
+  logo3d: "/logo-3d.avif",
+  description:
+    "Sketchmonk is a mission-critical product engineering company building AI automation, defence-sector software interfaces, cyber security products, robotics dashboards, and secure enterprise platforms.",
+};
+
+export const metrics = [
+  { value: "13+", label: "years building digital products" },
+  { value: "300+", label: "clients served globally" },
+  { value: "25+", label: "product, design, and engineering specialists" },
+  { value: "4.8/5", label: "average client satisfaction" },
+  { value: "60%", label: "repeat business" },
+] as const;
+
+export const primaryNav = [
+  { label: "Solutions", href: "/solutions" },
+  { label: "Projects", href: "/projects" },
+  { label: "Industries", href: "/industries" },
+  { label: "About", href: "/about" },
+] as const;
+
+export const priorityDomains = [
+  "Defence",
+  "Cyber security",
+  "AI automation",
+  "Robotics and industrial automation",
+] as const;
+
+export const secondaryDomains = [
+  "Manufacturing",
+  "Retail and commerce",
+  "FinTech",
+  "Healthcare",
+  "Fitness and wellness",
+  "SaaS",
+] as const;
+
+export const trustLogos = [
+  "DRDO",
+  "Eventus",
+  "CULT.FIT",
+  "ANSCER Robotics",
+  "PocketBits",
+  "Damensch",
+  "BlockWiz",
+  "QuickDok",
+] as const;
+
+export const testimonials = [
+  {
+    quote: "Joined them as a client, ended up as a friend.",
+    person: "Mohit Ahuja",
+    role: "Marketing Director, Cultsport",
+    label: "Long-term trust",
+  },
+  {
+    quote:
+      "SketchMonk surpassed all expectations. Their creativity is unparalleled and their attention to detail impeccable.",
+    person: "Rishabh Java",
+    role: "getpaisa.co",
+    label: "Product quality",
+  },
+  {
+    quote:
+      "They created something that I had in mind exactly, perhaps even better. Their experience helped fine tune the product.",
+    person: "Sanu Kurien",
+    role: "Plasma",
+    label: "Product clarity",
+  },
+  {
+    quote:
+      "It has been 2 years working with Fazil and team. Very professional, easy to work with and very responsive.",
+    person: "Rupal Gupta",
+    role: "Operations Manager, Intellero",
+    label: "Partnership",
+  },
+] as const;
+
+export const publicRoutes = [
+  "/",
+  "/solutions",
+  "/solutions/ai-automation",
+  "/solutions/defence-systems",
+  "/solutions/cyber-security",
+  "/solutions/enterprise-platforms",
+  "/projects",
+  "/projects/drdo",
+  "/projects/eventus",
+  "/projects/anscer-robotics",
+  "/projects/pocketbits",
+  "/projects/cultfit",
+  "/projects/quickdok",
+  "/industries",
+  "/industries/defence",
+  "/industries/manufacturing",
+  "/industries/retail",
+  "/industries/healthcare",
+  "/industries/fintech",
+  "/about",
+  "/ai-content-index",
+  "/llms.txt",
+  "/static-content.md",
+  "/ai-services.md",
+  "/ai-portfolio.md",
+  "/ai-faq.md",
+] as const;
+

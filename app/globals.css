@@ -38,6 +38,11 @@ body {
   font-family: var(--font-geist-sans), Arial, Helvetica, sans-serif;
 }
 
+img {
+  max-width: 100%;
+  height: auto;
+}
+
 ::selection {
   background: rgba(223, 241, 64, 0.28);
   color: #ffffff;
