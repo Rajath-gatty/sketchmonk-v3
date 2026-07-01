@@ -155,6 +155,23 @@ export const supportingProjects = [
   },
 ] as const;
 
+export const projectVisuals: Record<string, string> = {
+  drdo: "/media/project-defence-operations.png",
+  eventus: "/media/project-enterprise-platform-photo.png",
+  "anscer-robotics": "/media/project-robotics-telemetry-photo.png",
+  pocketbits: "/media/project-fintech-console-photo.png",
+  cultfit: "/media/project-consumer-platform-photo.png",
+  quickdok: "/media/project-healthcare-workflow-photo.png",
+};
+
+export const supportingProjectVisuals: Record<string, string> = {
+  Damensch: "/media/project-consumer-platform-photo.png",
+  BlockWiz: "/media/project-fintech-console-photo.png",
+  "IOPEX Technologies": "/media/project-robotics-telemetry-photo.png",
+  Superfone: "/media/project-enterprise-platform-photo.png",
+  Greatone: "/media/project-enterprise-platform-photo.png",
+};
+
 export function getProject(slug: string) {
   return projects.find((project) => project.slug === slug);
 }

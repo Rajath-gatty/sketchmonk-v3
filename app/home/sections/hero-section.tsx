@@ -14,7 +14,7 @@ export function HeroSection() {
           <div className="relative mx-auto aspect-[16/9] max-h-[32rem] overflow-hidden border border-white/10 bg-[#090b0d] shadow-2xl shadow-black/70">
             <div className="absolute inset-x-[7%] top-[8%] h-[68%] border border-white/10 bg-[#151a22]">
               <Image
-                src="/media/sketchmonk-ai-console.svg"
+                src="/media/project-enterprise-platform-photo.png"
                 alt="AI automation console with workflow routing and operational telemetry"
                 fill
                 priority
