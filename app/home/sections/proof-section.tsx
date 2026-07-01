@@ -61,7 +61,7 @@ export function ProofSection() {
             className="group relative min-h-[30rem] overflow-hidden bg-[#111] lg:min-h-[36rem]"
           >
             <Image
-              src="/media/sketchmonk-field-operations.svg"
+              src="/media/project-defence-operations.png"
               alt=""
               fill
               sizes="(max-width: 1024px) 100vw, 48vw"

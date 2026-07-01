@@ -5,31 +5,31 @@ const softwareRows = [
     name: "AI Automation",
     description:
       "Automate operational workflows with private intelligence, approvals, and human review built into the product layer.",
-    image: "/media/sketchmonk-automation-loop.svg",
+    image: "/media/project-enterprise-platform-photo.png",
   },
   {
     name: "Defence Systems",
     description:
       "Build command interfaces, secure workflows, and mission software for high-stakes public-sector and defence environments.",
-    image: "/media/sketchmonk-field-operations.svg",
+    image: "/media/project-defence-operations.png",
   },
   {
     name: "Cyber Platforms",
     description:
       "Create products for monitoring, response, governance, and auditability across sensitive digital operations.",
-    image: "/media/sketchmonk-ai-console.svg",
+    image: "/media/project-fintech-console-photo.png",
   },
   {
     name: "Enterprise Platforms",
     description:
       "Modernize fragmented tools into dependable systems that connect data, teams, permissions, and execution.",
-    image: "/media/sketchmonk-ai-console.svg",
+    image: "/media/project-enterprise-platform-photo.png",
   },
   {
     name: "Industrial Software",
     description:
       "Engineer workflow platforms for manufacturing, retail, robotics, and operational teams working close to the field.",
-    image: "/media/sketchmonk-field-operations.svg",
+    image: "/media/project-robotics-telemetry-photo.png",
   },
 ] as const;
 

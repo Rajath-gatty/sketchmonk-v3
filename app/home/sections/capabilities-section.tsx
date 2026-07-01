@@ -29,7 +29,7 @@ const slides: CapabilitySlide[] = [
     title: "Agentic systems that turn operational work into execution loops",
     description:
       "Private AI workflows, human review, reporting, and decision interfaces for teams that need speed without losing control.",
-    image: "/media/sketchmonk-automation-loop.svg",
+    image: "/media/project-enterprise-platform-photo.png",
     proof: "Automation programs for regulated, multi-step business operations",
   },
   {
@@ -38,7 +38,7 @@ const slides: CapabilitySlide[] = [
     title: "High-stakes interfaces for teams working where clarity matters",
     description:
       "Command dashboards, field workflows, and secure product layers shaped for defence, public sector, and critical operations.",
-    image: "/media/sketchmonk-ai-console.svg",
+    image: "/media/project-defence-operations.png",
     proof: "Experience across DRDO-linked work and secure operational products",
   },
   {
@@ -47,7 +47,7 @@ const slides: CapabilitySlide[] = [
     title: "Cyber-resilient platforms for monitoring, response, and governance",
     description:
       "We design and engineer systems that make risk, incidents, approvals, and compliance states visible to the people accountable for them.",
-    image: "/media/sketchmonk-field-operations.svg",
+    image: "/media/project-fintech-console-photo.png",
     proof: "Built for auditability, role clarity, and fast incident response",
   },
   {
@@ -56,7 +56,7 @@ const slides: CapabilitySlide[] = [
     title: "Legacy workflows rebuilt as reliable, scalable product systems",
     description:
       "Data models, permissions, workflow logic, and interface states are mapped before engineering begins, reducing migration risk.",
-    image: "/media/sketchmonk-ai-console.svg",
+    image: "/media/project-enterprise-platform-photo.png",
     proof: "From fragmented tools to coherent operating platforms",
   },
   {
@@ -65,7 +65,7 @@ const slides: CapabilitySlide[] = [
     title: "Connect the tools, data, teams, and decision layers already in motion",
     description:
       "Sketchmonk builds integration layers that make existing systems usable together, from internal tools to partner-facing platforms.",
-    image: "/media/sketchmonk-automation-loop.svg",
+    image: "/media/project-enterprise-platform-photo.png",
     proof: "Useful for multi-vendor, multi-team operating environments",
   },
   {
@@ -74,7 +74,7 @@ const slides: CapabilitySlide[] = [
     title: "Operational software for industrial, retail, and consumer systems",
     description:
       "Production workflows, inventory visibility, service operations, and internal automation shaped around the realities of teams on the ground.",
-    image: "/media/sketchmonk-field-operations.svg",
+    image: "/media/project-robotics-telemetry-photo.png",
     proof: "Technology experience across manufacturing and consumer retail",
   },
   {
@@ -83,7 +83,7 @@ const slides: CapabilitySlide[] = [
     title: "From AI opportunity maps to deployable automation products",
     description:
       "We identify the workflows worth automating, build the product layer, and ship adoption-ready systems with measurable operating outcomes.",
-    image: "/media/sketchmonk-automation-loop.svg",
+    image: "/media/project-enterprise-platform-photo.png",
     proof: "Strategy, design, engineering, and iteration under one delivery team",
   },
   {
@@ -92,7 +92,7 @@ const slides: CapabilitySlide[] = [
     title: "Serious product engineering from first architecture to release",
     description:
       "Research, product design, frontend, backend, AI integration, QA, and launch support for companies building durable software.",
-    image: "/media/sketchmonk-ai-console.svg",
+    image: "/media/project-enterprise-platform-photo.png",
     proof: "Built with the speed of a studio and the rigor of a product team",
   },
 ];

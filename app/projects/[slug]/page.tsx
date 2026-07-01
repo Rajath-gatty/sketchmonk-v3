@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import { notFound } from "next/navigation";
 import { SiteFooter, SiteNav } from "../../components/site-chrome";
 import {
@@ -11,7 +12,7 @@ import {
   SectionIntro,
 } from "../../components/page-sections";
 import { company, siteUrl } from "../../content/site";
-import { getProject, projects } from "../../content/projects";
+import { getProject, projects, projectVisuals } from "../../content/projects";
 
 type Props = {
   params: Promise<{ slug: string }>;
@@ -94,11 +95,24 @@ export default async function ProjectPage({ params }: Props) {
         />
         <section className="bg-[#e8e8e5] py-24">
           <div className="site-container grid gap-12 lg:grid-cols-[0.85fr_1.15fr]">
-            <SectionIntro
-              eyebrow="Challenge"
-              title="Product Context"
-              copy={project.challenge}
-            />
+            <div>
+              <SectionIntro
+                eyebrow="Challenge"
+                title="Product Context"
+                copy={project.challenge}
+              />
+              <div className="relative mt-10 min-h-80 overflow-hidden bg-[#101018]">
+                <Image
+                  src={projectVisuals[project.slug]}
+                  alt=""
+                  fill
+                  sizes="(max-width: 1024px) 100vw, 42vw"
+                  className="object-cover"
+                  priority
+                  unoptimized
+                />
+              </div>
+            </div>
             <div>
               <p className="text-xs font-semibold uppercase tracking-[0.22em] text-[#6843e6]">
                 Contribution
