@@ -1,31 +1,93 @@
-import { SectionIntro } from "../../components/page-sections";
-import { automationItems } from "../content";
+import Image from "next/image";
+
+const softwareRows = [
+  {
+    name: "AI Automation",
+    description:
+      "Automate operational workflows with private intelligence, approvals, and human review built into the product layer.",
+    image: "/media/sketchmonk-automation-loop.svg",
+  },
+  {
+    name: "Defence Systems",
+    description:
+      "Build command interfaces, secure workflows, and mission software for high-stakes public-sector and defence environments.",
+    image: "/media/sketchmonk-field-operations.svg",
+  },
+  {
+    name: "Cyber Platforms",
+    description:
+      "Create products for monitoring, response, governance, and auditability across sensitive digital operations.",
+    image: "/media/sketchmonk-ai-console.svg",
+  },
+  {
+    name: "Enterprise Platforms",
+    description:
+      "Modernize fragmented tools into dependable systems that connect data, teams, permissions, and execution.",
+    image: "/media/sketchmonk-ai-console.svg",
+  },
+  {
+    name: "Industrial Software",
+    description:
+      "Engineer workflow platforms for manufacturing, retail, robotics, and operational teams working close to the field.",
+    image: "/media/sketchmonk-field-operations.svg",
+  },
+] as const;
 
 export function AutomationSection() {
   return (
     <section
       id="ai-automation"
-      className="command-grid border-y border-white/10 bg-[var(--panel-strong)] px-4 py-24 sm:px-6 lg:px-8"
+      className="bg-[#f4f4f1] py-24 text-[#262633] lg:py-32"
     >
-      <div className="mx-auto grid max-w-7xl gap-12 lg:grid-cols-[0.85fr_1.15fr]">
-        <SectionIntro
-          eyebrow="AI operations"
-          title="AI Automation Layer"
-          copy="We connect private intelligence, process logic, reporting, and enterprise systems into workflows that help teams move faster without losing control."
-        />
-        <div className="grid gap-4 sm:grid-cols-2">
-          {automationItems.map((item, index) => (
-            <div
-              key={item}
-              className="rounded-lg border border-white/10 bg-black/25 p-5"
-            >
-              <p className="font-mono text-xs text-[var(--steel)]">
-                AUTO-{String(index + 1).padStart(2, "0")}
-              </p>
-              <p className="mt-5 text-xl font-semibold text-white">{item}</p>
-            </div>
-          ))}
+      <div className="site-container">
+        <h2 className="mx-auto max-w-[76rem] text-center text-4xl font-normal leading-[1.1] tracking-tight sm:text-6xl lg:text-[4.8rem]">
+          Our software powers real-time, AI-centered decisions in critical
+          government and commercial operations.
+        </h2>
+
+        <div className="mt-24">
+          <p className="mb-8 text-xl text-[#262633]">Our software</p>
         </div>
+      </div>
+
+      <div className="border-t border-[#262633]/10">
+        {softwareRows.map((row, index) => (
+          <article
+            key={row.name}
+            tabIndex={0}
+            className="group overflow-hidden border-b border-[#262633]/10 outline-none transition-colors duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] hover:bg-[#ececea] focus-visible:bg-[#ececea]"
+          >
+            <div className="site-container grid gap-6 py-8 sm:py-10 lg:min-h-[14rem] lg:grid-cols-[15rem_minmax(16rem,0.55fr)_1fr_4rem] lg:items-center">
+              <div className="flex h-full flex-col justify-between gap-8">
+                <p className="max-w-56 text-base leading-snug text-[#262633] transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:translate-y-1 group-focus-visible:translate-y-1 sm:text-lg">
+                  {row.description}
+                </p>
+                <span className="text-lg text-[#262633]/70">
+                  /0.{index + 1}
+                </span>
+              </div>
+
+              <div className="relative min-h-44 overflow-hidden bg-[#101018] opacity-0 transition-[opacity,transform] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:translate-y-0 group-hover:scale-100 group-hover:opacity-100 group-focus-visible:translate-y-0 group-focus-visible:scale-100 group-focus-visible:opacity-100 lg:min-h-40 lg:translate-x-4 lg:scale-95">
+                <Image
+                  src={row.image}
+                  alt=""
+                  fill
+                  sizes="(max-width: 1024px) 100vw, 34vw"
+                  className="object-cover transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-105 group-focus-visible:scale-105"
+                  unoptimized
+                />
+              </div>
+
+              <h3 className="text-6xl font-normal leading-none tracking-tight text-[#20202c] transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:translate-x-10 group-focus-visible:translate-x-10 sm:text-8xl lg:text-[7.8rem]">
+                {row.name}
+              </h3>
+
+              <span className="hidden text-right text-lg text-[#262633]/38 transition-opacity duration-300 group-hover:opacity-0 group-focus-visible:opacity-0 lg:block">
+                /0.{index + 1}
+              </span>
+            </div>
+          </article>
+        ))}
       </div>
     </section>
   );

@@ -1,23 +1,23 @@
 export function FinalCtaSection() {
   return (
-    <section id="contact" className="px-4 py-24 sm:px-6 lg:px-8">
-      <div className="mx-auto max-w-7xl border border-[var(--signal)]/30 bg-[var(--signal-soft)] p-8 sm:p-10 lg:p-14">
-        <p className="font-mono text-xs font-semibold uppercase tracking-[0.28em] text-[var(--signal)]">
+    <section id="contact" className="bg-[#e8e8e5] py-24 text-[#20202c]">
+      <div className="site-container border-t border-[#20202c]/28 pt-7">
+        <p className="text-xs font-semibold uppercase tracking-[0.28em] text-[#6843e6]">
           Strategic consultation
         </p>
-        <div className="mt-6 grid gap-8 lg:grid-cols-[1fr_auto] lg:items-end">
+        <div className="mt-6 grid gap-10 bg-[#20202c] p-7 text-[#f4f4f1] sm:p-10 lg:grid-cols-[1fr_auto] lg:items-end lg:p-14">
           <div>
-            <h2 className="max-w-4xl text-4xl font-semibold leading-tight text-white sm:text-5xl">
+            <h2 className="max-w-4xl text-4xl font-normal leading-tight tracking-tight sm:text-6xl">
               Bring us the system that has to work.
             </h2>
-            <p className="mt-5 max-w-2xl text-lg leading-8 text-zinc-300">
+            <p className="mt-6 max-w-2xl text-lg leading-8 text-[#d4d4d0]">
               We will map the opportunity, identify the product path, and
               define the first deployable version.
             </p>
           </div>
           <a
             href="mailto:hello@sketchmonk.com?subject=Strategic%20consultation"
-            className="border border-[var(--signal)] bg-[var(--signal)] px-6 py-4 text-center text-sm font-semibold uppercase tracking-[0.18em] text-white transition hover:bg-transparent hover:text-[var(--signal)]"
+            className="border border-[#f4f4f1]/70 bg-[#f4f4f1] px-6 py-4 text-center text-sm font-semibold uppercase tracking-[0.18em] text-[#20202c] transition duration-300 hover:bg-transparent hover:text-[#f4f4f1]"
           >
             Book a strategic consultation
           </a>

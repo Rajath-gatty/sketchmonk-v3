@@ -1,0 +1,25 @@
+<svg width="1280" height="720" viewBox="0 0 1280 720" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect width="1280" height="720" fill="#101214"/>
+  <path d="M0 492C202 416 373 402 528 448C728 508 903 498 1280 346V720H0V492Z" fill="#27301F"/>
+  <path d="M0 396C188 320 338 290 515 330C746 382 934 380 1280 214V352C923 512 735 512 514 464C345 428 192 452 0 540V396Z" fill="#65704B"/>
+  <path d="M0 320C172 260 390 196 608 234C852 276 990 214 1280 92V226C999 350 849 400 596 356C376 318 187 370 0 448V320Z" fill="#BFC6B2"/>
+  <rect x="92" y="96" width="560" height="142" fill="rgba(0,0,0,0.48)" stroke="rgba(255,255,255,0.18)"/>
+  <text x="124" y="148" fill="white" font-family="Arial, sans-serif" font-size="34" font-weight="700">Autonomous systems interface</text>
+  <text x="124" y="196" fill="#D1D5DB" font-family="Arial, sans-serif" font-size="22">Route planning, telemetry, status, and operator action.</text>
+  <g transform="translate(565 330)">
+    <path d="M0 118H318L366 204H36L0 118Z" fill="#1E271D"/>
+    <path d="M48 80H286L318 118H0L48 80Z" fill="#384632"/>
+    <rect x="78" y="28" width="146" height="62" fill="#111827" stroke="#E5E7EB"/>
+    <circle cx="86" cy="214" r="54" fill="#111"/>
+    <circle cx="86" cy="214" r="28" fill="#333"/>
+    <circle cx="284" cy="214" r="54" fill="#111"/>
+    <circle cx="284" cy="214" r="28" fill="#333"/>
+    <rect x="238" y="48" width="78" height="34" fill="#6843E6"/>
+  </g>
+  <g opacity="0.85" stroke="#6843E6" stroke-width="3">
+    <path d="M174 548C330 452 506 450 666 536C812 615 988 592 1112 512" />
+    <circle cx="174" cy="548" r="8" fill="#6843E6"/>
+    <circle cx="666" cy="536" r="8" fill="#6843E6"/>
+    <circle cx="1112" cy="512" r="8" fill="#6843E6"/>
+  </g>
+</svg>

@@ -14,11 +14,11 @@ export default function Home() {
     <main className="min-h-screen overflow-hidden bg-background text-foreground">
       <SiteNav />
       <HeroSection />
-      <TrustMetricsSection />
       <CapabilitiesSection />
-      <DomainsSection />
-      <ProofSection />
       <AutomationSection />
+      <ProofSection />
+      <DomainsSection />
+      <TrustMetricsSection />
       <TestimonialsSection />
       <EngagementSection />
       <FinalCtaSection />

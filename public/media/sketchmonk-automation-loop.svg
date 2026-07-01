@@ -1,0 +1,36 @@
+<svg width="960" height="540" viewBox="0 0 960 540" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect width="960" height="540" fill="#080A0D"/>
+  <g opacity="0.18" stroke="white">
+    <path d="M0 90H960"/>
+    <path d="M0 180H960"/>
+    <path d="M0 270H960"/>
+    <path d="M0 360H960"/>
+    <path d="M0 450H960"/>
+    <path d="M160 0V540"/>
+    <path d="M320 0V540"/>
+    <path d="M480 0V540"/>
+    <path d="M640 0V540"/>
+    <path d="M800 0V540"/>
+  </g>
+  <path id="route" d="M146 278C258 150 392 154 480 270C566 383 704 394 814 260" stroke="#6843E6" stroke-width="4" stroke-linecap="round"/>
+  <g fill="#111827" stroke="rgba(255,255,255,0.24)">
+    <rect x="86" y="224" width="128" height="88" rx="8"/>
+    <rect x="416" y="224" width="128" height="88" rx="8"/>
+    <rect x="746" y="216" width="128" height="96" rx="8"/>
+  </g>
+  <text x="118" y="274" fill="#F4F4F1" font-family="Arial, sans-serif" font-size="20" font-weight="700">DATA</text>
+  <text x="442" y="274" fill="#F4F4F1" font-family="Arial, sans-serif" font-size="20" font-weight="700">LOGIC</text>
+  <text x="776" y="274" fill="#F4F4F1" font-family="Arial, sans-serif" font-size="20" font-weight="700">ACTION</text>
+  <circle r="10" fill="#FFFFFF">
+    <animateMotion dur="5s" repeatCount="indefinite" rotate="auto">
+      <mpath href="#route"/>
+    </animateMotion>
+  </circle>
+  <circle r="7" fill="#6843E6">
+    <animateMotion dur="5s" begin="1.4s" repeatCount="indefinite" rotate="auto">
+      <mpath href="#route"/>
+    </animateMotion>
+  </circle>
+  <rect x="250" y="392" width="460" height="56" fill="rgba(104,67,230,0.16)" stroke="rgba(104,67,230,0.6)"/>
+  <text x="300" y="428" fill="#F4F4F1" font-family="Arial, sans-serif" font-size="22" font-weight="700">Human review and operational guardrails</text>
+</svg>

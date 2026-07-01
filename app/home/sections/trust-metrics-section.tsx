@@ -2,16 +2,33 @@ import { metrics } from "../content";
 
 export function TrustMetricsSection() {
   return (
-    <section className="border-y border-white/10 bg-[var(--panel)] px-4 py-8 sm:px-6 lg:px-8">
-      <div className="mx-auto grid max-w-7xl gap-4 sm:grid-cols-2 lg:grid-cols-5">
-        {metrics.map((metric) => (
-          <div key={metric.label} className="border-l border-white/10 pl-4">
-            <p className="text-3xl font-semibold text-white">{metric.value}</p>
-            <p className="mt-2 text-sm leading-6 text-zinc-400">
-              {metric.label}
+    <section className="bg-[#e8e8e5] py-20 text-[#20202c]">
+      <div className="site-container">
+        <div className="grid gap-8 border-t border-[#20202c]/28 pt-7 lg:grid-cols-[0.65fr_1.35fr]">
+          <div>
+            <p className="text-xs font-semibold uppercase tracking-[0.28em] text-[#6843e6]">
+              Company facts
             </p>
+            <h2 className="mt-5 max-w-xl text-3xl font-normal leading-tight tracking-tight text-[#20202c] sm:text-5xl">
+              Experience behind the operating layer.
+            </h2>
           </div>
-        ))}
+          <div className="grid border-y border-[#20202c]/16 sm:grid-cols-2 lg:grid-cols-5">
+            {metrics.map((metric) => (
+              <div
+                key={metric.label}
+                className="min-h-44 border-b border-[#20202c]/16 bg-[#f0f0ef] p-5 sm:border-r sm:border-[#20202c]/16 sm:[&:nth-child(2n)]:border-r-0 lg:border-b-0 lg:[&:nth-child(2n)]:border-r lg:last:border-r-0"
+              >
+                <p className="text-4xl font-normal tracking-tight text-[#20202c]">
+                  {metric.value}
+                </p>
+                <p className="mt-8 text-sm leading-6 text-[#68686d]">
+                  {metric.label}
+                </p>
+              </div>
+            ))}
+          </div>
+        </div>
       </div>
     </section>
   );
