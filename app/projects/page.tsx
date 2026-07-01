@@ -38,8 +38,8 @@ export default function ProjectsPage() {
           title="Proof across defence, robotics, fintech, healthcare, retail, and automation."
           copy="Selected client work that shows Sketchmonk's range across high-stakes and enterprise product engineering."
         />
-        <section className="px-4 py-24 sm:px-6 lg:px-8">
-          <div className="mx-auto max-w-7xl">
+        <section className="bg-[#e8e8e5] py-24">
+          <div className="site-container">
             <SectionIntro
               eyebrow="Featured"
               title="Project Proof"
@@ -57,8 +57,8 @@ export default function ProjectsPage() {
             </div>
           </div>
         </section>
-        <section className="border-y border-white/10 bg-[var(--panel)] px-4 py-24 sm:px-6 lg:px-8">
-          <div className="mx-auto max-w-7xl">
+        <section className="bg-[#e8e8e5] py-24">
+          <div className="site-container">
             <SectionIntro
               eyebrow="More work"
               title="Supporting Portfolio"

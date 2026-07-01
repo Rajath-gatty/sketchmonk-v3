@@ -92,22 +92,22 @@ export default async function ProjectPage({ params }: Props) {
           title={`${project.client}: ${project.title}`}
           copy={project.summary}
         />
-        <section className="px-4 py-24 sm:px-6 lg:px-8">
-          <div className="mx-auto grid max-w-7xl gap-12 lg:grid-cols-[0.85fr_1.15fr]">
+        <section className="bg-[#e8e8e5] py-24">
+          <div className="site-container grid gap-12 lg:grid-cols-[0.85fr_1.15fr]">
             <SectionIntro
               eyebrow="Challenge"
               title="Product Context"
               copy={project.challenge}
             />
             <div>
-              <p className="font-mono text-xs uppercase tracking-[0.22em] text-[var(--signal)]">
+              <p className="text-xs font-semibold uppercase tracking-[0.22em] text-[#6843e6]">
                 Contribution
               </p>
-              <div className="mt-5 grid gap-4">
+              <div className="mt-5 grid border-y border-[#20202c]/16">
                 {project.contribution.map((item) => (
                   <div
                     key={item}
-                    className="rounded-lg border border-white/10 bg-[var(--panel)] p-5 text-lg font-semibold text-white"
+                    className="border-b border-[#20202c]/16 bg-[#f0f0ef] p-5 text-lg font-normal text-[#20202c] last:border-b-0"
                   >
                     {item}
                   </div>
@@ -116,8 +116,8 @@ export default async function ProjectPage({ params }: Props) {
             </div>
           </div>
         </section>
-        <section className="border-y border-white/10 bg-[var(--panel)] px-4 py-24 sm:px-6 lg:px-8">
-          <div className="mx-auto max-w-7xl">
+        <section className="bg-[#e8e8e5] py-24">
+          <div className="site-container">
             <SectionIntro
               eyebrow="Capabilities"
               title="What This Demonstrates"

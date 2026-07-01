@@ -31,25 +31,25 @@ export default function AiContentIndexPage() {
           title="Crawlable resources for search engines and AI agents."
           copy="This page makes Sketchmonk's core entity, capability, project, and FAQ resources easy to discover."
         />
-        <section className="px-4 py-24 sm:px-6 lg:px-8">
-          <div className="mx-auto grid max-w-7xl gap-12 lg:grid-cols-2">
+        <section className="bg-[#e8e8e5] py-24">
+          <div className="site-container grid gap-12 lg:grid-cols-2">
             <div>
               <SectionIntro
                 eyebrow="Machine-readable"
                 title="AI Resources"
                 copy="Markdown and plain-text resources designed to summarize Sketchmonk accurately for answer engines."
               />
-              <div className="mt-10 grid gap-4">
+              <div className="mt-10 grid border-y border-[#20202c]/16">
                 {machineRoutes.map((route) => (
                   <Link
                     key={route}
                     href={route}
-                    className="rounded-lg border border-white/10 bg-[var(--panel)] p-5 transition hover:border-[var(--signal)]/40"
+                    className="border-b border-[#20202c]/16 bg-[#f0f0ef] p-5 transition duration-300 hover:bg-[#f7f7f4]"
                   >
-                    <p className="font-mono text-sm text-[var(--signal)]">
+                    <p className="text-sm font-semibold text-[#6843e6]">
                       {route}
                     </p>
-                    <p className="mt-3 text-sm leading-6 text-zinc-400">
+                    <p className="mt-3 text-sm leading-6 text-[#626268]">
                       {resourceDescriptions[route]}
                     </p>
                   </Link>
@@ -62,12 +62,12 @@ export default function AiContentIndexPage() {
                 title="Site Pages"
                 copy="Primary pages that define Sketchmonk's solutions, proof, industries, and company entity."
               />
-              <div className="mt-10 grid gap-3 sm:grid-cols-2">
+              <div className="mt-10 grid border-y border-[#20202c]/16 sm:grid-cols-2">
                 {humanRoutes.map((route) => (
                   <Link
                     key={route}
                     href={route}
-                    className="border border-white/10 bg-white/[0.03] px-4 py-3 text-sm text-zinc-300 transition hover:border-white hover:text-white"
+                    className="border-b border-[#20202c]/16 bg-[#f0f0ef] px-4 py-3 text-sm text-[#20202c] transition duration-300 hover:bg-[#f7f7f4] hover:text-[#6843e6] sm:border-r sm:border-[#20202c]/16 sm:[&:nth-child(2n)]:border-r-0"
                   >
                     {route === "/" ? "Home" : route}
                   </Link>

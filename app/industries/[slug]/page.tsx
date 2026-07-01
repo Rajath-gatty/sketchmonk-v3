@@ -92,8 +92,8 @@ export default async function IndustryPage({ params }: Props) {
           title={industry.title}
           copy={industry.description}
         />
-        <section className="px-4 py-24 sm:px-6 lg:px-8">
-          <div className="mx-auto max-w-7xl">
+        <section className="bg-[#e8e8e5] py-24">
+          <div className="site-container">
             <SectionIntro
               eyebrow="Systems"
               title="Common Systems We Build"
@@ -110,8 +110,8 @@ export default async function IndustryPage({ params }: Props) {
             </div>
           </div>
         </section>
-        <section className="border-y border-white/10 bg-[var(--panel)] px-4 py-24 sm:px-6 lg:px-8">
-          <div className="mx-auto max-w-7xl">
+        <section className="bg-[#e8e8e5] py-24">
+          <div className="site-container">
             <SectionIntro
               eyebrow="Relevant work"
               title="Client and Project Experience"
@@ -121,7 +121,7 @@ export default async function IndustryPage({ params }: Props) {
               {industry.projects.map((project) => (
                 <span
                   key={project}
-                  className="border border-white/10 bg-black/20 px-4 py-3 text-sm font-semibold uppercase tracking-[0.12em] text-zinc-300"
+                  className="border border-[#20202c]/18 bg-[#f0f0ef] px-4 py-3 text-sm font-semibold uppercase tracking-[0.12em] text-[#20202c]"
                 >
                   {project}
                 </span>
@@ -129,8 +129,8 @@ export default async function IndustryPage({ params }: Props) {
             </div>
           </div>
         </section>
-        <section className="px-4 py-24 sm:px-6 lg:px-8">
-          <div className="mx-auto max-w-7xl">
+        <section className="bg-[#e8e8e5] py-24">
+          <div className="site-container">
             <FaqBlock faqs={industry.faqs} />
           </div>
         </section>

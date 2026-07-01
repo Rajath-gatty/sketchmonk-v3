@@ -1,25 +1,36 @@
-import { SectionIntro } from "../../components/page-sections";
 import { engagementSteps } from "../content";
 
 export function EngagementSection() {
   return (
-    <section className="border-y border-white/10 bg-[var(--panel)] px-4 py-24 sm:px-6 lg:px-8">
-      <div className="mx-auto max-w-7xl">
-        <SectionIntro
-          eyebrow="How we engage"
-          title="Engagement Model"
-          copy="A structured path from strategic discovery through design, engineering, deployment, and operational support."
-        />
-        <div className="mt-12 grid gap-4 lg:grid-cols-5">
+    <section className="bg-[#e8e8e5] py-24 text-[#20202c]">
+      <div className="site-container">
+        <div className="grid gap-8 border-t border-[#20202c]/28 pt-7 lg:grid-cols-[0.8fr_1.2fr]">
+          <div>
+            <p className="text-xs font-semibold uppercase tracking-[0.28em] text-[#6843e6]">
+              How we engage
+            </p>
+            <h2 className="mt-5 text-4xl font-normal leading-[1.06] tracking-tight text-[#20202c] sm:text-6xl">
+              Engagement model
+            </h2>
+          </div>
+          <p className="max-w-2xl text-lg leading-8 text-[#55555b] lg:pt-12">
+            A structured path from strategic discovery through design,
+            engineering, deployment, and operational support.
+          </p>
+        </div>
+
+        <div className="mt-14 grid border-y border-[#20202c]/16 lg:grid-cols-5">
           {engagementSteps.map((step, index) => (
             <div
               key={step}
-              className="rounded-lg border border-white/10 bg-black/20 p-5"
+              className="group min-h-56 border-b border-[#20202c]/16 bg-[#f0f0ef] p-5 transition duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] hover:bg-[#f7f7f4] lg:border-b-0 lg:border-r lg:border-[#20202c]/16 lg:last:border-r-0"
             >
-              <p className="font-mono text-xs text-[var(--signal)]">
-                STEP {String(index + 1).padStart(2, "0")}
+              <p className="text-sm text-[#20202c]/48">
+                /0.{index + 1}
               </p>
-              <p className="mt-6 text-lg font-semibold text-white">{step}</p>
+              <p className="mt-28 text-xl font-normal leading-tight text-[#20202c] transition-transform duration-500 group-hover:translate-x-1">
+                {step}
+              </p>
             </div>
           ))}
         </div>

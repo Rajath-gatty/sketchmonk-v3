@@ -37,17 +37,17 @@ export default function IndustriesPage() {
           title="Product engineering for operational domains."
           copy="Sketchmonk builds for defence, cyber security, AI automation, robotics, and industrial systems while supporting proven work across commerce, healthcare, FinTech, and SaaS."
         />
-        <section className="px-4 py-24 sm:px-6 lg:px-8">
-          <div className="mx-auto grid max-w-7xl gap-12 lg:grid-cols-2">
+        <section className="bg-[#e8e8e5] py-24">
+          <div className="site-container grid gap-12 lg:grid-cols-2">
             <div>
-              <p className="font-mono text-xs uppercase tracking-[0.22em] text-[var(--signal)]">
+              <p className="text-xs font-semibold uppercase tracking-[0.22em] text-[#6843e6]">
                 High-stakes domains
               </p>
-              <div className="mt-5 grid gap-4">
+              <div className="mt-5 grid border-y border-[#20202c]/16">
                 {priorityDomains.map((domain) => (
                   <div
                     key={domain}
-                    className="rounded-lg border border-[var(--signal)]/25 bg-[#0f1516] p-5 text-xl font-semibold text-white"
+                    className="border-b border-[#20202c]/16 bg-[#f0f0ef] p-5 text-xl font-normal text-[#20202c] last:border-b-0"
                   >
                     {domain}
                   </div>
@@ -55,14 +55,14 @@ export default function IndustriesPage() {
               </div>
             </div>
             <div>
-              <p className="font-mono text-xs uppercase tracking-[0.22em] text-zinc-500">
+              <p className="text-xs font-semibold uppercase tracking-[0.22em] text-[#6843e6]">
                 Enterprise domains
               </p>
-              <div className="mt-5 grid gap-4 sm:grid-cols-2">
+              <div className="mt-5 grid border-y border-[#20202c]/16 sm:grid-cols-2">
                 {secondaryDomains.map((domain) => (
                   <div
                     key={domain}
-                    className="border border-white/10 bg-white/[0.03] p-5 text-zinc-300"
+                    className="border-b border-[#20202c]/16 bg-[#f0f0ef] p-5 text-[#20202c] sm:border-r sm:border-[#20202c]/16 sm:[&:nth-child(2n)]:border-r-0"
                   >
                     {domain}
                   </div>
@@ -71,8 +71,8 @@ export default function IndustriesPage() {
             </div>
           </div>
         </section>
-        <section className="border-y border-white/10 bg-[var(--panel)] px-4 py-24 sm:px-6 lg:px-8">
-          <div className="mx-auto max-w-7xl">
+        <section className="bg-[#e8e8e5] py-24">
+          <div className="site-container">
             <SectionIntro
               eyebrow="Industry pages"
               title="Crawlable Domain Briefings"
