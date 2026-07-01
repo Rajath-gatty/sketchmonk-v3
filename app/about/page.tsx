@@ -36,8 +36,8 @@ export default function AboutPage() {
           title="Founded in 2011. Built for serious product work."
           copy="Sketchmonk is based in Bangalore and brings product strategy, interface design, engineering, and operational support into one focused team."
         />
-        <section className="px-4 py-24 sm:px-6 lg:px-8">
-          <div className="mx-auto grid max-w-7xl gap-12 lg:grid-cols-[0.85fr_1.15fr] lg:items-center">
+        <section className="bg-[#e8e8e5] py-24">
+          <div className="site-container grid gap-12 lg:grid-cols-[0.85fr_1.15fr] lg:items-center">
             <div>
               <Image
                 src={company.logo3d}
@@ -53,16 +53,16 @@ export default function AboutPage() {
                 title="Mission-critical product engineering from Bangalore."
                 copy={company.description}
               />
-              <div className="mt-10 grid gap-4 sm:grid-cols-2">
+              <div className="mt-10 grid border-y border-[#20202c]/16 sm:grid-cols-2">
                 {metrics.map((metric) => (
                   <div
                     key={metric.label}
-                    className="rounded-lg border border-white/10 bg-[var(--panel)] p-5"
+                    className="border-b border-[#20202c]/16 bg-[#f0f0ef] p-5 sm:border-r sm:border-[#20202c]/16 sm:[&:nth-child(2n)]:border-r-0"
                   >
-                    <p className="text-3xl font-semibold text-white">
+                    <p className="text-3xl font-normal text-[#20202c]">
                       {metric.value}
                     </p>
-                    <p className="mt-2 text-sm leading-6 text-zinc-400">
+                    <p className="mt-2 text-sm leading-6 text-[#68686d]">
                       {metric.label}
                     </p>
                   </div>
@@ -71,30 +71,30 @@ export default function AboutPage() {
             </div>
           </div>
         </section>
-        <section className="border-y border-white/10 bg-[var(--panel)] px-4 py-24 sm:px-6 lg:px-8">
-          <div className="mx-auto max-w-7xl">
+        <section className="bg-[#e8e8e5] py-24">
+          <div className="site-container">
             <SectionIntro
               eyebrow="Client trust"
               title="Testimonials"
               copy="Direct client words from long-term partnerships, product delivery, and responsive execution."
             />
-            <div className="mt-12 grid gap-5 md:grid-cols-2">
+            <div className="mt-12 grid border-y border-[#20202c]/16 md:grid-cols-2">
               {testimonials.map((testimonial) => (
                 <figure
                   key={testimonial.person}
-                  className="rounded-lg border border-white/10 bg-black/20 p-6"
+                  className="border-b border-[#20202c]/16 bg-[#f0f0ef] p-6 md:border-r md:border-[#20202c]/16 md:[&:nth-child(2n)]:border-r-0"
                 >
-                  <p className="font-mono text-xs uppercase tracking-[0.2em] text-[var(--signal)]">
+                  <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#6843e6]">
                     {testimonial.label}
                   </p>
-                  <blockquote className="mt-6 text-xl leading-8 text-white">
+                  <blockquote className="mt-6 text-xl leading-8 text-[#20202c]">
                     &ldquo;{testimonial.quote}&rdquo;
                   </blockquote>
-                  <figcaption className="mt-8 border-t border-white/10 pt-5">
-                    <p className="font-semibold text-white">
+                  <figcaption className="mt-8 border-t border-[#20202c]/12 pt-5">
+                    <p className="font-medium text-[#20202c]">
                       {testimonial.person}
                     </p>
-                    <p className="mt-1 text-sm text-zinc-500">
+                    <p className="mt-1 text-sm text-[#68686d]">
                       {testimonial.role}
                     </p>
                   </figcaption>

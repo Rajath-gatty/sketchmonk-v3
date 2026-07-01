@@ -37,8 +37,8 @@ export default function SolutionsPage() {
           title="Solutions for high-stakes product teams."
           copy="Sketchmonk builds the software surfaces, automation layers, and secure platforms that help serious teams operate with clarity."
         />
-        <section className="px-4 py-24 sm:px-6 lg:px-8">
-          <div className="mx-auto max-w-7xl">
+        <section className="bg-[#e8e8e5] py-24">
+          <div className="site-container">
             <SectionIntro
               eyebrow="Capability map"
               title="Engineering Tracks"

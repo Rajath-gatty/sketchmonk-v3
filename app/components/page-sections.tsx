@@ -10,7 +10,7 @@ type Card = {
 
 export function PageShell({ children }: { children: React.ReactNode }) {
   return (
-    <main className="min-h-screen overflow-hidden bg-background pt-16 text-foreground">
+    <main className="min-h-screen overflow-hidden bg-[#e8e8e5] pt-32 text-[#20202c]">
       {children}
     </main>
   );
@@ -26,15 +26,15 @@ export function PageHero({
   copy: string;
 }) {
   return (
-    <section className="command-grid border-b border-white/10 px-4 py-24 sm:px-6 lg:px-8">
-      <div className="mx-auto max-w-7xl">
-        <p className="font-mono text-xs font-semibold uppercase tracking-[0.28em] text-[var(--signal)]">
+    <section className="bg-[#e8e8e5] py-24 text-[#20202c] lg:py-28">
+      <div className="site-container border-t border-[#20202c]/28 pt-7">
+        <p className="text-xs font-semibold uppercase tracking-[0.28em] text-[#6843e6]">
           {eyebrow}
         </p>
-        <h1 className="mt-5 max-w-5xl text-5xl font-semibold leading-[0.95] tracking-normal text-white sm:text-6xl">
+        <h1 className="mt-6 max-w-6xl text-5xl font-normal leading-[0.98] tracking-tight text-[#20202c] sm:text-6xl lg:text-[5.4rem]">
           {title}
         </h1>
-        <p className="mt-7 max-w-3xl text-lg leading-8 text-zinc-300 sm:text-xl">
+        <p className="mt-8 max-w-3xl text-lg leading-8 text-[#55555b] sm:text-xl">
           {copy}
         </p>
       </div>
@@ -53,32 +53,37 @@ export function SectionIntro({
 }) {
   return (
     <div className="max-w-3xl">
-      <p className="font-mono text-xs font-semibold uppercase tracking-[0.26em] text-[var(--signal)]">
+      <p className="text-xs font-semibold uppercase tracking-[0.26em] text-[#6843e6]">
         {eyebrow}
       </p>
-      <h2 className="mt-4 text-4xl font-semibold tracking-normal text-white sm:text-5xl">
+      <h2 className="mt-5 text-4xl font-normal leading-[1.06] tracking-tight text-[#20202c] sm:text-6xl">
         {title}
       </h2>
-      <p className="mt-5 text-lg leading-8 text-zinc-400">{copy}</p>
+      <p className="mt-6 text-lg leading-8 text-[#55555b]">{copy}</p>
     </div>
   );
 }
 
 export function CardGrid({ cards }: { cards: Card[] }) {
   return (
-    <div className="grid gap-5 md:grid-cols-2 xl:grid-cols-3">
+    <div className="grid border-y border-[#20202c]/16 md:grid-cols-2 xl:grid-cols-3">
       {cards.map((card) => {
         const content = (
-          <article className="h-full rounded-lg border border-white/10 bg-[var(--panel)] p-6 transition hover:border-[var(--signal)]/40">
+          <article className="group relative h-full min-h-72 overflow-hidden border-b border-[#20202c]/16 bg-[#f0f0ef] p-6 transition duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] hover:bg-[#f7f7f4] md:border-r md:border-[#20202c]/16 md:[&:nth-child(2n)]:border-r-0 xl:[&:nth-child(2n)]:border-r xl:[&:nth-child(3n)]:border-r-0">
             {card.eyebrow ? (
-              <p className="font-mono text-xs uppercase tracking-[0.2em] text-[var(--signal)]">
+              <p className="text-xs font-semibold uppercase tracking-[0.22em] text-[#6843e6]">
                 {card.eyebrow}
               </p>
             ) : null}
-            <h3 className="mt-5 text-2xl font-semibold text-white">
+            <h3 className="mt-12 text-2xl font-normal leading-tight text-[#20202c]">
               {card.title}
             </h3>
-            <p className="mt-4 leading-7 text-zinc-400">{card.description}</p>
+            <p className="mt-5 leading-7 text-[#626268]">{card.description}</p>
+            {card.href ? (
+              <span className="mt-8 inline-block text-sm text-[#20202c]/38 transition duration-500 group-hover:translate-x-1 group-hover:text-[#6843e6]">
+                -&gt;
+              </span>
+            ) : null}
           </article>
         );
 
@@ -100,14 +105,16 @@ export function FaqBlock({
   faqs: { question: string; answer: string }[];
 }) {
   return (
-    <div className="grid gap-4 md:grid-cols-2">
+    <div className="grid border-y border-[#20202c]/16 md:grid-cols-2">
       {faqs.map((faq) => (
         <article
           key={faq.question}
-          className="rounded-lg border border-white/10 bg-[var(--panel)] p-6"
+          className="min-h-56 border-b border-[#20202c]/16 bg-[#f0f0ef] p-6 md:border-r md:border-[#20202c]/16 md:[&:nth-child(2n)]:border-r-0"
         >
-          <h3 className="text-xl font-semibold text-white">{faq.question}</h3>
-          <p className="mt-4 leading-7 text-zinc-400">{faq.answer}</p>
+          <h3 className="text-xl font-normal leading-tight text-[#20202c]">
+            {faq.question}
+          </h3>
+          <p className="mt-8 leading-7 text-[#626268]">{faq.answer}</p>
         </article>
       ))}
     </div>
@@ -122,9 +129,9 @@ export function RelatedLinks({
   links: { label: string; href: string }[];
 }) {
   return (
-    <section className="border-y border-white/10 bg-[var(--panel)] px-4 py-16 sm:px-6 lg:px-8">
-      <div className="mx-auto max-w-7xl">
-        <p className="font-mono text-xs uppercase tracking-[0.22em] text-zinc-500">
+    <section className="bg-[#e8e8e5] py-16 text-[#20202c]">
+      <div className="site-container border-t border-[#20202c]/28 pt-7">
+        <p className="text-xs font-semibold uppercase tracking-[0.22em] text-[#6843e6]">
           {title}
         </p>
         <div className="mt-6 flex flex-wrap gap-3">
@@ -132,7 +139,7 @@ export function RelatedLinks({
             <Link
               key={link.href}
               href={link.href}
-              className="border border-white/10 px-4 py-3 text-sm text-zinc-300 transition hover:border-[var(--signal)] hover:text-white"
+              className="border border-[#20202c]/18 bg-[#f0f0ef] px-4 py-3 text-sm text-[#20202c] transition duration-300 hover:border-[#6843e6] hover:text-[#6843e6]"
             >
               {link.label}
             </Link>
@@ -145,24 +152,24 @@ export function RelatedLinks({
 
 export function FinalCta() {
   return (
-    <section className="px-4 py-20 sm:px-6 lg:px-8">
-      <div className="mx-auto max-w-7xl border border-[var(--signal)]/30 bg-[var(--signal-soft)] p-8 sm:p-10 lg:p-14">
-        <p className="font-mono text-xs font-semibold uppercase tracking-[0.28em] text-[var(--signal)]">
+    <section className="bg-[#e8e8e5] py-20 text-[#20202c]">
+      <div className="site-container border-t border-[#20202c]/28 pt-7">
+        <p className="text-xs font-semibold uppercase tracking-[0.28em] text-[#6843e6]">
           Strategic consultation
         </p>
-        <div className="mt-6 grid gap-8 lg:grid-cols-[1fr_auto] lg:items-end">
+        <div className="mt-6 grid gap-10 bg-[#20202c] p-7 text-[#f4f4f1] sm:p-10 lg:grid-cols-[1fr_auto] lg:items-end lg:p-14">
           <div>
-            <h2 className="max-w-4xl text-4xl font-semibold leading-tight text-white sm:text-5xl">
+            <h2 className="max-w-4xl text-4xl font-normal leading-tight tracking-tight sm:text-6xl">
               Bring us the system that has to work.
             </h2>
-            <p className="mt-5 max-w-2xl text-lg leading-8 text-zinc-300">
+            <p className="mt-6 max-w-2xl text-lg leading-8 text-[#d4d4d0]">
               We will map the opportunity, identify the product path, and
               define the first deployable version.
             </p>
           </div>
           <a
             href={`mailto:${company.email}?subject=Strategic%20consultation`}
-            className="border border-[var(--signal)] bg-[var(--signal)] px-6 py-4 text-center text-sm font-semibold uppercase tracking-[0.18em] text-white transition hover:bg-transparent hover:text-[var(--signal)]"
+            className="border border-[#f4f4f1]/70 bg-[#f4f4f1] px-6 py-4 text-center text-sm font-semibold uppercase tracking-[0.18em] text-[#20202c] transition duration-300 hover:bg-transparent hover:text-[#f4f4f1]"
           >
             Book a strategic consultation
           </a>

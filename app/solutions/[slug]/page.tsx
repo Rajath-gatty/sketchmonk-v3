@@ -94,8 +94,8 @@ export default async function SolutionPage({ params }: Props) {
           title={solution.title}
           copy={solution.summary}
         />
-        <section className="px-4 py-24 sm:px-6 lg:px-8">
-          <div className="mx-auto max-w-7xl">
+        <section className="bg-[#e8e8e5] py-24">
+          <div className="site-container">
             <SectionIntro
               eyebrow="What we build"
               title="Operational Product Surfaces"
@@ -112,18 +112,18 @@ export default async function SolutionPage({ params }: Props) {
             </div>
           </div>
         </section>
-        <section className="border-y border-white/10 bg-[var(--panel)] px-4 py-24 sm:px-6 lg:px-8">
-          <div className="mx-auto max-w-7xl">
+        <section className="bg-[#e8e8e5] py-24">
+          <div className="site-container">
             <SectionIntro
               eyebrow="Principles"
               title="How We Design For Stakes"
               copy="The design system is shaped around speed, reliability, confidence, and careful handling of sensitive context."
             />
-            <div className="mt-12 grid gap-4 md:grid-cols-2">
+            <div className="mt-12 grid border-y border-[#20202c]/16 md:grid-cols-2">
               {solution.principles.map((principle) => (
                 <div
                   key={principle}
-                  className="rounded-lg border border-white/10 bg-black/20 p-5 text-lg font-semibold text-white"
+                  className="border-b border-[#20202c]/16 bg-[#f0f0ef] p-5 text-lg font-normal text-[#20202c] md:border-r md:border-[#20202c]/16 md:[&:nth-child(2n)]:border-r-0"
                 >
                   {principle}
                 </div>
@@ -131,8 +131,8 @@ export default async function SolutionPage({ params }: Props) {
             </div>
           </div>
         </section>
-        <section className="px-4 py-24 sm:px-6 lg:px-8">
-          <div className="mx-auto max-w-7xl">
+        <section className="bg-[#e8e8e5] py-24">
+          <div className="site-container">
             <SectionIntro
               eyebrow="Relevant work"
               title="Relevant Experience"
@@ -142,7 +142,7 @@ export default async function SolutionPage({ params }: Props) {
               {solution.proof.map((item) => (
                 <span
                   key={item}
-                  className="border border-white/10 bg-white/[0.03] px-4 py-3 text-sm font-semibold uppercase tracking-[0.12em] text-zinc-300"
+                  className="border border-[#20202c]/18 bg-[#f0f0ef] px-4 py-3 text-sm font-semibold uppercase tracking-[0.12em] text-[#20202c]"
                 >
                   {item}
                 </span>
@@ -150,8 +150,8 @@ export default async function SolutionPage({ params }: Props) {
             </div>
           </div>
         </section>
-        <section className="px-4 pb-24 sm:px-6 lg:px-8">
-          <div className="mx-auto max-w-7xl">
+        <section className="bg-[#e8e8e5] pb-24">
+          <div className="site-container">
             <FaqBlock faqs={solution.faqs} />
           </div>
         </section>
