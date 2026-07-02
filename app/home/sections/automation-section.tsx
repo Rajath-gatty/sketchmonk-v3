@@ -5,31 +5,31 @@ const softwareRows = [
     name: "AI Automation",
     description:
       "Automate operational workflows with private intelligence, approvals, and human review built into the product layer.",
-    image: "/media/project-enterprise-platform-photo.png",
+    image: "/media/home/ai.png",
   },
   {
     name: "Defence Systems",
     description:
       "Build command interfaces, secure workflows, and mission software for high-stakes public-sector and defence environments.",
-    image: "/media/project-defence-operations.png",
+    image: "/media/home/defence.png",
   },
   {
     name: "Cyber Platforms",
     description:
       "Create products for monitoring, response, governance, and auditability across sensitive digital operations.",
-    image: "/media/project-fintech-console-photo.png",
+    image: "/media/home/security.png",
   },
   {
     name: "Enterprise Platforms",
     description:
       "Modernize fragmented tools into dependable systems that connect data, teams, permissions, and execution.",
-    image: "/media/project-enterprise-platform-photo.png",
+    image: "/media/home/ai.png",
   },
   {
     name: "Industrial Software",
     description:
       "Engineer workflow platforms for manufacturing, retail, robotics, and operational teams working close to the field.",
-    image: "/media/project-robotics-telemetry-photo.png",
+    image: "/media/home/robot.png",
   },
 ] as const;
 

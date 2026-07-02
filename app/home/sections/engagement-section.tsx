@@ -3,7 +3,7 @@ import { company } from "../../content/site";
 
 export function EngagementSection() {
   return (
-    <section className="bg-[#e8e8e5] py-24 text-[#20202c]">
+    <section className="bg-[#e8e8e5] pt-12 pb-20 text-[#20202c] lg:pt-16 lg:pb-24">
       <div className="site-container">
         <div className="grid gap-8 border-t border-[#20202c]/28 pt-7 lg:grid-cols-[0.8fr_1.2fr]">
           <div>

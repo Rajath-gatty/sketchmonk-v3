@@ -1,10 +1,71 @@
+import Image from "next/image";
+import Link from "next/link";
 import { priorityDomains, secondaryDomains } from "../content";
 
+const domainVisuals: Record<string, { image: string; href: string; note: string }> = {
+  Defence: {
+    image: "/media/home/defence.png",
+    href: "/industries/defence",
+    note: "Mission workflows, secure command surfaces, and critical decision support.",
+  },
+  "Cyber security": {
+    image: "/media/home/security.png",
+    href: "/solutions/cyber-security",
+    note: "Risk visibility, response workflows, and audit-ready security products.",
+  },
+  "AI automation": {
+    image: "/media/home/ai.png",
+    href: "/solutions/ai-automation",
+    note: "Agentic workflows, human review, and operational intelligence loops.",
+  },
+  "Robotics and industrial automation": {
+    image: "/media/home/robot.png",
+    href: "/industries/manufacturing",
+    note: "Telemetry, robotics controls, and real-time industrial interfaces.",
+  },
+  Manufacturing: {
+    image: "/media/home/robot.png",
+    href: "/industries/manufacturing",
+    note: "Production workflows, plant visibility, and service operations.",
+  },
+  "Retail and commerce": {
+    image: "/media/project-consumer-platform-photo.png",
+    href: "/industries/retail",
+    note: "Commerce systems, inventory clarity, and customer-facing platforms.",
+  },
+  FinTech: {
+    image: "/media/home/security.png",
+    href: "/industries/fintech",
+    note: "Secure financial products, market data, and transactional workflows.",
+  },
+  Healthcare: {
+    image: "/media/project-healthcare-workflow-photo.png",
+    href: "/industries/healthcare",
+    note: "Care workflows, records, coordination, and patient-facing platforms.",
+  },
+  "Fitness and wellness": {
+    image: "/media/project-consumer-platform-photo.png",
+    href: "/projects/cultfit",
+    note: "Engagement systems, wellness platforms, and consumer product loops.",
+  },
+  SaaS: {
+    image: "/media/home/ai.png",
+    href: "/solutions/enterprise-platforms",
+    note: "Durable product platforms, admin systems, and operating software.",
+  },
+};
+
 export function DomainsSection() {
-  const domains = [...priorityDomains, ...secondaryDomains];
+  const domains = [...priorityDomains, ...secondaryDomains].map((domain) => ({
+    name: domain,
+    ...domainVisuals[domain],
+  }));
 
   return (
-    <section id="industries" className="bg-[#e8e8e5] py-24 text-[#20202c]">
+    <section
+      id="industries"
+      className="bg-[#e8e8e5] pt-12 pb-20 text-[#20202c] lg:pt-16 lg:pb-24"
+    >
       <div className="site-container">
         <div className="grid gap-8 border-t border-[#20202c]/28 pt-7 lg:grid-cols-[0.8fr_1.2fr]">
           <div>
@@ -23,20 +84,41 @@ export function DomainsSection() {
         </div>
         <div className="mt-14 grid border-y border-[#20202c]/16 sm:grid-cols-2 lg:grid-cols-5">
           {domains.map((domain, index) => (
-            <div
-              key={domain}
-              className="group min-h-48 border-b border-[#20202c]/16 bg-[#f0f0ef] p-5 transition duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] hover:bg-[#f7f7f4] sm:border-r sm:border-[#20202c]/16 lg:[&:nth-child(5n)]:border-r-0 lg:[&:nth-last-child(-n+5)]:border-b-0"
+            <Link
+              key={domain.name}
+              href={domain.href}
+              className="group relative min-h-56 overflow-hidden border-b border-[#20202c]/16 bg-[#f0f0ef] p-5 outline-none transition duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] hover:bg-[#171717] focus-visible:ring-2 focus-visible:ring-[#6843e6] focus-visible:ring-offset-2 focus-visible:ring-offset-[#e8e8e5] sm:border-r sm:border-[#20202c]/16 lg:[&:nth-child(5n)]:border-r-0 lg:[&:nth-last-child(-n+5)]:border-b-0"
             >
-              <p className="text-sm text-[#20202c]/48">
-                {String(index + 1).padStart(2, "0")}
-              </p>
-              <p className="mt-14 flex items-start justify-between gap-4 text-xl font-normal leading-tight text-[#20202c]">
-                {domain}
-                <span className="text-[#20202c]/34 transition duration-500 group-hover:translate-x-1 group-hover:text-[#6843e6]">
-                  -&gt;
-                </span>
-              </p>
-            </div>
+              <Image
+                src={domain.image}
+                alt=""
+                fill
+                sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 20vw"
+                className="absolute inset-0 object-cover opacity-0 scale-105 transition duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-100 group-hover:opacity-100 group-focus-visible:scale-100 group-focus-visible:opacity-100"
+                unoptimized
+              />
+              <div className="absolute inset-0 bg-[#f0f0ef] transition duration-500 group-hover:bg-black/60 group-focus-visible:bg-black/60" />
+              <div className="absolute inset-0 opacity-0 transition duration-500 group-hover:opacity-100 group-focus-visible:opacity-100">
+                <div className="absolute inset-0 bg-gradient-to-t from-black/88 via-black/38 to-black/16" />
+              </div>
+
+              <div className="relative z-10 min-h-48">
+                <p className="text-sm text-[#20202c]/48 transition duration-500 group-hover:text-white/62 group-focus-visible:text-white/62">
+                  {String(index + 1).padStart(2, "0")}
+                </p>
+                <div className="pt-16">
+                  <p className="flex items-start justify-between gap-4 text-xl font-normal leading-tight text-[#20202c] transition duration-500 group-hover:-translate-y-2 group-hover:text-white group-focus-visible:-translate-y-2 group-focus-visible:text-white">
+                    {domain.name}
+                    <span className="text-[#20202c]/34 transition duration-500 group-hover:translate-x-1 group-hover:text-[#6843e6] group-focus-visible:translate-x-1 group-focus-visible:text-[#6843e6]">
+                      -&gt;
+                    </span>
+                  </p>
+                  <p className="mt-4 translate-y-3 text-sm leading-6 text-white/76 opacity-0 transition duration-500 group-hover:translate-y-0 group-hover:opacity-100 group-focus-visible:translate-y-0 group-focus-visible:opacity-100">
+                    {domain.note}
+                  </p>
+                </div>
+              </div>
+            </Link>
           ))}
         </div>
       </div>
