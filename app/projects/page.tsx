@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import { SiteFooter, SiteNav } from "../components/site-chrome";
 import {
   FinalCta,
   JsonLd,
@@ -27,7 +26,6 @@ export const metadata: Metadata = {
 export default function ProjectsPage() {
   return (
     <>
-      <SiteNav />
       <PageShell>
         <JsonLd
           data={{
@@ -123,7 +121,6 @@ export default function ProjectsPage() {
           </div>
         </section>
         <FinalCta />
-        <SiteFooter />
       </PageShell>
     </>
   );

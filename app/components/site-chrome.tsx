@@ -1,36 +1,45 @@
+"use client";
+
 import Image from "next/image";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { company, footerLinkGroups, primaryNav } from "../content/site";
 
 export function SiteNav() {
+  const pathname = usePathname();
+
   return (
     <header className="fixed inset-x-0 top-0 z-50">
-      <div className="bg-[#1c2022] text-sm text-zinc-200">
-        <div className="site-container flex h-12 items-center justify-between">
-          <Link
-            href="/solutions/ai-automation"
-            className="underline-offset-4 hover:underline"
-          >
-            Read about Sketchmonk&apos;s AI automation programs
-          </Link>
-          <span className="text-xl leading-none text-zinc-500">×</span>
-        </div>
-      </div>
       <div className="site-container relative mt-4">
-        <nav className="flex h-16 items-center justify-between rounded-lg border border-white/10 bg-[#101214]/88 px-4 shadow-2xl shadow-black/30 backdrop-blur-xl sm:px-6 lg:px-8">
+        <nav className="theme-nav flex h-16 items-center justify-between rounded-lg px-4 backdrop-blur-xl sm:px-6 lg:px-8">
           <BrandLogo priority />
-          <div className="hidden items-center gap-8 text-[13px] text-zinc-300 lg:flex">
-            {primaryNav.map((item) => (
-              <Link
-                key={item.href}
-                href={item.href}
-                className="border-b border-transparent pb-1 transition hover:border-white/60 hover:text-white"
-              >
-                {item.label}
-              </Link>
-            ))}
+          <div className="hidden items-center gap-8 text-[13px] lg:flex">
+            {primaryNav.map((item) => {
+              const active = isActivePath(pathname, item.href);
+
+              return (
+                <Link
+                  key={item.href}
+                  href={item.href}
+                  aria-current={active ? "page" : undefined}
+                  className={`theme-link border-b pb-1 transition ${
+                    active ? "theme-link-active" : "border-transparent"
+                  }`}
+                >
+                  {item.label}
+                </Link>
+              );
+            })}
           </div>
-          <SiteMenu />
+          <div className="flex items-center gap-3">
+            <a
+              href={`mailto:${company.email}?subject=Strategic%20consultation`}
+              className="theme-button hidden px-5 py-3 text-xs font-semibold uppercase tracking-[0.16em] transition duration-300 sm:inline-flex"
+            >
+              Get Started
+            </a>
+            <SiteMenu pathname={pathname} />
+          </div>
         </nav>
       </div>
     </header>
@@ -75,43 +84,54 @@ export function SiteFooter() {
   );
 }
 
-function SiteMenu() {
+function SiteMenu({ pathname }: { pathname: string }) {
   return (
     <details className="group static">
       <summary
         aria-label="Open navigation menu"
-        className="flex h-11 cursor-pointer list-none items-center gap-3 border border-white/15 px-3 text-[11px] font-semibold uppercase tracking-[0.2em] text-zinc-200 transition hover:border-[var(--signal)] hover:text-white [&::-webkit-details-marker]:hidden"
+        className="theme-menu-button flex h-11 cursor-pointer list-none items-center gap-3 px-3 text-[11px] font-semibold uppercase tracking-[0.2em] transition [&::-webkit-details-marker]:hidden"
       >
         <span className="hidden sm:inline">Menu</span>
         <span className="grid gap-1.5">
-          <span className="h-px w-5 bg-white transition group-open:translate-y-[3px] group-open:rotate-45" />
-          <span className="h-px w-5 bg-white transition group-open:opacity-0" />
-          <span className="h-px w-5 bg-white transition group-open:-translate-y-[5px] group-open:-rotate-45" />
+          <span className="theme-menu-line h-px w-5 transition group-open:translate-y-[3px] group-open:rotate-45" />
+          <span className="theme-menu-line h-px w-5 transition group-open:opacity-0" />
+          <span className="theme-menu-line h-px w-5 transition group-open:-translate-y-[5px] group-open:-rotate-45" />
         </span>
       </summary>
-      <div className="absolute left-0 right-0 top-[calc(100%+0.5rem)] border border-white/10 bg-[#050505]/96 p-5 shadow-2xl shadow-black/60 backdrop-blur-xl sm:p-7">
+      <div className="theme-panel absolute left-0 right-0 top-[calc(100%+0.5rem)] p-5 backdrop-blur-xl sm:p-7">
         <div className="grid gap-8 lg:grid-cols-[0.9fr_1fr_0.7fr]">
           <div>
-            <p className="border-t border-white/25 pt-3 font-mono text-[10px] uppercase tracking-[0.22em] text-zinc-500">
+            <p className="theme-rule border-t pt-3 text-[10px] font-semibold uppercase tracking-[0.22em] text-[#6843e6]">
               Navigation
             </p>
             <div className="mt-5 grid gap-1">
-              {primaryNav.map((item) => (
-                <Link
-                  key={item.href}
-                  href={item.href}
-                  className="group/link flex items-center justify-between border-b border-white/10 py-3 text-2xl font-semibold tracking-normal text-zinc-100 transition hover:text-white sm:text-3xl"
-                >
-                  {item.label}
-                  <span className="text-sm text-zinc-500 transition group-hover/link:text-[var(--signal)]">
-                    /
-                  </span>
-                </Link>
-              ))}
+              {primaryNav.map((item) => {
+                const active = isActivePath(pathname, item.href);
+
+                return (
+                  <Link
+                    key={item.href}
+                    href={item.href}
+                    aria-current={active ? "page" : undefined}
+                    className={`theme-row group/link flex items-center justify-between border-b py-3 text-2xl font-normal tracking-tight transition hover:text-[#6843e6] sm:text-3xl ${
+                      active ? "text-[#6843e6]" : ""
+                    }`}
+                  >
+                    {item.label}
+                    <span
+                      className={`text-sm transition group-hover/link:text-[#6843e6] ${
+                        active ? "text-[#6843e6]" : "theme-muted"
+                      }`}
+                    >
+                      -&gt;
+                    </span>
+                  </Link>
+                );
+              })}
             </div>
           </div>
           <div>
-            <p className="border-t border-white/25 pt-3 font-mono text-[10px] uppercase tracking-[0.22em] text-zinc-500">
+            <p className="theme-rule border-t pt-3 text-[10px] font-semibold uppercase tracking-[0.22em] text-[#6843e6]">
               Focus areas
             </p>
             <div className="mt-5 grid grid-cols-2 gap-3">
@@ -119,7 +139,7 @@ function SiteMenu() {
                 (item) => (
                   <span
                     key={item}
-                    className="border border-white/10 bg-white/[0.03] px-3 py-4 text-sm font-semibold text-zinc-200"
+                    className="theme-tile px-3 py-4 text-sm font-medium"
                   >
                     {item}
                   </span>
@@ -128,17 +148,17 @@ function SiteMenu() {
             </div>
           </div>
           <div>
-            <p className="border-t border-white/25 pt-3 font-mono text-[10px] uppercase tracking-[0.22em] text-zinc-500">
+            <p className="theme-rule border-t pt-3 text-[10px] font-semibold uppercase tracking-[0.22em] text-[#6843e6]">
               Start
             </p>
-            <p className="mt-5 text-sm leading-6 text-zinc-400">
+            <p className="theme-muted mt-5 text-sm leading-6">
               Bring the product, workflow, or operating system that has to work.
             </p>
             <a
               href={`mailto:${company.email}?subject=Strategic%20consultation`}
-              className="mt-5 block border border-[var(--signal)] bg-[var(--signal)] px-4 py-3 text-center text-xs font-semibold uppercase tracking-[0.18em] text-white transition hover:bg-transparent hover:text-[var(--signal)]"
+              className="theme-solid-button mt-5 block px-4 py-3 text-center text-xs font-semibold uppercase tracking-[0.18em] transition"
             >
-              Book Consultation
+              Get Started
             </a>
           </div>
         </div>
@@ -154,18 +174,21 @@ function BrandLogo({
   priority?: boolean;
   size?: "nav" | "footer";
 }) {
-  const iconSize = size === "footer" ? { width: 30, height: 36 } : { width: 25, height: 30 };
+  const iconSize =
+    size === "footer" ? { width: 30, height: 36 } : { width: 25, height: 30 };
   const wordmarkSize =
     size === "footer" ? { width: 148, height: 20 } : { width: 119, height: 16 };
+  const logoClassName = size === "nav" ? "theme-logo-image" : undefined;
 
   return (
-    <Link href="/" className="flex items-center gap-2.5 text-white">
+    <Link href="/" className="flex items-center gap-2.5">
       <Image
         src={company.logoIcon}
         alt=""
         width={iconSize.width}
         height={iconSize.height}
         priority={priority}
+        className={logoClassName}
       />
       <Image
         src={company.logoWordmark}
@@ -173,8 +196,16 @@ function BrandLogo({
         width={wordmarkSize.width}
         height={wordmarkSize.height}
         priority={priority}
+        className={logoClassName}
       />
     </Link>
   );
 }
 
+function isActivePath(pathname: string, href: string) {
+  if (href === "/") {
+    return pathname === href;
+  }
+
+  return pathname === href || pathname.startsWith(`${href}/`);
+}

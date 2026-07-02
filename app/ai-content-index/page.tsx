@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { SiteFooter, SiteNav } from "../components/site-chrome";
 import { PageHero, PageShell, SectionIntro } from "../components/page-sections";
 import { publicRoutes } from "../content/site";
 
@@ -24,7 +23,6 @@ export default function AiContentIndexPage() {
 
   return (
     <>
-      <SiteNav />
       <PageShell>
         <PageHero
           eyebrow="AI content index"
@@ -76,7 +74,6 @@ export default function AiContentIndexPage() {
             </div>
           </div>
         </section>
-        <SiteFooter />
       </PageShell>
     </>
   );

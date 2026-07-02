@@ -1,8 +1,13 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import { Geist, Geist_Mono, Inter } from "next/font/google";
 import { JsonLd } from "./components/page-sections";
+import { SiteFooter, SiteNav } from "./components/site-chrome";
+import { ThemeProvider } from "./components/theme-provider";
 import { company, siteUrl } from "./content/site";
 import "./globals.css";
+import { cn } from "@/lib/utils";
+
+const inter = Inter({subsets:['latin'],variable:'--font-sans'});
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -45,7 +50,8 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
+      suppressHydrationWarning
+      className={cn("h-full", "antialiased", geistSans.variable, geistMono.variable, "font-sans", inter.variable)}
     >
       <head>
         <meta name="theme-color" content="#6843e6" />
@@ -56,35 +62,39 @@ export default function RootLayout({
         <link rel="alternate" type="text/markdown" href="/ai-faq.md" />
       </head>
       <body className="flex min-h-full flex-col">
-        <JsonLd
-          data={{
-            "@context": "https://schema.org",
-            "@type": "Organization",
-            "@id": `${siteUrl}/#organization`,
-            name: company.name,
-            legalName: company.legalName,
-            url: siteUrl,
-            logo: `${siteUrl}${company.logo}`,
-            foundingDate: company.founded,
-            email: company.email,
-            telephone: company.phone,
-            address: company.address,
-            description: company.description,
-          }}
-        />
-        <JsonLd
-          data={{
-            "@context": "https://schema.org",
-            "@type": "WebSite",
-            "@id": `${siteUrl}/#website`,
-            name: company.name,
-            url: siteUrl,
-            publisher: {
+        <ThemeProvider>
+          <JsonLd
+            data={{
+              "@context": "https://schema.org",
+              "@type": "Organization",
               "@id": `${siteUrl}/#organization`,
-            },
-          }}
-        />
-        {children}
+              name: company.name,
+              legalName: company.legalName,
+              url: siteUrl,
+              logo: `${siteUrl}${company.logo}`,
+              foundingDate: company.founded,
+              email: company.email,
+              telephone: company.phone,
+              address: company.address,
+              description: company.description,
+            }}
+          />
+          <JsonLd
+            data={{
+              "@context": "https://schema.org",
+              "@type": "WebSite",
+              "@id": `${siteUrl}/#website`,
+              name: company.name,
+              url: siteUrl,
+              publisher: {
+                "@id": `${siteUrl}/#organization`,
+              },
+            }}
+          />
+          <SiteNav />
+          {children}
+          <SiteFooter />
+        </ThemeProvider>
       </body>
     </html>
   );

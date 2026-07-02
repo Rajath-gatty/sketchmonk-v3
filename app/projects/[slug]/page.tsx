@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import { notFound } from "next/navigation";
-import { SiteFooter, SiteNav } from "../../components/site-chrome";
 import {
   CardGrid,
   FinalCta,
@@ -51,7 +50,6 @@ export default async function ProjectPage({ params }: Props) {
 
   return (
     <>
-      <SiteNav />
       <PageShell>
         <JsonLd
           data={{
@@ -156,7 +154,6 @@ export default async function ProjectPage({ params }: Props) {
           }))}
         />
         <FinalCta />
-        <SiteFooter />
       </PageShell>
     </>
   );

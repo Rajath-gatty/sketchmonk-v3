@@ -40,9 +40,10 @@ export function AutomationSection() {
       className="bg-[#f4f4f1] py-24 text-[#262633] lg:py-32"
     >
       <div className="site-container">
-        <h2 className="mx-auto max-w-[76rem] text-center text-4xl font-normal leading-[1.1] tracking-tight sm:text-6xl lg:text-[4.8rem]">
-          Our software powers real-time, AI-centered decisions in critical
-          government and commercial operations.
+        <h2 className="mx-auto  text-center text-3xl font-normal leading-[1.1] tracking-tight sm:text-6xl lg:text-[3rem]">
+          We design and build AI systems that power real-time decisions for
+          government and commercial enterprises across APAC — from command
+          centers to factory floors.
         </h2>
 
         <div className="mt-24">
@@ -59,7 +60,7 @@ export function AutomationSection() {
           >
             <div className="site-container grid gap-6 py-8 sm:py-10 lg:min-h-[14rem] lg:grid-cols-[15rem_minmax(16rem,0.55fr)_1fr_4rem] lg:items-center">
               <div className="flex h-full flex-col justify-between gap-8">
-                <p className="max-w-56 text-base leading-snug text-[#262633] transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:translate-y-1 group-focus-visible:translate-y-1 sm:text-lg">
+                <p className="max-w-56 text-base leading-snug text-[#262633] transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:translate-y-1 group-focus-visible:translate-y-1 sm:text-base">
                   {row.description}
                 </p>
                 <span className="text-lg text-[#262633]/70">
@@ -78,7 +79,7 @@ export function AutomationSection() {
                 />
               </div>
 
-              <h3 className="text-6xl font-normal leading-none tracking-tight text-[#20202c] transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:translate-x-10 group-focus-visible:translate-x-10 sm:text-8xl lg:text-[7.8rem]">
+              <h3 className="text-6xl font-normal leading-none tracking-tight text-[#20202c] transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:translate-x-10 group-focus-visible:translate-x-10 sm:text-7xl lg:text-8xl">
                 {row.name}
               </h3>
 
