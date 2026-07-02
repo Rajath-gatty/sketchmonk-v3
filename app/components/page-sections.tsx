@@ -10,7 +10,7 @@ type Card = {
 
 export function PageShell({ children }: { children: React.ReactNode }) {
   return (
-    <main className="min-h-screen overflow-hidden bg-[#e8e8e5] pt-32 text-[#20202c]">
+    <main className="min-h-screen overflow-hidden bg-[#e8e8e5] pt-24 text-[#20202c]">
       {children}
     </main>
   );

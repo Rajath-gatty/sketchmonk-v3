@@ -24,16 +24,7 @@ type CapabilitySlide = {
 
 const slides: CapabilitySlide[] = [
   {
-    tab: "AI Automation",
-    kicker: "AI OPERATIONS",
-    title: "Agentic systems that turn operational work into execution loops",
-    description:
-      "Private AI workflows, human review, reporting, and decision interfaces for teams that need speed without losing control.",
-    image: "/media/project-enterprise-platform-photo.png",
-    proof: "Automation programs for regulated, multi-step business operations",
-  },
-  {
-    tab: "Defence Systems",
+    tab: "DEFENCE",
     kicker: "MISSION SOFTWARE",
     title: "High-stakes interfaces for teams working where clarity matters",
     description:
@@ -42,7 +33,16 @@ const slides: CapabilitySlide[] = [
     proof: "Experience across DRDO-linked work and secure operational products",
   },
   {
-    tab: "Cyber Platforms",
+    tab: "AI AUTOMATION",
+    kicker: "AI OPERATIONS",
+    title: "Agentic systems that turn operational work into execution loops",
+    description:
+      "Private AI workflows, human review, reporting, and decision interfaces for teams that need speed without losing control.",
+    image: "/media/project-enterprise-platform-photo.png",
+    proof: "Automation programs for regulated, multi-step business operations",
+  },
+  {
+    tab: "CYBERSECURITY",
     kicker: "SECURE PRODUCTS",
     title: "Cyber-resilient platforms for monitoring, response, and governance",
     description:
@@ -51,49 +51,22 @@ const slides: CapabilitySlide[] = [
     proof: "Built for auditability, role clarity, and fast incident response",
   },
   {
-    tab: "Systems Migration",
-    kicker: "ENTERPRISE MODERNIZATION",
-    title: "Legacy workflows rebuilt as reliable, scalable product systems",
+    tab: "SECURITY OPERATIONS",
+    kicker: "OPERATIONAL SECURITY",
+    title: "Security operations software for teams accountable in real time",
     description:
-      "Data models, permissions, workflow logic, and interface states are mapped before engineering begins, reducing migration risk.",
-    image: "/media/project-enterprise-platform-photo.png",
-    proof: "From fragmented tools to coherent operating platforms",
+      "Incident queues, command views, approvals, escalation paths, and audit trails designed for high-pressure operating environments.",
+    image: "/media/project-fintech-console-photo.png",
+    proof: "Response-ready systems for monitoring, governance, and control",
   },
   {
-    tab: "Interoperability",
-    kicker: "CONNECTED OPERATIONS",
-    title: "Connect the tools, data, teams, and decision layers already in motion",
+    tab: "ROBOTICS & MANUFACTURING",
+    kicker: "INDUSTRIAL SYSTEMS",
+    title: "Operational software for robotics, manufacturing, and plant teams",
     description:
-      "Sketchmonk builds integration layers that make existing systems usable together, from internal tools to partner-facing platforms.",
-    image: "/media/project-enterprise-platform-photo.png",
-    proof: "Useful for multi-vendor, multi-team operating environments",
-  },
-  {
-    tab: "Industrial OS",
-    kicker: "MANUFACTURING",
-    title: "Operational software for industrial, retail, and consumer systems",
-    description:
-      "Production workflows, inventory visibility, service operations, and internal automation shaped around the realities of teams on the ground.",
+      "Telemetry views, production workflows, inventory visibility, service operations, and automation shaped around teams on the ground.",
     image: "/media/project-robotics-telemetry-photo.png",
-    proof: "Technology experience across manufacturing and consumer retail",
-  },
-  {
-    tab: "AI Programs",
-    kicker: "AI CENTERED DELIVERY",
-    title: "From AI opportunity maps to deployable automation products",
-    description:
-      "We identify the workflows worth automating, build the product layer, and ship adoption-ready systems with measurable operating outcomes.",
-    image: "/media/project-enterprise-platform-photo.png",
-    proof: "Strategy, design, engineering, and iteration under one delivery team",
-  },
-  {
-    tab: "Product Engineering",
-    kicker: "FULL STACK TEAMS",
-    title: "Serious product engineering from first architecture to release",
-    description:
-      "Research, product design, frontend, backend, AI integration, QA, and launch support for companies building durable software.",
-    image: "/media/project-enterprise-platform-photo.png",
-    proof: "Built with the speed of a studio and the rigor of a product team",
+    proof: "Technology experience across robotics, manufacturing, and industrial automation",
   },
 ];
 

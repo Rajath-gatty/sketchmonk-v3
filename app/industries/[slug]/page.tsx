@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { SiteFooter, SiteNav } from "../../components/site-chrome";
 import {
   CardGrid,
   FaqBlock,
@@ -51,7 +50,6 @@ export default async function IndustryPage({ params }: Props) {
 
   return (
     <>
-      <SiteNav />
       <PageShell>
         <JsonLd
           data={{
@@ -142,7 +140,6 @@ export default async function IndustryPage({ params }: Props) {
           }))}
         />
         <FinalCta />
-        <SiteFooter />
       </PageShell>
     </>
   );

@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import { SiteFooter, SiteNav } from "../components/site-chrome";
 import {
   CardGrid,
   FinalCta,
@@ -20,7 +19,6 @@ export const metadata: Metadata = {
 export default function SolutionsPage() {
   return (
     <>
-      <SiteNav />
       <PageShell>
         <JsonLd
           data={{
@@ -57,7 +55,6 @@ export default function SolutionsPage() {
           </div>
         </section>
         <FinalCta />
-        <SiteFooter />
       </PageShell>
     </>
   );

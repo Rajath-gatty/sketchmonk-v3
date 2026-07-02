@@ -1,4 +1,5 @@
 import { engagementSteps } from "../content";
+import { company } from "../../content/site";
 
 export function EngagementSection() {
   return (
@@ -33,6 +34,15 @@ export function EngagementSection() {
               </p>
             </div>
           ))}
+        </div>
+
+        <div className="mt-10 flex justify-center">
+          <a
+            href={`mailto:${company.email}?subject=Strategic%20consultation`}
+            className="border border-[#20202c] bg-[#20202c] px-7 py-4 text-center text-sm font-semibold uppercase tracking-[0.18em] text-[#f4f4f1] transition duration-300 hover:bg-transparent hover:text-[#20202c]"
+          >
+            Get Started
+          </a>
         </div>
       </div>
     </section>
