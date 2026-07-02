@@ -1,31 +1,24 @@
 import Image from "next/image";
-import { trustLogos } from "../content";
 
 export function HeroSection() {
   return (
     <section
       id="top"
-      className="relative isolate min-h-screen overflow-hidden bg-[#111315] px-4 pb-10 pt-24 sm:px-6 lg:px-8"
+      className="relative isolate min-h-screen overflow-hidden bg-[#111315] px-4 pb-10 pt-24 text-white sm:px-6 lg:px-8"
     >
-      <div className="absolute inset-0 -z-20 bg-[radial-gradient(circle_at_50%_35%,rgba(104,67,230,0.18),transparent_26rem),linear-gradient(180deg,#191d20,#070707_72%)]" />
-      <div className="absolute inset-x-0 bottom-0 -z-10 h-1/2 bg-[radial-gradient(ellipse_at_center,rgba(255,255,255,0.2),transparent_38rem)]" />
+      <Image
+        src="/media/hero-bg.png"
+        alt="Mission-grade defence operator with tactical equipment"
+        fill
+        priority
+        sizes="100vw"
+        className="-z-30 object-cover object-center"
+      />
+      <div className="absolute inset-0 -z-20 bg-[linear-gradient(90deg,rgba(0,0,0,0.86),rgba(0,0,0,0.38)_45%,rgba(0,0,0,0.78)),linear-gradient(180deg,rgba(8,10,12,0.74),rgba(8,10,12,0.16)_38%,rgba(8,10,12,0.88))]" />
+      <div className="absolute inset-0 -z-10 bg-[radial-gradient(circle_at_52%_46%,rgba(104,67,230,0.22),transparent_30rem)]" />
       <div className="mx-auto flex min-h-[calc(100vh-10rem)] max-w-7xl flex-col justify-center">
-        <div className="relative mx-auto w-full max-w-5xl">
-          <div className="relative mx-auto aspect-[16/9] max-h-[32rem] overflow-hidden border border-white/10 bg-[#090b0d] shadow-2xl shadow-black/70">
-            <div className="absolute inset-x-[7%] top-[8%] h-[68%] border border-white/10 bg-[#151a22]">
-              <Image
-                src="/media/project-enterprise-platform-photo.png"
-                alt="AI automation console with workflow routing and operational telemetry"
-                fill
-                priority
-                className="object-cover"
-              />
-            </div>
-            <div className="absolute inset-x-[13%] bottom-[8%] h-[13%] rounded-b-[2rem] border border-white/10 bg-gradient-to-b from-[#303030] to-[#101010]" />
-            <div className="absolute inset-x-[4%] bottom-[4%] h-[6%] rounded-full bg-black/60 blur-xl" />
-            <div className="absolute inset-0 bg-[linear-gradient(90deg,rgba(0,0,0,0.45),transparent_28%,transparent_72%,rgba(0,0,0,0.45))]" />
-          </div>
-          <h1 className="pointer-events-none absolute left-1/2 top-1/2 w-full max-w-5xl -translate-x-1/2 -translate-y-1/2 text-center text-5xl font-semibold leading-[0.92] tracking-normal text-white sm:text-7xl lg:text-8xl">
+        <div className="relative mx-auto w-full max-w-6xl pt-20 text-center">
+          <h1 className="mx-auto max-w-6xl text-5xl font-semibold leading-[0.92] tracking-normal text-white sm:text-7xl lg:text-8xl">
             Mission-Grade AI for Every Decision
           </h1>
         </div>
@@ -47,11 +40,11 @@ export function HeroSection() {
               Explore impact
             </a>
           </div>
-          <div className="mx-auto flex max-w-4xl flex-wrap justify-center gap-x-6 gap-y-3 text-xs font-semibold uppercase tracking-[0.16em] text-zinc-400">
+          {/* <div className="mx-auto flex max-w-4xl flex-wrap justify-center gap-x-6 gap-y-3 text-xs font-semibold uppercase tracking-[0.16em] text-zinc-400">
             {trustLogos.slice(0, 7).map((logo) => (
               <span key={logo}>{logo}</span>
             ))}
-          </div>
+          </div> */}
         </div>
       </div>
     </section>

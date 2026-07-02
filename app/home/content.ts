@@ -65,7 +65,7 @@ export const proofCards: ProofCard[] = [
   {
     client: "DRDO",
     sector: "Defence",
-    title: "Named defence-sector client proof",
+    title: "Mission-critical defence product systems",
     description:
       "Defence-sector work included carefully, with public details kept high-level where project specifics are sensitive.",
     signal: "Defence sector",

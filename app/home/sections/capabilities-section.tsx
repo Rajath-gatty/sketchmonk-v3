@@ -29,7 +29,7 @@ const slides: CapabilitySlide[] = [
     title: "High-stakes interfaces for teams working where clarity matters",
     description:
       "Command dashboards, field workflows, and secure product layers shaped for defence, public sector, and critical operations.",
-    image: "/media/project-defence-operations.png",
+    image: "/media/home/defence.png",
     proof: "Experience across DRDO-linked work and secure operational products",
   },
   {
@@ -38,7 +38,7 @@ const slides: CapabilitySlide[] = [
     title: "Agentic systems that turn operational work into execution loops",
     description:
       "Private AI workflows, human review, reporting, and decision interfaces for teams that need speed without losing control.",
-    image: "/media/project-enterprise-platform-photo.png",
+    image: "/media/home/ai.png",
     proof: "Automation programs for regulated, multi-step business operations",
   },
   {
@@ -47,7 +47,7 @@ const slides: CapabilitySlide[] = [
     title: "Cyber-resilient platforms for monitoring, response, and governance",
     description:
       "We design and engineer systems that make risk, incidents, approvals, and compliance states visible to the people accountable for them.",
-    image: "/media/project-fintech-console-photo.png",
+    image: "/media/home/security.png",
     proof: "Built for auditability, role clarity, and fast incident response",
   },
   {
@@ -56,7 +56,7 @@ const slides: CapabilitySlide[] = [
     title: "Security operations software for teams accountable in real time",
     description:
       "Incident queues, command views, approvals, escalation paths, and audit trails designed for high-pressure operating environments.",
-    image: "/media/project-fintech-console-photo.png",
+    image: "/media/home/security.png",
     proof: "Response-ready systems for monitoring, governance, and control",
   },
   {
@@ -65,7 +65,7 @@ const slides: CapabilitySlide[] = [
     title: "Operational software for robotics, manufacturing, and plant teams",
     description:
       "Telemetry views, production workflows, inventory visibility, service operations, and automation shaped around teams on the ground.",
-    image: "/media/project-robotics-telemetry-photo.png",
+    image: "/media/home/robot.png",
     proof: "Technology experience across robotics, manufacturing, and industrial automation",
   },
 ];

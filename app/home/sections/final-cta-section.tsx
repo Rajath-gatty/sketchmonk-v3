@@ -1,6 +1,6 @@
 export function FinalCtaSection() {
   return (
-    <section id="contact" className="bg-[#e8e8e5] py-24 text-[#20202c]">
+    <section id="contact" className="bg-[#e8e8e5] pt-0 pb-24 text-[#20202c] lg:pb-28">
       <div className="site-container border-t border-[#20202c]/28 pt-7">
         <p className="text-xs font-semibold uppercase tracking-[0.28em] text-[#6843e6]">
           Strategic consultation

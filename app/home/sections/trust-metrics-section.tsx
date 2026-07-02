@@ -2,7 +2,7 @@ import { metrics } from "../content";
 
 export function TrustMetricsSection() {
   return (
-    <section className="bg-[#e8e8e5] py-20 text-[#20202c]">
+    <section className="bg-[#e8e8e5] pt-12 pb-16 text-[#20202c] lg:pt-16 lg:pb-20">
       <div className="site-container">
         <div className="grid gap-8 border-t border-[#20202c]/28 pt-7 lg:grid-cols-[0.65fr_1.35fr]">
           <div>
