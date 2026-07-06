@@ -8,10 +8,85 @@ export type Project = {
   contribution: string[];
   capabilities: string[];
   relatedSolutions: string[];
+  heroImage: string;
+  liveTitle?: string;
   featured: boolean;
+  featuredWork?: boolean;
 };
 
 export const projects: Project[] = [
+  {
+    slug: "security-orchestrations-tool",
+    client: "Security Orchestrations Tool",
+    title: "Security orchestration product",
+    sector: "Cyber Security",
+    summary: "A public featured-work signal from the live Sketchmonk projects page for security orchestration tooling.",
+    challenge: "Security teams need orchestration surfaces that help them move from signal to response with clear context and reduced operational delay.",
+    contribution: [
+      "Security workflow product thinking",
+      "Operational dashboard and response-flow design",
+      "Cyber security product interface patterns",
+    ],
+    capabilities: ["Security orchestration", "Incident response workflows", "Cyber security dashboards"],
+    relatedSolutions: ["cyber-security", "ai-automation"],
+    heroImage: "/media/projects/security-orchestrations-tool.png",
+    featured: true,
+    featuredWork: true,
+  },
+  {
+    slug: "dex",
+    client: "DEX",
+    title: "Decentralized exchange product experience",
+    sector: "FinTech",
+    summary: "A public featured-work signal from the live Sketchmonk projects page for a DEX product experience.",
+    challenge: "Trading products need fast comprehension, secure flows, and clear transaction state visibility.",
+    contribution: [
+      "Trading and exchange product UX",
+      "Secure account and transaction flow planning",
+      "Financial product interface patterns",
+    ],
+    capabilities: ["FinTech product design", "Secure transaction flows", "Trading interfaces"],
+    relatedSolutions: ["cyber-security", "business-solutions"],
+    heroImage: "/media/projects/dex.png",
+    featured: true,
+    featuredWork: true,
+  },
+  {
+    slug: "cultsport-campaign-website",
+    client: "Cultsport",
+    title: "Campaign website",
+    sector: "Fitness and commerce",
+    summary: "A public featured-work signal from the live Sketchmonk projects page for a Cultsport campaign website.",
+    challenge: "Campaign websites need strong brand clarity, fast performance, and user flows that convert attention into action.",
+    contribution: [
+      "Campaign website experience",
+      "Responsive interface design",
+      "Conversion-oriented page flow",
+    ],
+    capabilities: ["Bespoke websites", "Campaign experiences", "Consumer product UX"],
+    relatedSolutions: ["bespoke-websites", "ecommerce-solutions"],
+    heroImage: "/media/project-consumer-platform-photo.png",
+    featured: true,
+    featuredWork: true,
+  },
+  {
+    slug: "financial-management-solution",
+    client: "Financial Management Solution",
+    title: "Financial management product",
+    sector: "Business solutions",
+    summary: "A public featured-work signal from the live Sketchmonk projects page for financial management software.",
+    challenge: "Finance operations software needs reliable workflows, clear reporting, and secure data handling.",
+    contribution: [
+      "Business workflow product design",
+      "Financial dashboard patterns",
+      "Operational reporting experience",
+    ],
+    capabilities: ["Business applications", "Financial workflows", "Operational dashboards"],
+    relatedSolutions: ["business-solutions", "saas-products"],
+    heroImage: "/media/project-enterprise-platform-photo.png",
+    featured: true,
+    featuredWork: true,
+  },
   {
     slug: "drdo",
     client: "DRDO",
@@ -28,6 +103,7 @@ export const projects: Project[] = [
     ],
     capabilities: ["Defence systems", "Secure interfaces", "Operational dashboards"],
     relatedSolutions: ["defence-systems", "cyber-security"],
+    heroImage: "/media/project-defence-operations.png",
     featured: true,
   },
   {
@@ -46,6 +122,7 @@ export const projects: Project[] = [
     ],
     capabilities: ["Enterprise platforms", "AI automation", "Product engineering"],
     relatedSolutions: ["enterprise-platforms", "ai-automation"],
+    heroImage: "/media/project-enterprise-platform-photo.png",
     featured: true,
   },
   {
@@ -64,6 +141,7 @@ export const projects: Project[] = [
     ],
     capabilities: ["Robotics interfaces", "Operational telemetry", "Industrial automation"],
     relatedSolutions: ["defence-systems", "enterprise-platforms"],
+    heroImage: "/media/project-robotics-telemetry-photo.png",
     featured: true,
   },
   {
@@ -82,6 +160,7 @@ export const projects: Project[] = [
     ],
     capabilities: ["FinTech product design", "Secure flows", "Mobile platforms"],
     relatedSolutions: ["cyber-security", "enterprise-platforms"],
+    heroImage: "/media/project-fintech-console-photo.png",
     featured: true,
   },
   {
@@ -100,6 +179,7 @@ export const projects: Project[] = [
     ],
     capabilities: ["Consumer product UX", "Mobile applications", "Engagement systems"],
     relatedSolutions: ["enterprise-platforms"],
+    heroImage: "/media/project-consumer-platform-photo.png",
     featured: true,
   },
   {
@@ -118,6 +198,7 @@ export const projects: Project[] = [
     ],
     capabilities: ["Healthcare platforms", "Critical access workflows", "Mobile and web engineering"],
     relatedSolutions: ["enterprise-platforms"],
+    heroImage: "/media/project-healthcare-workflow-photo.png",
     featured: true,
   },
 ];
@@ -155,14 +236,9 @@ export const supportingProjects = [
   },
 ] as const;
 
-export const projectVisuals: Record<string, string> = {
-  drdo: "/media/project-defence-operations.png",
-  eventus: "/media/project-enterprise-platform-photo.png",
-  "anscer-robotics": "/media/project-robotics-telemetry-photo.png",
-  pocketbits: "/media/project-fintech-console-photo.png",
-  cultfit: "/media/project-consumer-platform-photo.png",
-  quickdok: "/media/project-healthcare-workflow-photo.png",
-};
+export const projectVisuals: Record<string, string> = Object.fromEntries(
+  projects.map((project) => [project.slug, project.heroImage]),
+);
 
 export const supportingProjectVisuals: Record<string, string> = {
   Damensch: "/media/project-consumer-platform-photo.png",
