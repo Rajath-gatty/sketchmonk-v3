@@ -68,10 +68,10 @@ ${solutions
 ${solution.summary}
 
 What Sketchmonk builds:
-${bullets(solution.whatWeBuild)}
+${bullets(solution.offerings.map((item) => `${item.title}: ${item.description}`))}
 
 Principles:
-${bullets(solution.principles)}
+${bullets(solution.priorities.map((item) => `${item.title}: ${item.description}`))}
 
 Related experience:
 ${bullets(solution.proof)}
