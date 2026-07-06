@@ -69,7 +69,7 @@ export function CardGrid({ cards }: { cards: Card[] }) {
     <div className="grid border-y border-[#20202c]/16 md:grid-cols-2 xl:grid-cols-3">
       {cards.map((card) => {
         const content = (
-          <article className="group relative h-full min-h-72 overflow-hidden border-b border-[#20202c]/16 bg-[#f0f0ef] p-6 transition duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] hover:bg-[#f7f7f4] md:border-r md:border-[#20202c]/16 md:[&:nth-child(2n)]:border-r-0 xl:[&:nth-child(2n)]:border-r xl:[&:nth-child(3n)]:border-r-0">
+          <article className="interactive-card group relative h-full min-h-72 overflow-hidden border-b border-[#20202c]/16 bg-[#f0f0ef] p-6 transition duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] hover:bg-[#f7f7f4] md:border-r md:border-[#20202c]/16 md:[&:nth-child(2n)]:border-r-0 xl:[&:nth-child(2n)]:border-r xl:[&:nth-child(3n)]:border-r-0">
             {card.eyebrow ? (
               <p className="text-xs font-semibold uppercase tracking-[0.22em] text-[#6843e6]">
                 {card.eyebrow}
@@ -139,7 +139,7 @@ export function RelatedLinks({
             <Link
               key={link.href}
               href={link.href}
-              className="border border-[#20202c]/18 bg-[#f0f0ef] px-4 py-3 text-sm text-[#20202c] transition duration-300 hover:border-[#6843e6] hover:text-[#6843e6]"
+              className="interactive-lift border border-[#20202c]/18 bg-[#f0f0ef] px-4 py-3 text-sm text-[#20202c] transition duration-300 hover:border-[#6843e6] hover:text-[#6843e6]"
             >
               {link.label}
             </Link>
@@ -169,7 +169,7 @@ export function FinalCta() {
           </div>
           <a
             href={`mailto:${company.email}?subject=Strategic%20consultation`}
-            className="border border-[#f4f4f1]/70 bg-[#f4f4f1] px-6 py-4 text-center text-sm font-semibold uppercase tracking-[0.18em] text-[#20202c] transition duration-300 hover:bg-transparent hover:text-[#f4f4f1]"
+            className="interactive-lift border border-[#f4f4f1]/70 bg-[#f4f4f1] px-6 py-4 text-center text-sm font-semibold uppercase tracking-[0.18em] text-[#20202c] transition duration-300 hover:bg-transparent hover:text-[#f4f4f1]"
           >
             Book a strategic consultation
           </a>

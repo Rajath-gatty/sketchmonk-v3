@@ -178,7 +178,7 @@ export function CapabilitiesSection() {
                 aria-selected={isActive}
                 aria-controls={`capability-slide-${index}`}
                 onClick={() => selectSlide(index)}
-                className={`relative h-11 shrink-0 overflow-hidden px-4 text-left text-sm font-medium transition sm:text-base ${
+                className={`relative h-11 shrink-0 overflow-hidden px-4 text-left text-sm font-medium transition duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-0.5 active:translate-y-0 sm:text-base ${
                   isActive
                     ? "bg-[#d2d2ce] text-[#171717]"
                     : "bg-white text-[#9a9a94] hover:text-[#171717]"
@@ -201,7 +201,7 @@ export function CapabilitiesSection() {
           })}
           <Link
             href="/solutions"
-            className="ml-auto shrink-0 border border-[#171717] px-5 py-3 text-xs font-semibold uppercase tracking-[0.08em] transition hover:bg-[#171717] hover:text-white sm:hidden"
+            className="interactive-lift ml-auto shrink-0 border border-[#171717] px-5 py-3 text-xs font-semibold uppercase tracking-[0.08em] transition hover:bg-[#171717] hover:text-white sm:hidden"
           >
             See all
           </Link>
@@ -236,7 +236,7 @@ export function CapabilitiesSection() {
               type="button"
               aria-label="Previous capability slide"
               onClick={selectPreviousSlide}
-              className="pointer-events-auto absolute left-0 top-1/2 grid h-12 w-12 -translate-x-1/2 -translate-y-1/2 place-items-center border border-white/50 bg-black/36 text-white backdrop-blur-md transition duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:border-white hover:bg-white hover:text-black focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/80 sm:-translate-x-[calc(100%+0.75rem)]"
+              className="pointer-events-auto absolute left-0 top-1/2 grid h-12 w-12 -translate-x-1/2 -translate-y-1/2 place-items-center border border-white/50 bg-black/36 text-white backdrop-blur-md transition duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:scale-105 hover:border-white hover:bg-white hover:text-black active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/80 sm:-translate-x-[calc(100%+0.75rem)]"
             >
               <ChevronLeft aria-hidden="true" className="h-5 w-5" />
             </button>
@@ -244,7 +244,7 @@ export function CapabilitiesSection() {
               type="button"
               aria-label="Next capability slide"
               onClick={selectNextSlide}
-              className="pointer-events-auto absolute right-0 top-1/2 grid h-12 w-12 -translate-y-1/2 translate-x-1/2 place-items-center border border-white/50 bg-black/36 text-white backdrop-blur-md transition duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:border-white hover:bg-white hover:text-black focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/80 sm:translate-x-[calc(100%+0.75rem)]"
+              className="pointer-events-auto absolute right-0 top-1/2 grid h-12 w-12 -translate-y-1/2 translate-x-1/2 place-items-center border border-white/50 bg-black/36 text-white backdrop-blur-md transition duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:scale-105 hover:border-white hover:bg-white hover:text-black active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/80 sm:translate-x-[calc(100%+0.75rem)]"
             >
               <ChevronRight aria-hidden="true" className="h-5 w-5" />
             </button>
@@ -322,7 +322,7 @@ function SlideCard({
           </p>
           <Link
             href="/projects"
-            className="inline-flex items-center justify-center border border-white/70 px-5 py-3 text-xs font-semibold uppercase tracking-[0.08em] transition hover:bg-white hover:text-black"
+            className="interactive-lift inline-flex items-center justify-center border border-white/70 px-5 py-3 text-xs font-semibold uppercase tracking-[0.08em] transition hover:bg-white hover:text-black"
           >
             Explore projects
           </Link>

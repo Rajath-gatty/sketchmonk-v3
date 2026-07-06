@@ -20,7 +20,7 @@ export function FinalCtaSection() {
           </div>
           <a
             href="mailto:hello@sketchmonk.com?subject=Strategic%20consultation"
-            className="border border-[#f4f4f1]/70 bg-[#f4f4f1] px-6 py-4 text-center text-sm font-semibold uppercase tracking-[0.18em] text-[#20202c] transition duration-300 hover:bg-transparent hover:text-[#f4f4f1]"
+            className="interactive-lift border border-[#f4f4f1]/70 bg-[#f4f4f1] px-6 py-4 text-center text-sm font-semibold uppercase tracking-[0.18em] text-[#20202c] transition duration-300 hover:bg-transparent hover:text-[#f4f4f1]"
           >
             Book a strategic consultation
           </a>

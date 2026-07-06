@@ -19,7 +19,7 @@ export function TrustMetricsSection() {
             {metrics.map((metric) => (
               <div
                 key={metric.label}
-                className="min-h-44 border-b border-[#20202c]/16 bg-[#f0f0ef] p-5 sm:border-r sm:border-[#20202c]/16 sm:[&:nth-child(2n)]:border-r-0 lg:border-b-0 lg:[&:nth-child(2n)]:border-r lg:last:border-r-0"
+                className="interactive-card min-h-44 border-b border-[#20202c]/16 bg-[#f0f0ef] p-5 sm:border-r sm:border-[#20202c]/16 sm:[&:nth-child(2n)]:border-r-0 lg:border-b-0 lg:[&:nth-child(2n)]:border-r lg:last:border-r-0"
               >
                 <p className="text-4xl font-normal tracking-tight text-[#20202c]">
                   {metric.value}

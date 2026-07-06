@@ -22,7 +22,7 @@ export function SiteNav() {
                   key={item.href}
                   href={item.href}
                   aria-current={active ? "page" : undefined}
-                  className={`theme-link border-b pb-1 transition ${
+                  className={`theme-link interactive-link border-b pb-1 transition ${
                     active ? "theme-link-active" : "border-transparent"
                   }`}
                 >
@@ -34,7 +34,7 @@ export function SiteNav() {
           <div className="flex items-center gap-3">
             <a
               href={`mailto:${company.email}?subject=Strategic%20consultation`}
-              className="theme-button hidden px-5 py-3 text-xs font-semibold uppercase tracking-[0.16em] transition duration-300 sm:inline-flex"
+              className="theme-button interactive-lift hidden px-5 py-3 text-xs font-semibold uppercase tracking-[0.16em] transition duration-300 sm:inline-flex"
             >
               Get Started
             </a>
@@ -70,7 +70,7 @@ export function SiteFooter() {
                   <Link
                     key={link.href}
                     href={link.href}
-                    className="text-sm leading-5 text-zinc-400 transition hover:text-white"
+                    className="interactive-link text-sm leading-5 text-zinc-400 transition hover:text-white"
                   >
                     {link.label}
                   </Link>
@@ -89,7 +89,7 @@ function SiteMenu({ pathname }: { pathname: string }) {
     <details className="group static">
       <summary
         aria-label="Open navigation menu"
-        className="theme-menu-button flex h-11 cursor-pointer list-none items-center gap-3 px-3 text-[11px] font-semibold uppercase tracking-[0.2em] transition [&::-webkit-details-marker]:hidden"
+        className="theme-menu-button interactive-lift flex h-11 cursor-pointer list-none items-center gap-3 px-3 text-[11px] font-semibold uppercase tracking-[0.2em] transition [&::-webkit-details-marker]:hidden"
       >
         <span className="hidden sm:inline">Menu</span>
         <span className="grid gap-1.5">
@@ -139,7 +139,7 @@ function SiteMenu({ pathname }: { pathname: string }) {
                 (item) => (
                   <span
                     key={item}
-                    className="theme-tile px-3 py-4 text-sm font-medium"
+                    className="theme-tile interactive-card px-3 py-4 text-sm font-medium"
                   >
                     {item}
                   </span>
@@ -156,7 +156,7 @@ function SiteMenu({ pathname }: { pathname: string }) {
             </p>
             <a
               href={`mailto:${company.email}?subject=Strategic%20consultation`}
-              className="theme-solid-button mt-5 block px-4 py-3 text-center text-xs font-semibold uppercase tracking-[0.18em] transition"
+              className="theme-solid-button interactive-lift mt-5 block px-4 py-3 text-center text-xs font-semibold uppercase tracking-[0.18em] transition"
             >
               Get Started
             </a>
@@ -181,7 +181,7 @@ function BrandLogo({
   const logoClassName = size === "nav" ? "theme-logo-image" : undefined;
 
   return (
-    <Link href="/" className="flex items-center gap-2.5">
+    <Link href="/" className="flex items-center gap-2.5 transition duration-300 hover:opacity-80">
       <Image
         src={company.logoIcon}
         alt=""
