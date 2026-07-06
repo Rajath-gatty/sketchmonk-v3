@@ -1,13 +1,26 @@
+export type SolutionItem = {
+  title: string;
+  description: string;
+};
+
 export type Solution = {
   slug: string;
+  aliases?: string[];
   title: string;
   eyebrow: string;
   description: string;
   metadataTitle: string;
   metadataDescription: string;
   summary: string;
-  whatWeBuild: string[];
-  principles: string[];
+  heroImage: string;
+  rationale: {
+    title: string;
+    copy: string;
+  };
+  offerings: SolutionItem[];
+  priorities: SolutionItem[];
+  whyChoose: SolutionItem[];
+  featuredWorks: SolutionItem[];
   proof: string[];
   faqs: { question: string; answer: string }[];
   relatedProjects: string[];
@@ -16,163 +29,840 @@ export type Solution = {
 export const solutions: Solution[] = [
   {
     slug: "ai-automation",
-    title: "AI-Centered Automation",
-    eyebrow: "AI operations",
+    title: "Automation Done Right",
+    eyebrow: "AI and automation",
     description:
-      "AI-centered automation systems that connect data, workflow logic, human review, and production operations.",
+      "We build advanced AI agentic solutions that align with your niche and business needs.",
     metadataTitle: "AI Automation Solutions | Sketchmonk",
     metadataDescription:
-      "Sketchmonk builds private AI workflows, internal copilots, decision dashboards, and agentic automation systems for enterprise teams.",
+      "Sketchmonk builds AI agentic solutions, intelligent process automation, AI-powered analytics, computer vision tools, and custom AI products.",
     summary:
-      "Sketchmonk builds AI-centered automation for teams that need intelligence connected to real workflows, permissions, and operating rhythms.",
-    whatWeBuild: [
-      "Private AI workflows and internal copilots",
-      "Decision support interfaces for operational teams",
-      "Agentic task routing with human approval checkpoints",
-      "Knowledge interfaces over internal documents and process data",
-      "Automation dashboards for reporting, escalation, and follow-through",
+      "Designed to work within your context, our AI and automation solutions drive efficiency, innovation, and measurable growth.",
+    heroImage: "/media/services/ai-automation/ai-robo.png",
+    rationale: {
+      title: "Why Automate",
+      copy: "We design and develop intelligent AI-driven products and automation platforms that feature learning systems that evolve with your organization's needs.",
+    },
+    offerings: [
+      {
+        title: "AI-Powered Analytics",
+        description:
+          "Data that thinks ahead through forecasting and pattern recognition.",
+      },
+      {
+        title: "Intelligent Process Automation",
+        description: "Smarter workflows with less repetitive effort.",
+      },
+      {
+        title: "Computer Vision Solutions",
+        description:
+          "Tools that recognize, track, and interpret visuals in real time.",
+      },
+      {
+        title: "Custom AI Solutions",
+        description:
+          "AI built for your business DNA, ecosystem, and measurable outcomes.",
+      },
     ],
-    principles: [
-      "Human review stays visible where judgment matters",
-      "Data context is explicit and auditable",
-      "Automation improves operational speed without hiding risk",
-      "Interfaces are designed around repeatable decisions",
+    priorities: [
+      {
+        title: "Accuracy by Design",
+        description:
+          "Reliable systems with precision embedded into the core product experience.",
+      },
+      {
+        title: "Scalability",
+        description:
+          "Solutions designed to grow with demand, complexity, and adoption.",
+      },
+      {
+        title: "Automation First",
+        description:
+          "Workflow automation that frees teams for strategy and innovation.",
+      },
+      {
+        title: "Ethical AI",
+        description:
+          "Fairness, transparency, and compliance considered in every build.",
+      },
+    ],
+    whyChoose: [
+      {
+        title: "Expertise You Can Trust",
+        description:
+          "5+ years of experience building AI and automation platforms across industries.",
+      },
+      {
+        title: "Proven Results",
+        description:
+          "Trusted by global partners to deliver scalable, intelligent solutions.",
+      },
+      {
+        title: "Scalable Partnership",
+        description:
+          "From MVPs to enterprise-grade systems, Sketchmonk builds alongside teams for long-term success.",
+      },
+    ],
+    featuredWorks: [
+      {
+        title: "AI Face Recognition",
+        description:
+          "A public featured-work signal for AI-driven recognition experiences.",
+      },
+      {
+        title: "Workflow Automation for Security Organization",
+        description:
+          "Automation workflow proof connected to security operations.",
+      },
     ],
     proof: ["Eventus", "IOPEX Technologies", "Greatone", "Superfone"],
-    relatedProjects: ["eventus", "iopex", "greatone"],
     faqs: [
       {
         question: "Does Sketchmonk build AI automation products?",
         answer:
-          "Yes. Sketchmonk builds AI-centered automation systems including private workflows, decision dashboards, internal copilots, agentic task routing, and enterprise integrations.",
+          "Yes. Sketchmonk builds AI-centered automation systems, agentic workflows, analytics dashboards, computer vision tools, and custom AI products.",
       },
       {
         question: "Can Sketchmonk connect AI to existing business systems?",
         answer:
-          "Yes. Sketchmonk designs automation layers that connect process logic, internal data, reporting, and existing enterprise systems with clear permissions and review flows.",
+          "Yes. Sketchmonk designs automation layers around existing process logic, internal data, reporting, and business systems with clear review flows.",
       },
     ],
-  },
-  {
-    slug: "defence-systems",
-    title: "Defence Systems",
-    eyebrow: "High-stakes software",
-    description:
-      "Software interfaces, dashboards, robotics control surfaces, and workflow systems for defence-adjacent and high-stakes environments.",
-    metadataTitle: "Defence Systems Software | Sketchmonk",
-    metadataDescription:
-      "Sketchmonk designs and engineers mission-critical interfaces, robotics dashboards, secure workflows, and operational software for defence-sector contexts.",
-    summary:
-      "Sketchmonk supports defence-sector and high-stakes teams with software interfaces that prioritize clarity, reliability, and fast comprehension.",
-    whatWeBuild: [
-      "Mission dashboards and operational command surfaces",
-      "Secure product interfaces for role-based teams",
-      "Robotics control and monitoring interfaces",
-      "Simulation, workflow, and reporting tools",
-      "Data visualization for complex operating environments",
-    ],
-    principles: [
-      "Critical states must be readable immediately",
-      "Sensitive details stay protected by role and context",
-      "Every interface should support confident action under pressure",
-      "Public copy stays careful when project details are sensitive",
-    ],
-    proof: ["DRDO", "ANSCER Robotics"],
-    relatedProjects: ["drdo", "anscer-robotics"],
-    faqs: [
-      {
-        question: "Does Sketchmonk have defence-sector experience?",
-        answer:
-          "Yes. DRDO is included as defence-sector experience, and public copy stays intentionally high-level where details are sensitive.",
-      },
-      {
-        question: "What does Sketchmonk build for defence contexts?",
-        answer:
-          "Sketchmonk focuses on software: mission interfaces, dashboards, workflow tools, robotics control surfaces, and operational product systems.",
-      },
-    ],
+    relatedProjects: ["eventus", "iopex", "greatone"],
   },
   {
     slug: "cyber-security",
-    title: "Cyber Security Product Engineering",
-    eyebrow: "Secure operations",
+    title: "AI Cybersecurity Products for Resilient Growth",
+    eyebrow: "Cyber security",
     description:
-      "Cyber security product interfaces, SOC dashboards, investigation workflows, risk platforms, and secure reporting systems.",
-    metadataTitle: "Cyber Security Product Engineering | Sketchmonk",
+      "We build AI-enabled cyber security products, analyst workflows, and secure operational platforms for teams that need clarity under pressure.",
+    metadataTitle: "AI Cybersecurity Product Engineering | Sketchmonk",
     metadataDescription:
-      "Sketchmonk builds cyber security product interfaces, SOC dashboards, analyst workflows, alert triage, risk platforms, and secure product systems.",
+      "Sketchmonk builds AI cybersecurity products, SOC dashboards, threat investigation workflows, secure reporting systems, and risk platforms.",
     summary:
-      "Sketchmonk builds cyber security product interfaces that help analysts, operators, and leaders move from signal to action with evidence intact.",
-    whatWeBuild: [
-      "Cyber security product interfaces",
-      "SOC monitoring and alert triage dashboards",
-      "Threat investigation and evidence workflows",
-      "Risk reporting and executive visibility layers",
-      "Role-based access and secure operational interfaces",
+      "Sketchmonk helps cyber teams turn complex signals into resilient products, faster decisions, and secure workflows.",
+    heroImage: "/media/services/cyber-security/cyber-service-new.png",
+    rationale: {
+      title: "Why Cyber Resilience",
+      copy: "Security products need more than dashboards. We design systems that preserve evidence, reduce noise, and help teams act with confidence.",
+    },
+    offerings: [
+      {
+        title: "SOC Dashboards",
+        description:
+          "Operational views that make alerts, status, and escalation paths easier to read.",
+      },
+      {
+        title: "Threat Investigation Workflows",
+        description:
+          "Structured flows for evidence review, triage, and response coordination.",
+      },
+      {
+        title: "Risk Platforms",
+        description:
+          "Secure reporting layers that connect technical signals to business context.",
+      },
+      {
+        title: "AI Security Interfaces",
+        description:
+          "AI-assisted product experiences that help analysts prioritize and act.",
+      },
     ],
-    principles: [
-      "Reduce noise before adding more panels",
-      "Preserve evidence trails and decision context",
-      "Design for analyst speed and escalation clarity",
-      "Keep sensitive actions explicit and auditable",
+    priorities: [
+      {
+        title: "Signal Clarity",
+        description:
+          "Prioritize meaningful security information before adding more panels.",
+      },
+      {
+        title: "Auditability",
+        description:
+          "Keep decisions, permissions, and evidence trails visible and traceable.",
+      },
+      {
+        title: "Analyst Speed",
+        description:
+          "Design workflows that reduce friction across triage, escalation, and review.",
+      },
+      {
+        title: "Secure Foundations",
+        description:
+          "Build interfaces and platforms with role-based controls and operational safety.",
+      },
     ],
-    proof: ["anlyzCyberal", "PocketBits", "Enterprise platforms"],
-    relatedProjects: ["pocketbits", "eventus"],
+    whyChoose: [
+      {
+        title: "Security Product Focus",
+        description:
+          "We understand the product demands behind cyber workflows, dashboards, and investigations.",
+      },
+      {
+        title: "Careful Public Copy",
+        description:
+          "Sensitive project details stay high-level while still communicating capability.",
+      },
+      {
+        title: "Design and Engineering Together",
+        description:
+          "Sketchmonk connects UX clarity with robust implementation for complex security systems.",
+      },
+    ],
+    featuredWorks: [
+      {
+        title: "Security Orchestrations Tool",
+        description:
+          "A workflow platform signal for security operations and coordinated response.",
+      },
+      {
+        title: "Cyber Product Interfaces",
+        description:
+          "Public-facing proof for analyst-focused dashboards and security workflows.",
+      },
+    ],
+    proof: ["anlyzCyberal", "PocketBits", "Eventus"],
     faqs: [
       {
         question: "Does Sketchmonk build cyber security products?",
         answer:
-          "Yes. Sketchmonk builds cyber security product interfaces, analyst workflows, SOC dashboards, alert triage systems, and secure product platforms.",
+          "Yes. Sketchmonk builds cyber security product interfaces, SOC dashboards, analyst workflows, alert triage systems, and secure reporting platforms.",
       },
       {
-        question: "What makes Sketchmonk useful for cyber products?",
+        question: "Can Sketchmonk work on sensitive security products?",
         answer:
-          "Sketchmonk combines product design and engineering so cyber teams can turn complex signals into clear workflows, decision paths, and reporting surfaces.",
+          "Yes. Sketchmonk keeps public copy careful while designing secure, role-aware workflows for high-stakes product environments.",
       },
     ],
+    relatedProjects: ["security-orchestrations-tool", "pocketbits", "eventus"],
   },
   {
-    slug: "enterprise-platforms",
-    title: "Enterprise Platforms",
-    eyebrow: "Operational systems",
+    slug: "business-solutions",
+    aliases: ["enterprise-platforms"],
+    title: "Solutions Tailored for Visionaries",
+    eyebrow: "Business solutions",
     description:
-      "Secure web and mobile platforms for teams that need scalable workflows, dashboards, integrations, and product operations.",
-    metadataTitle: "Enterprise Platform Development | Sketchmonk",
+      "We build scalable business platforms, dashboards, portals, and workflow systems for teams turning ambitious ideas into operational products.",
+    metadataTitle: "Business Solutions and Enterprise Platforms | Sketchmonk",
     metadataDescription:
-      "Sketchmonk builds secure web and mobile platforms, SaaS products, admin systems, operations dashboards, APIs, and workflow tools.",
+      "Sketchmonk builds tailored business solutions, enterprise platforms, SaaS workflows, admin systems, dashboards, portals, and integrations.",
     summary:
-      "Sketchmonk builds secure web and mobile platforms that help organizations run workflows, connect systems, and operate products at scale.",
-    whatWeBuild: [
-      "SaaS products and multi-tenant platforms",
-      "Admin systems and operations dashboards",
-      "Customer portals and mobile product experiences",
-      "API-backed workflows and enterprise integrations",
-      "Reporting, analytics, and internal tooling",
+      "Sketchmonk turns business vision into reliable product systems that support teams, customers, and day-to-day operations.",
+    heroImage: "/media/services/business-solutions/business-chart.png",
+    rationale: {
+      title: "Why Tailored Platforms",
+      copy: "Generic tools rarely match how a growing organization actually works. We shape platforms around workflows, roles, reporting, and scale.",
+    },
+    offerings: [
+      {
+        title: "Enterprise Platforms",
+        description:
+          "Secure web and mobile systems for teams, customers, and operations.",
+      },
+      {
+        title: "Admin Systems",
+        description:
+          "Internal tools that make approvals, reporting, and management faster.",
+      },
+      {
+        title: "Workflow Products",
+        description:
+          "Digital systems that connect process logic, data, and follow-through.",
+      },
+      {
+        title: "Business Dashboards",
+        description:
+          "Decision surfaces that keep performance, status, and activity visible.",
+      },
     ],
-    principles: [
-      "Start with the operating model before the interface",
-      "Build for maintainability and clear ownership",
-      "Make admin workflows fast, legible, and resilient",
-      "Design for scale without losing everyday usability",
+    priorities: [
+      {
+        title: "Operational Fit",
+        description:
+          "Start with how teams actually work before designing the interface.",
+      },
+      {
+        title: "Maintainability",
+        description:
+          "Build systems with clear ownership, stable patterns, and long-term change in mind.",
+      },
+      {
+        title: "Role Clarity",
+        description:
+          "Give each user the right level of access, visibility, and action.",
+      },
+      {
+        title: "Scale Readiness",
+        description:
+          "Prepare platforms for more users, more workflows, and more complexity.",
+      },
+    ],
+    whyChoose: [
+      {
+        title: "Product Strategy Included",
+        description:
+          "We connect business goals to the product structure needed to support them.",
+      },
+      {
+        title: "End-to-End Delivery",
+        description:
+          "Sketchmonk can support discovery, design, architecture, build, and launch.",
+      },
+      {
+        title: "Built for Real Teams",
+        description:
+          "Interfaces are designed for repeat use, not just first impressions.",
+      },
+    ],
+    featuredWorks: [
+      {
+        title: "Financial Management Solution",
+        description:
+          "A business platform signal for structured workflows and reporting.",
+      },
+      {
+        title: "Enterprise Operations Platforms",
+        description:
+          "Public proof for scalable portals, dashboards, and internal systems.",
+      },
     ],
     proof: ["Greatone", "IOPEX Technologies", "Superfone", "Damensch"],
-    relatedProjects: ["eventus", "quickdok", "pocketbits"],
     faqs: [
       {
-        question: "Does Sketchmonk build enterprise platforms?",
+        question: "Does Sketchmonk build enterprise business platforms?",
         answer:
-          "Yes. Sketchmonk builds secure web and mobile platforms, SaaS products, admin systems, operations dashboards, integrations, and workflow tools.",
+          "Yes. Sketchmonk builds business platforms, admin systems, dashboards, portals, workflow tools, and integrations for growing teams.",
       },
       {
-        question: "Can Sketchmonk work with existing engineering teams?",
+        question: "Can existing enterprise links still resolve?",
         answer:
-          "Yes. Sketchmonk can own full product delivery or collaborate with existing teams across discovery, design, architecture, engineering, and deployment.",
+          "Yes. The enterprise-platforms alias resolves to this business solutions content.",
       },
     ],
+    relatedProjects: ["financial-management-solution", "eventus", "quickdok"],
+  },
+  {
+    slug: "saas-products",
+    title: "Build SaaS Products That Power the Future",
+    eyebrow: "SaaS products",
+    description:
+      "We design and engineer SaaS products with scalable architecture, clear onboarding, reliable billing flows, and product experiences built for growth.",
+    metadataTitle: "SaaS Product Development | Sketchmonk",
+    metadataDescription:
+      "Sketchmonk builds SaaS products, multi-tenant platforms, dashboards, subscription flows, onboarding systems, APIs, and admin tools.",
+    summary:
+      "Sketchmonk helps teams shape SaaS ideas into usable, scalable, and maintainable product platforms.",
+    heroImage: "/media/services/saas-products/saas-01.png",
+    rationale: {
+      title: "Why SaaS Needs Product Depth",
+      copy: "SaaS success depends on more than features. We align onboarding, roles, workflows, data, and long-term product operations from the start.",
+    },
+    offerings: [
+      {
+        title: "Multi-Tenant Platforms",
+        description:
+          "Architecture and interfaces built for organizations, users, and permissions.",
+      },
+      {
+        title: "Product Dashboards",
+        description:
+          "Workspaces that make customer activity, metrics, and actions easy to manage.",
+      },
+      {
+        title: "Subscription Workflows",
+        description:
+          "Plans, billing states, and access flows designed around customer clarity.",
+      },
+      {
+        title: "Admin and API Systems",
+        description:
+          "Operational tools and integrations that keep SaaS products manageable.",
+      },
+    ],
+    priorities: [
+      {
+        title: "User Activation",
+        description:
+          "Help new users reach useful outcomes quickly through focused onboarding.",
+      },
+      {
+        title: "Product Scalability",
+        description:
+          "Plan for more customers, features, data, and operational complexity.",
+      },
+      {
+        title: "Clear Permissions",
+        description:
+          "Keep accounts, teams, roles, and ownership understandable.",
+      },
+      {
+        title: "Reliable Iteration",
+        description:
+          "Build a product foundation that can evolve without constant rewrites.",
+      },
+    ],
+    whyChoose: [
+      {
+        title: "SaaS Thinking",
+        description:
+          "We design around activation, retention, operations, and long-term product value.",
+      },
+      {
+        title: "Full-Stack Delivery",
+        description:
+          "Sketchmonk connects UX, frontend, backend, dashboards, and integrations.",
+      },
+      {
+        title: "Launch and Scale Support",
+        description:
+          "From MVPs to maturing platforms, we build with the next stage in mind.",
+      },
+    ],
+    featuredWorks: [
+      {
+        title: "DEX",
+        description:
+          "A public SaaS product signal for scalable platform experiences.",
+      },
+      {
+        title: "Customer and Admin Portals",
+        description:
+          "Proof of SaaS workflows across users, teams, and operations.",
+      },
+    ],
+    proof: ["Superfone", "Quickdok", "Greatone", "IOPEX Technologies"],
+    faqs: [
+      {
+        question: "Does Sketchmonk build SaaS products from scratch?",
+        answer:
+          "Yes. Sketchmonk can support SaaS discovery, design, architecture, engineering, dashboards, integrations, and launch workflows.",
+      },
+      {
+        question: "Can Sketchmonk improve an existing SaaS platform?",
+        answer:
+          "Yes. Sketchmonk can redesign workflows, improve onboarding, modernize interfaces, and extend product architecture for existing SaaS products.",
+      },
+    ],
+    relatedProjects: ["dex", "quickdok", "superfone"],
+  },
+  {
+    slug: "ed-tech",
+    title: "AI-Powered Learning For a Smarter Future",
+    eyebrow: "EdTech",
+    description:
+      "We build learning platforms, AI-assisted education products, dashboards, and content workflows that support learners, educators, and operators.",
+    metadataTitle: "AI EdTech Product Development | Sketchmonk",
+    metadataDescription:
+      "Sketchmonk builds AI-powered EdTech platforms, learning dashboards, student portals, educator tools, content workflows, and education product systems.",
+    summary:
+      "Sketchmonk creates education products that make learning experiences clearer, smarter, and easier to manage.",
+    heroImage: "/media/services/ed-tech/ed-tech.png",
+    rationale: {
+      title: "Why Smarter Learning Products",
+      copy: "Education products need to support motivation, progress, content quality, and operational control. We shape platforms around those everyday needs.",
+    },
+    offerings: [
+      {
+        title: "Learning Platforms",
+        description:
+          "Student and educator experiences for courses, cohorts, and progress.",
+      },
+      {
+        title: "AI Study Tools",
+        description:
+          "Assisted learning experiences for practice, review, and personalization.",
+      },
+      {
+        title: "Educator Dashboards",
+        description:
+          "Visibility into activity, outcomes, content, and learner support.",
+      },
+      {
+        title: "Content Workflows",
+        description:
+          "Systems for publishing, organizing, and managing learning material.",
+      },
+    ],
+    priorities: [
+      {
+        title: "Learner Clarity",
+        description:
+          "Make next steps, progress, and outcomes easy to understand.",
+      },
+      {
+        title: "Personalization",
+        description:
+          "Use AI thoughtfully to adapt support without overwhelming learners.",
+      },
+      {
+        title: "Educator Control",
+        description:
+          "Give teaching teams practical tools to manage content and intervention.",
+      },
+      {
+        title: "Accessible Experiences",
+        description:
+          "Design learning products that are readable, responsive, and inclusive.",
+      },
+    ],
+    whyChoose: [
+      {
+        title: "Human-Centered AI",
+        description:
+          "We use AI to support learning behavior, not replace thoughtful education design.",
+      },
+      {
+        title: "Platform Experience",
+        description:
+          "Sketchmonk builds the dashboards, portals, and workflows education products need.",
+      },
+      {
+        title: "Designed for Adoption",
+        description:
+          "Interfaces are shaped for repeated use by learners, teachers, and operations teams.",
+      },
+    ],
+    featuredWorks: [
+      {
+        title: "AI Learning Experiences",
+        description:
+          "Product signals for personalized education and learner progress.",
+      },
+      {
+        title: "Education Dashboards",
+        description:
+          "Public proof for managing content, cohorts, and learning activity.",
+      },
+    ],
+    proof: ["Learning product platforms", "AI-assisted workflows"],
+    faqs: [
+      {
+        question: "Does Sketchmonk build EdTech platforms?",
+        answer:
+          "Yes. Sketchmonk builds learning platforms, student portals, educator dashboards, AI study tools, and content management workflows.",
+      },
+      {
+        question: "Can AI be included in the learning experience?",
+        answer:
+          "Yes. Sketchmonk can design AI-assisted learning features for personalization, practice, review, recommendations, and operational support.",
+      },
+    ],
+    relatedProjects: ["dex", "quickdok"],
+  },
+  {
+    slug: "health-tech",
+    title: "Building the Future of Healthcare",
+    eyebrow: "HealthTech",
+    description:
+      "We build healthcare platforms, patient and provider workflows, appointment systems, dashboards, and secure product experiences for modern care.",
+    metadataTitle: "HealthTech Product Development | Sketchmonk",
+    metadataDescription:
+      "Sketchmonk builds healthcare platforms, patient portals, provider dashboards, appointment workflows, secure health product systems, and care experiences.",
+    summary:
+      "Sketchmonk helps healthcare teams create secure, usable product systems for care delivery, coordination, and operations.",
+    heroImage: "/media/services/health-tech/doctor.png",
+    rationale: {
+      title: "Why Healthcare Products Need Care",
+      copy: "Healthcare software must balance clarity, trust, privacy, and operational detail. We design systems that support patients, providers, and care teams.",
+    },
+    offerings: [
+      {
+        title: "Patient Portals",
+        description:
+          "Simple interfaces for appointments, updates, records, and care access.",
+      },
+      {
+        title: "Provider Dashboards",
+        description:
+          "Clinical and operational views that help teams manage activity.",
+      },
+      {
+        title: "Care Workflows",
+        description:
+          "Digital flows for scheduling, intake, follow-up, and coordination.",
+      },
+      {
+        title: "Secure Health Platforms",
+        description:
+          "Product systems designed around privacy, roles, and reliability.",
+      },
+    ],
+    priorities: [
+      {
+        title: "Trust and Clarity",
+        description:
+          "Make sensitive actions understandable for patients and care teams.",
+      },
+      {
+        title: "Workflow Reliability",
+        description:
+          "Support scheduling, intake, and follow-up without unnecessary friction.",
+      },
+      {
+        title: "Privacy Awareness",
+        description:
+          "Keep access, visibility, and sensitive data handling front of mind.",
+      },
+      {
+        title: "Responsive Access",
+        description:
+          "Design experiences that work across devices and care contexts.",
+      },
+    ],
+    whyChoose: [
+      {
+        title: "Care-Aware Product Design",
+        description:
+          "We shape interfaces around real healthcare moments and user confidence.",
+      },
+      {
+        title: "Secure Platform Thinking",
+        description:
+          "Sketchmonk builds with roles, data sensitivity, and workflow continuity in mind.",
+      },
+      {
+        title: "Operational Depth",
+        description:
+          "We support the dashboards and back-office tools behind patient experiences.",
+      },
+    ],
+    featuredWorks: [
+      {
+        title: "Quickdok",
+        description:
+          "A healthcare product signal for appointments and care workflows.",
+      },
+      {
+        title: "Provider Workflow Systems",
+        description:
+          "Proof for dashboards, portals, and operational healthcare experiences.",
+      },
+    ],
+    proof: ["Quickdok", "Healthcare workflow systems"],
+    faqs: [
+      {
+        question: "Does Sketchmonk build healthcare software?",
+        answer:
+          "Yes. Sketchmonk builds healthcare platforms, patient portals, provider dashboards, appointment systems, and care workflow products.",
+      },
+      {
+        question: "Can Sketchmonk design secure health product workflows?",
+        answer:
+          "Yes. Sketchmonk designs role-aware, privacy-conscious product experiences for sensitive healthcare workflows.",
+      },
+    ],
+    relatedProjects: ["quickdok"],
+  },
+  {
+    slug: "ecommerce-solutions",
+    title: "From Idea to Checkout, We Build It All",
+    eyebrow: "Ecommerce",
+    description:
+      "We build ecommerce experiences, storefronts, checkout flows, product catalogs, campaign sites, and operational tools that help brands sell online.",
+    metadataTitle: "Ecommerce Solution Development | Sketchmonk",
+    metadataDescription:
+      "Sketchmonk builds ecommerce storefronts, checkout flows, product catalogs, campaign websites, customer experiences, and commerce operations tools.",
+    summary:
+      "Sketchmonk helps brands move from ecommerce idea to polished buying experience with the systems behind it.",
+    heroImage: "/media/services/ecommerce-solutions/e-commerce.png",
+    rationale: {
+      title: "Why Commerce Needs Flow",
+      copy: "Every ecommerce detail affects trust and conversion. We design the path from discovery to checkout so customers can move with confidence.",
+    },
+    offerings: [
+      {
+        title: "Storefront Experiences",
+        description:
+          "Product-led shopping interfaces that make browsing and buying easier.",
+      },
+      {
+        title: "Checkout Flows",
+        description:
+          "Conversion-focused flows for cart, payment, confirmation, and recovery.",
+      },
+      {
+        title: "Campaign Websites",
+        description:
+          "Launch-ready pages that support offers, product drops, and brand moments.",
+      },
+      {
+        title: "Commerce Operations",
+        description:
+          "Admin tools and integrations for catalogs, orders, customers, and reporting.",
+      },
+    ],
+    priorities: [
+      {
+        title: "Conversion Clarity",
+        description:
+          "Keep product value, pricing, actions, and checkout steps obvious.",
+      },
+      {
+        title: "Brand Trust",
+        description:
+          "Create buying experiences that feel polished, consistent, and credible.",
+      },
+      {
+        title: "Mobile First",
+        description:
+          "Design commerce flows for fast decisions on smaller screens.",
+      },
+      {
+        title: "Operational Control",
+        description:
+          "Support the teams managing products, campaigns, orders, and reporting.",
+      },
+    ],
+    whyChoose: [
+      {
+        title: "Idea to Launch",
+        description:
+          "Sketchmonk can support strategy, design, build, integrations, and rollout.",
+      },
+      {
+        title: "Conversion-Minded UX",
+        description:
+          "We focus on the customer journey as much as the visual polish.",
+      },
+      {
+        title: "Commerce Systems",
+        description:
+          "We build the backend workflows that keep ecommerce experiences running.",
+      },
+    ],
+    featuredWorks: [
+      {
+        title: "Cultsport Campaign Website",
+        description:
+          "A campaign commerce signal for branded product experiences.",
+      },
+      {
+        title: "Product Discovery and Checkout",
+        description:
+          "Public proof for shopping flows from browsing through purchase.",
+      },
+    ],
+    proof: ["Cultsport", "Damensch", "Brand campaign platforms"],
+    faqs: [
+      {
+        question: "Does Sketchmonk build ecommerce websites?",
+        answer:
+          "Yes. Sketchmonk builds ecommerce storefronts, campaign websites, product catalogs, checkout flows, and commerce operations tools.",
+      },
+      {
+        question: "Can Sketchmonk improve checkout conversion?",
+        answer:
+          "Yes. Sketchmonk can redesign browsing, cart, checkout, and recovery flows to reduce friction and improve customer confidence.",
+      },
+    ],
+    relatedProjects: ["cultsport-campaign-website", "damensch"],
+  },
+  {
+    slug: "bespoke-websites",
+    title: "Websites That Work. User flows That Convert.",
+    eyebrow: "Bespoke websites",
+    description:
+      "We design and build bespoke websites, campaign pages, product narratives, and conversion-focused user flows for brands that need more than a template.",
+    metadataTitle: "Bespoke Website Design and Development | Sketchmonk",
+    metadataDescription:
+      "Sketchmonk builds bespoke websites, marketing sites, campaign pages, product storytelling pages, conversion flows, and responsive web experiences.",
+    summary:
+      "Sketchmonk creates websites that communicate clearly, feel distinctive, and guide users toward meaningful action.",
+    heroImage: "/media/services/bespoke-websites/bespoke-01.png",
+    rationale: {
+      title: "Why Bespoke Websites",
+      copy: "A high-performing website needs sharp messaging, strong visual direction, fast interaction, and flows built around real user intent.",
+    },
+    offerings: [
+      {
+        title: "Brand Websites",
+        description:
+          "Distinctive web experiences that explain who you are and why it matters.",
+      },
+      {
+        title: "Campaign Pages",
+        description:
+          "Focused pages for launches, offers, products, and market moments.",
+      },
+      {
+        title: "Product Storytelling",
+        description:
+          "Narrative-led pages that make complex products easier to understand.",
+      },
+      {
+        title: "Conversion Flows",
+        description:
+          "User journeys designed around inquiry, signup, purchase, or lead capture.",
+      },
+    ],
+    priorities: [
+      {
+        title: "Message First",
+        description:
+          "Clarify the offer before decorating the interface.",
+      },
+      {
+        title: "Responsive Craft",
+        description:
+          "Make pages feel intentional across desktop, tablet, and mobile.",
+      },
+      {
+        title: "Performance Awareness",
+        description:
+          "Balance rich visuals with speed, readability, and stable layouts.",
+      },
+      {
+        title: "Conversion Focus",
+        description:
+          "Shape content and interaction around the next useful user action.",
+      },
+    ],
+    whyChoose: [
+      {
+        title: "Strategy Meets Craft",
+        description:
+          "Sketchmonk combines content structure, UX, visual design, and engineering.",
+      },
+      {
+        title: "Built Beyond Templates",
+        description:
+          "Each website is shaped around the brand, audience, and business goal.",
+      },
+      {
+        title: "Launch-Ready Execution",
+        description:
+          "We build responsive, maintainable pages ready for real-world use.",
+      },
+    ],
+    featuredWorks: [
+      {
+        title: "Cultsport Campaign Website",
+        description:
+          "A public website signal for launch-focused storytelling and conversion.",
+      },
+      {
+        title: "Brand and Product Websites",
+        description:
+          "Proof of bespoke web experiences across products, campaigns, and companies.",
+      },
+    ],
+    proof: ["Cultsport", "Damensch", "Superfone", "Greatone"],
+    faqs: [
+      {
+        question: "Does Sketchmonk build custom websites?",
+        answer:
+          "Yes. Sketchmonk builds bespoke websites, campaign pages, product storytelling pages, and conversion-focused web experiences.",
+      },
+      {
+        question: "Can Sketchmonk handle both design and development?",
+        answer:
+          "Yes. Sketchmonk supports messaging, UX, visual design, responsive frontend development, and launch execution.",
+      },
+    ],
+    relatedProjects: ["cultsport-campaign-website", "damensch", "superfone"],
   },
 ];
 
 export function getSolution(slug: string) {
-  return solutions.find((solution) => solution.slug === slug);
+  return solutions.find(
+    (solution) => solution.slug === slug || solution.aliases?.includes(slug),
+  );
 }
-
