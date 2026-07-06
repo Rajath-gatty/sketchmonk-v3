@@ -102,7 +102,7 @@ export function CapabilitiesSection() {
     immediate: reducedMotion,
     config: {
       mass: 1,
-      tension: 170,
+      tension: 100,
       friction: 28,
       clamp: true,
     },
@@ -132,7 +132,7 @@ export function CapabilitiesSection() {
       className="bg-[#e8e8e5] py-20 text-[#171717] lg:py-24"
     >
       <div className="site-container">
-        <div className="mb-10 flex items-end justify-between gap-6">
+        {/* <div className="mb-10 flex items-end justify-between gap-6">
           <div className="max-w-3xl">
             <p className="text-xs font-semibold uppercase tracking-[0.28em] text-[#6843e6]">
               Product systems
@@ -147,7 +147,7 @@ export function CapabilitiesSection() {
           >
             See all
           </Link>
-        </div>
+        </div> */}
 
         <div
           className="flex items-center gap-3 overflow-x-auto pb-2"
@@ -238,13 +238,11 @@ function SlideCard({
 }) {
   const cardSpring = useSpring({
     opacity: isActive ? 1 : 0.72,
-    transform: isActive
-      ? "translate3d(0px, 0, 0) scale(1)"
-      : "translate3d(0px, 14px, 0) scale(0.985)",
+    transform: isActive ? "scale(1)" : " scale(0.95)",
     immediate: reducedMotion,
     config: {
-      mass: 0.8,
-      tension: 170,
+      mass: 1,
+      tension: 140,
       friction: 24,
       clamp: true,
     },
@@ -253,7 +251,7 @@ function SlideCard({
     from: { hover: 0 },
     to: { hover: 0 },
     immediate: reducedMotion,
-    config: { mass: 0.6, tension: 240, friction: 20, clamp: true },
+    config: { mass: 0.6, tension: 100, friction: 20, clamp: true },
   }));
   const animatedImageStyle = {
     transform: hoverSpring.hover.to(
@@ -280,7 +278,7 @@ function SlideCard({
           <p className="text-sm font-semibold uppercase tracking-[0.16em] text-white/78">
             {slide.kicker}
           </p>
-          <h3 className="mt-4 text-4xl font-semibold leading-[0.96] tracking-tight text-white sm:text-5xl lg:text-6xl">
+          <h3 className="mt-4 text-3xl font-semibold leading-[0.96] tracking-tight text-white sm:text-4xl lg:text-5xl">
             {slide.title}
           </h3>
           <p className="mt-6 max-w-2xl text-base leading-7 text-white/78 sm:text-lg">
