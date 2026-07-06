@@ -128,7 +128,11 @@ export const solutions: Solution[] = [
           "Yes. Sketchmonk designs automation layers around existing process logic, internal data, reporting, and business systems with clear review flows.",
       },
     ],
-    relatedProjects: ["eventus", "iopex", "greatone"],
+    relatedProjects: [
+      "eventus",
+      "security-orchestrations-tool",
+      "financial-management-solution",
+    ],
   },
   {
     slug: "cyber-security",
@@ -441,7 +445,7 @@ export const solutions: Solution[] = [
           "Yes. Sketchmonk can redesign workflows, improve onboarding, modernize interfaces, and extend product architecture for existing SaaS products.",
       },
     ],
-    relatedProjects: ["dex", "quickdok", "superfone"],
+    relatedProjects: ["dex", "quickdok", "eventus"],
   },
   {
     slug: "ed-tech",
@@ -753,7 +757,7 @@ export const solutions: Solution[] = [
           "Yes. Sketchmonk can redesign browsing, cart, checkout, and recovery flows to reduce friction and improve customer confidence.",
       },
     ],
-    relatedProjects: ["cultsport-campaign-website", "damensch"],
+    relatedProjects: ["cultsport-campaign-website", "cultfit"],
   },
   {
     slug: "bespoke-websites",
@@ -857,7 +861,7 @@ export const solutions: Solution[] = [
           "Yes. Sketchmonk supports messaging, UX, visual design, responsive frontend development, and launch execution.",
       },
     ],
-    relatedProjects: ["cultsport-campaign-website", "damensch", "superfone"],
+    relatedProjects: ["cultsport-campaign-website", "cultfit", "eventus"],
   },
 ];
 
