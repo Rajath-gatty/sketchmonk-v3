@@ -45,12 +45,12 @@ export const footerLinkGroups = [
     links: [
       { label: "Solutions Overview", href: "/solutions" },
       { label: "AI Automation", href: "/solutions/ai-automation" },
-      { label: "Defence Systems", href: "/solutions/defence-systems" },
       { label: "Cyber Security", href: "/solutions/cyber-security" },
       {
-        label: "Enterprise Platforms",
-        href: "/solutions/enterprise-platforms",
+        label: "Business Solutions",
+        href: "/solutions/business-solutions",
       },
+      { label: "SaaS Products", href: "/solutions/saas-products" },
     ],
   },
   {

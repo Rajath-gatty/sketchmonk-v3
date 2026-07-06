@@ -28,7 +28,7 @@ export const industries: Industry[] = [
       "Simulation and reporting surfaces",
     ],
     projects: ["DRDO", "ANSCER Robotics"],
-    relatedSolutions: ["defence-systems", "cyber-security"],
+    relatedSolutions: ["cyber-security"],
     faqs: [
       {
         question: "Does Sketchmonk work in defence technology?",
