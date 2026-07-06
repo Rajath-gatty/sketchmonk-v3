@@ -17,7 +17,7 @@ export const company = {
 };
 
 export const metrics = [
-  { value: "13+", label: "years building digital products" },
+  { value: "16+", label: "years building digital products" },
   { value: "300+", label: "clients served globally" },
   { value: "25+", label: "product, design, and engineering specialists" },
   { value: "4.8/5", label: "average client satisfaction" },
@@ -47,7 +47,10 @@ export const footerLinkGroups = [
       { label: "AI Automation", href: "/solutions/ai-automation" },
       { label: "Defence Systems", href: "/solutions/defence-systems" },
       { label: "Cyber Security", href: "/solutions/cyber-security" },
-      { label: "Enterprise Platforms", href: "/solutions/enterprise-platforms" },
+      {
+        label: "Enterprise Platforms",
+        href: "/solutions/enterprise-platforms",
+      },
     ],
   },
   {
@@ -169,4 +172,3 @@ export const publicRoutes = [
   "/ai-portfolio.md",
   "/ai-faq.md",
 ] as const;
-

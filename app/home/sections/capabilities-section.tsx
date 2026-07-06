@@ -11,7 +11,7 @@ import {
   useSyncExternalStore,
 } from "react";
 
-const SLIDE_DURATION = 5600;
+const SLIDE_DURATION = 7000;
 
 type CapabilitySlide = {
   tab: string;
@@ -47,7 +47,7 @@ const slides: CapabilitySlide[] = [
     title: "Cyber-resilient platforms for monitoring, response, and governance",
     description:
       "We design and engineer systems that make risk, incidents, approvals, and compliance states visible to the people accountable for them.",
-    image: "/media/home/security.png",
+    image: "/media/home/cyber-security.png",
     proof: "Built for auditability, role clarity, and fast incident response",
   },
   {
@@ -66,12 +66,14 @@ const slides: CapabilitySlide[] = [
     description:
       "Telemetry views, production workflows, inventory visibility, service operations, and automation shaped around teams on the ground.",
     image: "/media/home/robot.png",
-    proof: "Technology experience across robotics, manufacturing, and industrial automation",
+    proof:
+      "Technology experience across robotics, manufacturing, and industrial automation",
   },
 ];
 
 export function CapabilitiesSection() {
   const [activeIndex, setActiveIndex] = useState(0);
+  const [timerResetKey, setTimerResetKey] = useState(0);
   const reducedMotion = usePrefersReducedMotion();
   const viewportRef = useRef<HTMLDivElement>(null);
   const slideRef = useRef<HTMLDivElement>(null);
@@ -82,17 +84,19 @@ export function CapabilitiesSection() {
   const slideGap = viewportWidth >= 640 ? 24 : 16;
   const centeredOffset =
     slideWidth > 0 && viewportWidth > 0
-      ? (viewportWidth - slideWidth) / 2 -
-        activeIndex * (slideWidth + slideGap)
+      ? (viewportWidth - slideWidth) / 2 - activeIndex * (slideWidth + slideGap)
       : 0;
 
-  const progressSpring = useSpring({
-    from: { progress: 0 },
-    to: { progress: 1 },
-    reset: true,
-    immediate: reducedMotion,
-    config: { duration: SLIDE_DURATION },
-  });
+  const [progressSpring] = useSpring(
+    {
+      from: { progress: 0 },
+      to: { progress: 1 },
+      reset: true,
+      immediate: reducedMotion,
+      config: { duration: SLIDE_DURATION },
+    },
+    [activeIndex, timerResetKey, reducedMotion],
+  );
   const trackSpring = useSpring({
     transform: `translate3d(${centeredOffset}px, 0, 0)`,
     immediate: reducedMotion,
@@ -109,12 +113,18 @@ export function CapabilitiesSection() {
       return;
     }
 
-    const timer = window.setInterval(() => {
+    const timer = window.setTimeout(() => {
       setActiveIndex((current) => (current + 1) % slides.length);
+      setTimerResetKey((current) => current + 1);
     }, SLIDE_DURATION);
 
-    return () => window.clearInterval(timer);
-  }, [reducedMotion]);
+    return () => window.clearTimeout(timer);
+  }, [activeIndex, timerResetKey, reducedMotion]);
+
+  const selectSlide = (index: number) => {
+    setActiveIndex(index);
+    setTimerResetKey((current) => current + 1);
+  };
 
   return (
     <section
@@ -155,7 +165,7 @@ export function CapabilitiesSection() {
                 role="tab"
                 aria-selected={isActive}
                 aria-controls={`capability-slide-${index}`}
-                onClick={() => setActiveIndex(index)}
+                onClick={() => selectSlide(index)}
                 className={`relative h-11 shrink-0 overflow-hidden px-4 text-left text-sm font-medium transition sm:text-base ${
                   isActive
                     ? "bg-[#d2d2ce] text-[#171717]"
@@ -165,7 +175,7 @@ export function CapabilitiesSection() {
                 <span className="relative z-10">{slide.tab}</span>
                 {isActive ? (
                   <animated.span
-                    key={slide.tab}
+                    key={`${slide.tab}-${timerResetKey}`}
                     className="tab-progress absolute inset-x-0 bottom-0 h-0.5 bg-[#171717]"
                     style={{
                       transform: progressSpring.progress.to(
@@ -265,9 +275,7 @@ function SlideCard({
       <div className="absolute inset-0 bg-gradient-to-r from-black/90 via-black/42 to-black/8" />
       <div className="absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-black/72 to-transparent" />
 
-      <div
-        className="relative z-10 flex h-full flex-col justify-between p-6 sm:p-8 lg:p-10"
-      >
+      <div className="relative z-10 flex h-full flex-col justify-between p-6 sm:p-8 lg:p-10">
         <div className="max-w-3xl bg-[#1d1d1f]/88 p-6 backdrop-blur-sm sm:p-8">
           <p className="text-sm font-semibold uppercase tracking-[0.16em] text-white/78">
             {slide.kicker}
@@ -363,8 +371,7 @@ function usePrefersReducedMotion() {
 
       return () => mediaQuery.removeEventListener("change", onStoreChange);
     },
-    () =>
-      window.matchMedia("(prefers-reduced-motion: reduce)").matches,
+    () => window.matchMedia("(prefers-reduced-motion: reduce)").matches,
     () => false,
   );
 }
