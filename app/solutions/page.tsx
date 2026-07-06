@@ -31,9 +31,9 @@ export default function SolutionsPage() {
           }}
         />
         <PageHero
-          eyebrow="Solutions"
-          title="Solutions for high-stakes product teams."
-          copy="Sketchmonk builds the software surfaces, automation layers, and secure platforms that help serious teams operate with clarity."
+          eyebrow="Services"
+          title="Technology services built around AI, security, platforms, commerce, learning, health, and bespoke web experiences."
+          copy="Sketchmonk turns public service strengths from the live site into crawlable inner pages with clear offerings, build principles, proof, and related work."
         />
         <section className="bg-[#e8e8e5] py-24">
           <div className="site-container">

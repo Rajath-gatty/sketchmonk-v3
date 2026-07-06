@@ -53,7 +53,7 @@ export const industries: Industry[] = [
       "Facility and process visibility tools",
     ],
     projects: ["IOPEX Technologies", "ANSCER Robotics"],
-    relatedSolutions: ["enterprise-platforms", "ai-automation"],
+    relatedSolutions: ["business-solutions", "ai-automation"],
     faqs: [
       {
         question: "Can Sketchmonk build manufacturing operations software?",
@@ -78,7 +78,7 @@ export const industries: Industry[] = [
       "Inventory and order management dashboards",
     ],
     projects: ["Damensch", "CULT.FIT"],
-    relatedSolutions: ["enterprise-platforms"],
+    relatedSolutions: ["business-solutions"],
     faqs: [
       {
         question: "Does Sketchmonk build retail platforms?",
@@ -103,7 +103,7 @@ export const industries: Industry[] = [
       "Appointment and payment systems",
     ],
     projects: ["QuickDok", "ANSCER Robotics"],
-    relatedSolutions: ["enterprise-platforms"],
+    relatedSolutions: ["business-solutions"],
     faqs: [
       {
         question: "Can Sketchmonk build telemedicine products?",
@@ -128,7 +128,7 @@ export const industries: Industry[] = [
       "Portfolio and analytics interfaces",
     ],
     projects: ["PocketBits", "Paisa"],
-    relatedSolutions: ["cyber-security", "enterprise-platforms"],
+    relatedSolutions: ["cyber-security", "business-solutions"],
     faqs: [
       {
         question: "Does Sketchmonk build FinTech products?",

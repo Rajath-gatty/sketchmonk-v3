@@ -38,9 +38,9 @@ export default function ProjectsPage() {
           }}
         />
         <PageHero
-          eyebrow="Proof"
-          title="Proof across defence, robotics, fintech, healthcare, retail, and automation."
-          copy="Selected client work that shows Sketchmonk's range across high-stakes and enterprise product engineering."
+          eyebrow="Projects"
+          title="Loved by Users. Backed by Technology."
+          copy="15 years of crafting products, with public proof across security, finance, fitness, business operations, defence, robotics, healthcare, commerce, and automation."
         />
         <section className="bg-[#e8e8e5] py-24">
           <div className="site-container">
