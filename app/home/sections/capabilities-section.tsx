@@ -33,16 +33,7 @@ const slides: CapabilitySlide[] = [
     image: "/media/home/defence.png",
     proof: "Experience across DRDO-linked work and secure operational products",
   },
-  {
-    tab: "AI AUTOMATION",
-    kicker: "AI Transformation",
-    title:
-      "AI powered systems & Agents that turn operational work into execution loops",
-    description:
-      "Private AI workflows, human review, reporting, and decision interfaces for teams that need speed without losing control.",
-    image: "/media/home/ai.png",
-    proof: "Automation programs for regulated, multi-step business operations",
-  },
+
   {
     tab: "CYBERSECURITY",
     kicker: "Engineering for Cyber security. ",
@@ -52,6 +43,16 @@ const slides: CapabilitySlide[] = [
       "We design and engineer systems that make risk, incidents, approvals, and compliance states visible to the people accountable for them.",
     image: "/media/home/cyber-security.png",
     proof: "Built for auditability, role clarity, and fast incident response",
+  },
+  {
+    tab: "AI AUTOMATION",
+    kicker: "AI Transformation",
+    title:
+      "AI powered systems & Agents that turn operational work into execution loops",
+    description:
+      "Private AI workflows, human review, reporting, and decision interfaces for teams that need speed without losing control.",
+    image: "/media/home/ai.png",
+    proof: "Automation programs for regulated, multi-step business operations",
   },
   {
     tab: "SECURITY OPERATIONS",
@@ -303,7 +304,7 @@ function SlideCard({
       <div className="absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-black/72 to-transparent" />
 
       <div className="relative z-10 flex h-full flex-col justify-between p-6 sm:p-8 lg:p-10">
-        <div className="max-w-2xl bg-[#1d1d1f]/88 p-6 backdrop-blur-sm sm:p-8">
+        <div className="max-w-2xl bg-[#1d1d1f]/60 p-6 backdrop-blur-sm sm:p-8">
           <p className="text-sm font-semibold uppercase tracking-[0.16em] text-white/78">
             {slide.kicker}
           </p>
