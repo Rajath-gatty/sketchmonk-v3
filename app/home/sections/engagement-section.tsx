@@ -1,5 +1,5 @@
-import { engagementSteps } from "../content";
 import { company } from "../../content/site";
+import { engagementSteps } from "../content";
 
 export function EngagementSection() {
   return (
@@ -7,16 +7,16 @@ export function EngagementSection() {
       <div className="site-container">
         <div className="grid gap-8 border-t border-[#20202c]/28 pt-7 lg:grid-cols-[0.8fr_1.2fr]">
           <div>
-            <p className="text-xs font-semibold uppercase tracking-[0.28em] text-[#6843e6]">
+            {/* <p className="text-xs font-semibold uppercase tracking-[0.28em] text-[#6843e6]">
               How we engage
-            </p>
+            </p> */}
             <h2 className="mt-5 text-4xl font-normal leading-[1.06] tracking-tight text-[#20202c] sm:text-6xl">
-              Engagement model
+              How We Build
             </h2>
           </div>
           <p className="max-w-2xl text-lg leading-8 text-[#55555b] lg:pt-12">
-            A structured path from strategic discovery through design,
-            engineering, deployment, and operational support.
+            We map the mission, define the product path, and deliver the first
+            deployable system.
           </p>
         </div>
 
@@ -26,9 +26,7 @@ export function EngagementSection() {
               key={step}
               className="group min-h-56 border-b border-[#20202c]/16 bg-[#f0f0ef] p-5 transition duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] hover:bg-[#f7f7f4] lg:border-b-0 lg:border-r lg:border-[#20202c]/16 lg:last:border-r-0"
             >
-              <p className="text-sm text-[#20202c]/48">
-                /0.{index + 1}
-              </p>
+              <p className="text-sm text-[#20202c]/48">/0.{index + 1}</p>
               <p className="mt-28 text-xl font-normal leading-tight text-[#20202c] transition-transform duration-500 group-hover:translate-x-1">
                 {step}
               </p>

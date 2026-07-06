@@ -5,17 +5,18 @@ import { useState, useSyncExternalStore } from "react";
 import { testimonials } from "../content";
 
 const partnerQuotes = [
-  ...testimonials.map((testimonial) => ({
-    name: testimonial.role,
-    quote: testimonial.quote,
-    person: testimonial.person,
-  })),
   {
     name: "DRDO",
     quote:
       "High-stakes product engineering with public details kept intentionally focused and careful.",
     person: "Defence-sector work",
   },
+  ...testimonials.map((testimonial) => ({
+    name: testimonial.role,
+    quote: testimonial.quote,
+    person: testimonial.person,
+  })),
+
   {
     name: "Eventus",
     quote:
@@ -54,7 +55,8 @@ export function PartnersSection() {
       <div className="site-container">
         <div className="flex flex-col gap-8 border-t border-[#20202c]/32 pt-7 lg:flex-row lg:items-start lg:justify-between">
           <h3 className="max-w-5xl text-[2.6rem] font-normal leading-[1.08] tracking-tight text-[#20202c] sm:text-5xl">
-            What our partners say about us
+            {/* What our partners say about us */}
+            Years, Not Projects
           </h3>
 
           <div className="flex gap-3 lg:pt-2">

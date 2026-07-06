@@ -26,7 +26,7 @@ type CapabilitySlide = {
 const slides: CapabilitySlide[] = [
   {
     tab: "DEFENCE",
-    kicker: "MISSION SOFTWARE",
+    kicker: "AI For Defence",
     title: "Automation Built for the Unforgiving",
     description:
       "Command dashboards, field workflows, and secure product layers shaped for defence, public sector, and critical operations.",
@@ -35,8 +35,9 @@ const slides: CapabilitySlide[] = [
   },
   {
     tab: "AI AUTOMATION",
-    kicker: "AI OPERATIONS",
-    title: "AI-Powered Command for Every Outcome",
+    kicker: "AI Transformation",
+    title:
+      "AI powered systems & Agents that turn operational work into execution loops",
     description:
       "Private AI workflows, human review, reporting, and decision interfaces for teams that need speed without losing control.",
     image: "/media/home/ai.png",
@@ -44,9 +45,9 @@ const slides: CapabilitySlide[] = [
   },
   {
     tab: "CYBERSECURITY",
-    kicker: "SECURE PRODUCTS",
+    kicker: "Engineering for Cyber security. ",
     title:
-      "The decision layer for cybersecurity companies building mission-critical systems",
+      "The decision layer for Cybersecurity companies building mission critical systems.",
     description:
       "We design and engineer systems that make risk, incidents, approvals, and compliance states visible to the people accountable for them.",
     image: "/media/home/cyber-security.png",
@@ -63,8 +64,8 @@ const slides: CapabilitySlide[] = [
   },
   {
     tab: "ROBOTICS & MANUFACTURING",
-    kicker: "INDUSTRIAL SYSTEMS",
-    title: "From Data to Dominance, By Design",
+    kicker: "Usable Interfaces for Robotics & Manufacturing",
+    title: "From Data to dominance, By Design",
     description:
       "Telemetry views, production workflows, inventory visibility, service operations, and automation shaped around teams on the ground.",
     image: "/media/home/robot.png",

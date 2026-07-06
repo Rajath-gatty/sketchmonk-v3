@@ -91,11 +91,11 @@ export const priorityDomains = [
   "Defence",
   "Cyber security",
   "AI automation",
-  "Robotics and industrial automation",
+  "Manufacturing & Industrial automation",
 ] as const;
 
 export const secondaryDomains = [
-  "Manufacturing",
+  // "Manufacturing",
   "Retail and commerce",
   "FinTech",
   "Healthcare",

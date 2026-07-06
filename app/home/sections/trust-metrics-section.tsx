@@ -6,14 +6,16 @@ export function TrustMetricsSection() {
       <div className="site-container">
         <div className="grid gap-8 border-t border-[#20202c]/28 pt-7 lg:grid-cols-[0.65fr_1.35fr]">
           <div>
-            <p className="text-xs font-semibold uppercase tracking-[0.28em] text-[#6843e6]">
+            {/* <p className="text-xs font-semibold uppercase tracking-[0.28em] text-[#6843e6]">
               Company facts
-            </p>
+            </p> */}
             <h2 className="mt-5 max-w-xl text-3xl font-normal leading-tight tracking-tight text-[#20202c] sm:text-5xl">
-              Experience behind the operating layer.
+              Proven.
+              <br /> Trusted.
+              <br /> Deployed.
             </h2>
           </div>
-          <div className="grid border-y border-[#20202c]/16 sm:grid-cols-2 lg:grid-cols-5">
+          <div className="grid border border-[#20202c]/16 sm:grid-cols-2 lg:grid-cols-5">
             {metrics.map((metric) => (
               <div
                 key={metric.label}

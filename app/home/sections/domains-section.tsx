@@ -1,8 +1,12 @@
+import { MoveUpRight } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import { priorityDomains, secondaryDomains } from "../content";
 
-const domainVisuals: Record<string, { image: string; href: string; note: string }> = {
+const domainVisuals: Record<
+  string,
+  { image: string; href: string; note: string }
+> = {
   Defence: {
     image: "/media/home/defence.png",
     href: "/industries/defence",
@@ -18,16 +22,16 @@ const domainVisuals: Record<string, { image: string; href: string; note: string 
     href: "/solutions/ai-automation",
     note: "Agentic workflows, human review, and operational intelligence loops.",
   },
-  "Robotics and industrial automation": {
+  "Manufacturing & Industrial automation": {
     image: "/media/home/robot.png",
     href: "/industries/manufacturing",
     note: "Telemetry, robotics controls, and real-time industrial interfaces.",
   },
-  Manufacturing: {
-    image: "/media/home/robot.png",
-    href: "/industries/manufacturing",
-    note: "Production workflows, plant visibility, and service operations.",
-  },
+  // Manufacturing: {
+  //   image: "/media/home/robot.png",
+  //   href: "/industries/manufacturing",
+  //   note: "Production workflows, plant visibility, and service operations.",
+  // },
   "Retail and commerce": {
     image: "/media/project-consumer-platform-photo.png",
     href: "/industries/retail",
@@ -69,20 +73,19 @@ export function DomainsSection() {
       <div className="site-container">
         <div className="grid gap-8 border-t border-[#20202c]/28 pt-7 lg:grid-cols-[0.8fr_1.2fr]">
           <div>
-            <p className="text-xs font-semibold uppercase tracking-[0.28em] text-[#6843e6]">
+            {/* <p className="text-xs font-semibold uppercase tracking-[0.28em] text-[#6843e6]">
               Offerings
-            </p>
+            </p> */}
             <h2 className="mt-5 max-w-2xl text-4xl font-normal leading-[1.06] tracking-tight text-[#20202c] sm:text-6xl">
-              Product systems for operational domains.
+              Building Systems That Cannot Fail.
             </h2>
           </div>
           <p className="max-w-2xl text-lg leading-8 text-[#55555b] lg:pt-12">
-            Defence, cyber security, AI automation, robotics, industrial
-            systems, and enterprise platforms share one requirement: the
-            interface has to make complex work legible.
+            Engineered systems. Human clarity. Mission critical products built
+            without compromise.
           </p>
         </div>
-        <div className="mt-14 grid border-y border-[#20202c]/16 sm:grid-cols-2 lg:grid-cols-5">
+        <div className="mt-14 grid border border-[#20202c]/16 sm:grid-cols-2 lg:grid-cols-5">
           {domains.map((domain, index) => (
             <Link
               key={domain.name}
@@ -120,6 +123,38 @@ export function DomainsSection() {
               </div>
             </Link>
           ))}
+
+          <Link
+            key={"contact"}
+            href={"/contact"}
+            className="group relative min-h-56 overflow-hidden border-b border-[#20202c]/16 bg-[#f0f0ef] p-5 outline-none transition duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] hover:bg-[#171717] focus-visible:ring-2 focus-visible:ring-[#6843e6] focus-visible:ring-offset-2 focus-visible:ring-offset-[#e8e8e5] sm:border-r sm:border-[#20202c]/16 lg:[&:nth-child(5n)]:border-r-0 lg:[&:nth-last-child(-n+5)]:border-b-0"
+          >
+            <div className="absolute inset-0 bg-[#f0f0ef]  transition duration-500 group-hover:bg-[#6D49E6] group-focus-visible:bg-[#6D49E6]" />
+            <div className="absolute inset-0 opacity-0 transition duration-500 group-hover:opacity-100 group-focus-visible:opacity-100">
+              <div className="absolute inset-0 bg-gradient-to-t from-black/88 via-black/38 to-black/16" />
+            </div>
+
+            <div className="absolute inset-0 opacity-0 transition duration-500 group-hover:opacity-100 group-focus-visible:opacity-100">
+              <MoveUpRight
+                size={40}
+                className="absolute right-1 top-1 text-white"
+              />
+            </div>
+
+            <div className="relative z-10 min-h-48 flex flex-col justify-end">
+              {/* <p className="text-sm text-[#20202c]/48 transition duration-500 group-hover:text-white/62 group-focus-visible:text-white/62">
+                {String(10).padStart(2, "0")}
+              </p> */}
+              <div className="mt-auto">
+                <p className="flex items-start justify-between gap-4 text-3xl font-light leading-tight text-[#20202c] transition duration-500 group-hover:-translate-y-2 group-hover:text-white group-focus-visible:-translate-y-2 group-focus-visible:text-white">
+                  Write <br /> to us
+                </p>
+                <p className="mt-4 translate-y-3 text-sm leading-6 text-white/76 opacity-0 transition duration-500 group-hover:translate-y-0 group-hover:opacity-100 group-focus-visible:translate-y-0 group-focus-visible:opacity-100">
+                  {/* {domain.note} */}
+                </p>
+              </div>
+            </div>
+          </Link>
         </div>
       </div>
     </section>
