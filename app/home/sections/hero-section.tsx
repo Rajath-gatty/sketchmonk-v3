@@ -18,7 +18,7 @@ export function HeroSection() {
       <div className="absolute inset-0 -z-10 bg-[radial-gradient(circle_at_52%_46%,rgba(104,67,230,0.22),transparent_30rem)]" />
       <div className="mx-auto flex min-h-[calc(100vh-10rem)] max-w-7xl flex-col justify-center">
         <div className="relative mx-auto w-full max-w-6xl pt-20 text-center">
-          <h1 className="mx-auto max-w-6xl text-5xl font-semibold leading-[0.92] tracking-normal text-white sm:text-7xl lg:text-8xl">
+          <h1 className="mx-auto max-w-6xl text-4xl font-semibold leading-[0.92] tracking-normal text-white sm:text-5xl lg:text-6xl">
             Mission-Grade AI for Every Decision
           </h1>
         </div>
