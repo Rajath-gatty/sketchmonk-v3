@@ -1,6 +1,7 @@
 "use client";
 
 import { animated, useSpring } from "@react-spring/web";
+import { ChevronLeft, ChevronRight } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import {
@@ -26,7 +27,7 @@ const slides: CapabilitySlide[] = [
   {
     tab: "DEFENCE",
     kicker: "MISSION SOFTWARE",
-    title: "High-stakes interfaces for teams working where clarity matters",
+    title: "Automation Built for the Unforgiving",
     description:
       "Command dashboards, field workflows, and secure product layers shaped for defence, public sector, and critical operations.",
     image: "/media/home/defence.png",
@@ -35,7 +36,7 @@ const slides: CapabilitySlide[] = [
   {
     tab: "AI AUTOMATION",
     kicker: "AI OPERATIONS",
-    title: "Agentic systems that turn operational work into execution loops",
+    title: "AI-Powered Command for Every Outcome",
     description:
       "Private AI workflows, human review, reporting, and decision interfaces for teams that need speed without losing control.",
     image: "/media/home/ai.png",
@@ -44,7 +45,8 @@ const slides: CapabilitySlide[] = [
   {
     tab: "CYBERSECURITY",
     kicker: "SECURE PRODUCTS",
-    title: "Cyber-resilient platforms for monitoring, response, and governance",
+    title:
+      "The decision layer for cybersecurity companies building mission-critical systems",
     description:
       "We design and engineer systems that make risk, incidents, approvals, and compliance states visible to the people accountable for them.",
     image: "/media/home/cyber-security.png",
@@ -53,7 +55,7 @@ const slides: CapabilitySlide[] = [
   {
     tab: "SECURITY OPERATIONS",
     kicker: "OPERATIONAL SECURITY",
-    title: "Security operations software for teams accountable in real time",
+    title: "Operational Intelligence, Fully Automated",
     description:
       "Incident queues, command views, approvals, escalation paths, and audit trails designed for high-pressure operating environments.",
     image: "/media/home/security.png",
@@ -62,7 +64,7 @@ const slides: CapabilitySlide[] = [
   {
     tab: "ROBOTICS & MANUFACTURING",
     kicker: "INDUSTRIAL SYSTEMS",
-    title: "Operational software for robotics, manufacturing, and plant teams",
+    title: "From Data to Dominance, By Design",
     description:
       "Telemetry views, production workflows, inventory visibility, service operations, and automation shaped around teams on the ground.",
     image: "/media/home/robot.png",
@@ -124,6 +126,14 @@ export function CapabilitiesSection() {
   const selectSlide = (index: number) => {
     setActiveIndex(index);
     setTimerResetKey((current) => current + 1);
+  };
+
+  const selectPreviousSlide = () => {
+    selectSlide((activeIndex - 1 + slides.length) % slides.length);
+  };
+
+  const selectNextSlide = () => {
+    selectSlide((activeIndex + 1) % slides.length);
   };
 
   return (
@@ -208,7 +218,7 @@ export function CapabilitiesSection() {
               <div
                 key={slide.tab}
                 ref={index === 0 ? slideRef : undefined}
-                className="w-[86vw] shrink-0 sm:w-[78vw] xl:w-[76vw] 2xl:w-[72vw]"
+                className=" shrink-0  site-container "
               >
                 <SlideCard
                   slide={slide}
@@ -219,6 +229,24 @@ export function CapabilitiesSection() {
               </div>
             ))}
           </animated.div>
+          <div className="site-container pointer-events-none absolute inset-y-0 left-1/2 z-30 -translate-x-1/2">
+            <button
+              type="button"
+              aria-label="Previous capability slide"
+              onClick={selectPreviousSlide}
+              className="pointer-events-auto absolute left-0 top-1/2 grid h-12 w-12 -translate-x-1/2 -translate-y-1/2 place-items-center border border-white/50 bg-black/36 text-white backdrop-blur-md transition duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:border-white hover:bg-white hover:text-black focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/80 sm:-translate-x-[calc(100%+0.75rem)]"
+            >
+              <ChevronLeft aria-hidden="true" className="h-5 w-5" />
+            </button>
+            <button
+              type="button"
+              aria-label="Next capability slide"
+              onClick={selectNextSlide}
+              className="pointer-events-auto absolute right-0 top-1/2 grid h-12 w-12 -translate-y-1/2 translate-x-1/2 place-items-center border border-white/50 bg-black/36 text-white backdrop-blur-md transition duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:border-white hover:bg-white hover:text-black focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/80 sm:translate-x-[calc(100%+0.75rem)]"
+            >
+              <ChevronRight aria-hidden="true" className="h-5 w-5" />
+            </button>
+          </div>
         </div>
       </div>
     </section>
@@ -274,7 +302,7 @@ function SlideCard({
       <div className="absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-black/72 to-transparent" />
 
       <div className="relative z-10 flex h-full flex-col justify-between p-6 sm:p-8 lg:p-10">
-        <div className="max-w-3xl bg-[#1d1d1f]/88 p-6 backdrop-blur-sm sm:p-8">
+        <div className="max-w-2xl bg-[#1d1d1f]/88 p-6 backdrop-blur-sm sm:p-8">
           <p className="text-sm font-semibold uppercase tracking-[0.16em] text-white/78">
             {slide.kicker}
           </p>
