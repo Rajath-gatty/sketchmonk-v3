@@ -127,9 +127,17 @@ export function DomainsSection() {
           <Link
             key={"contact"}
             href={"/contact"}
-            className="group relative min-h-56 overflow-hidden border-b border-[#20202c]/16 bg-[#f0f0ef] p-5 outline-none transition duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] hover:bg-[#171717] focus-visible:ring-2 focus-visible:ring-[#6843e6] focus-visible:ring-offset-2 focus-visible:ring-offset-[#e8e8e5] sm:border-r sm:border-[#20202c]/16 lg:[&:nth-child(5n)]:border-r-0 lg:[&:nth-last-child(-n+5)]:border-b-0"
+            className="
+            group relative min-h-56 overflow-hidden 
+            border-b border-[#20202c]/16 bg-[#6D49E6]/80
+             p-5 outline-none transition duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] 
+             hover:bg-[#171717] focus-visible:ring-2 focus-visible:ring-[#6843e6] 
+             focus-visible:ring-offset-2 focus-visible:ring-offset-[#e8e8e5] 
+             sm:border-r sm:border-[#20202c]/16 lg:[&:nth-child(5n)]:border-r-0 
+             lg:[&:nth-last-child(-n+5)]:border-b-0
+             "
           >
-            <div className="absolute inset-0 bg-[#f0f0ef]  transition duration-500 group-hover:bg-[#6D49E6] group-focus-visible:bg-[#6D49E6]" />
+            <div className="absolute inset-0 bg-[#6D49E6]/80  transition duration-500 group-hover:bg-[#6D49E6] group-focus-visible:bg-[#6D49E6]" />
             <div className="absolute inset-0 opacity-0 transition duration-500 group-hover:opacity-100 group-focus-visible:opacity-100">
               <div className="absolute inset-0 bg-gradient-to-t from-black/88 via-black/38 to-black/16" />
             </div>
@@ -141,12 +149,12 @@ export function DomainsSection() {
               />
             </div>
 
-            <div className="relative z-10 min-h-48 flex flex-col justify-end">
+            <div className="relative z-10 min-h-56 flex flex-col justify-end">
               {/* <p className="text-sm text-[#20202c]/48 transition duration-500 group-hover:text-white/62 group-focus-visible:text-white/62">
                 {String(10).padStart(2, "0")}
               </p> */}
               <div className="mt-auto">
-                <p className="flex items-start justify-between gap-4 text-3xl font-light leading-tight text-[#20202c] transition duration-500 group-hover:-translate-y-2 group-hover:text-white group-focus-visible:-translate-y-2 group-focus-visible:text-white">
+                <p className="flex items-start justify-between gap-4 text-3xl font-light leading-tight text-white transition duration-500 group-hover:-translate-y-2 group-hover:text-white group-focus-visible:-translate-y-2 group-focus-visible:text-white">
                   Write <br /> to us
                 </p>
                 <p className="mt-4 translate-y-3 text-sm leading-6 text-white/76 opacity-0 transition duration-500 group-hover:translate-y-0 group-hover:opacity-100 group-focus-visible:translate-y-0 group-focus-visible:opacity-100">
