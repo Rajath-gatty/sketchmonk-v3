@@ -51,8 +51,16 @@ assertIncludes("app/projects/page.tsx", "Loved by Users. Backed by Technology.")
 
 assertIncludes("app/content/site.ts", "/solutions/ai-automation");
 assertIncludes("app/content/site.ts", "/solutions/bespoke-websites");
-assertIncludes("app/ai-services.md/route.ts", "Automation Done Right");
-assertIncludes("app/ai-portfolio.md/route.ts", "Security Orchestrations Tool");
+assertIncludes("app/ai-services.md/route.ts", "solutions");
+assertIncludes("app/ai-services.md/route.ts", "solution.title");
+assertNotIncludes("app/ai-services.md/route.ts", "requiredServiceSignals");
+assertNotIncludes("app/ai-services.md/route.ts", "Required service signals");
+assertIncludes("app/ai-portfolio.md/route.ts", "projects");
+assertIncludes("app/ai-portfolio.md/route.ts", "supportingProjects");
+assertIncludes("app/ai-portfolio.md/route.ts", "projectDisplayName(project)");
+assertIncludes("app/ai-portfolio.md/route.ts", "capitalizeWords(project.title)");
+assertNotIncludes("app/ai-portfolio.md/route.ts", "requiredPortfolioSignals");
+assertNotIncludes("app/ai-portfolio.md/route.ts", "Required portfolio signals");
 assertIncludes("app/static-content.md/route.ts", "Loved by Users. Backed by Technology.");
 
 assertNotIncludes("app/page.tsx", "Automation Done Right");

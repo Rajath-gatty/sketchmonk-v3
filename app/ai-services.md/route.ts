@@ -1,11 +1,5 @@
 import { solutions } from "../content/solutions";
 
-const requiredServiceSignals = [
-  "Automation Done Right",
-  "AI Cybersecurity Products for Resilient Growth",
-  "Websites That Work. User flows That Convert.",
-] as const;
-
 function buildServicesMarkdown() {
   return `# Sketchmonk AI Services and Solutions
 
@@ -20,9 +14,6 @@ ${solution.offerings.map((offering) => `- ${offering.title}: ${offering.descript
 `,
   )
   .join("\n")}
-
-Required service signals:
-${requiredServiceSignals.map((signal) => `- ${signal}`).join("\n")}
 `;
 }
 
