@@ -47,7 +47,10 @@ assertIncludes("app/content/projects.ts", 'slug: "security-orchestrations-tool"'
 assertIncludes("app/content/projects.ts", 'slug: "dex"');
 assertIncludes("app/content/projects.ts", 'slug: "cultsport-campaign-website"');
 assertIncludes("app/content/projects.ts", 'slug: "financial-management-solution"');
-assertIncludes("app/projects/page.tsx", "Loved by Users. Backed by Technology.");
+assertIncludes(
+  "app/projects/sections/projects-hero-section.tsx",
+  "The Work We Ship To Critical Missions",
+);
 
 assertIncludes("app/content/site.ts", "/solutions/ai-automation");
 assertIncludes("app/content/site.ts", "/solutions/bespoke-websites");
