@@ -1,18 +1,21 @@
 export function FinalCtaSection() {
   return (
-    <section id="contact" className="bg-[#e8e8e5] pt-0 pb-24 text-[#20202c] lg:pb-28">
+    <section
+      id="contact"
+      className="bg-[#e8e8e5] pt-0 pb-24 text-[#20202c] lg:pb-28"
+    >
       <div className="site-container border-t border-[#20202c]/28 pt-7">
-        <p className="text-xs font-semibold uppercase tracking-[0.28em] text-[#6843e6]">
+        {/* <p className="text-xs font-semibold uppercase tracking-[0.28em] text-[#6843e6]">
           Strategic consultation
-        </p>
+        </p> */}
         <div className="mt-6 grid gap-10 bg-[#20202c] p-7 text-[#f4f4f1] sm:p-10 lg:grid-cols-[1fr_auto] lg:items-end lg:p-14">
           <div>
             <h2 className="max-w-4xl text-4xl font-normal leading-tight tracking-tight sm:text-6xl">
-              Bring us the system that has to work.
+              Build with us. Deploy with us. Win with us.
             </h2>
             <p className="mt-6 max-w-2xl text-lg leading-8 text-[#d4d4d0]">
-              We will map the opportunity, identify the product path, and
-              define the first deployable version.
+              {` We don't deliver projects and walk away. We build with you, inside
+              your mission.`}
             </p>
           </div>
           <a

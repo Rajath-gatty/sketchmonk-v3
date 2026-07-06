@@ -28,7 +28,7 @@ export function ProofSection() {
               alt=""
               fill
               sizes="(max-width: 1024px) 100vw, 48vw"
-              className="object-cover transition duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-105"
+              className="object-cover origin-left transition duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-105"
               unoptimized
             />
             <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/18 to-transparent" />
