@@ -21,7 +21,7 @@ export function ProofSection() {
         <div className="grid gap-12 lg:grid-cols-2 lg:items-stretch">
           <Link
             href="/projects/drdo"
-            className="group relative min-h-[30rem] overflow-hidden bg-[#111] lg:min-h-[36rem]"
+            className="interactive-card group relative min-h-[30rem] overflow-hidden bg-[#111] lg:min-h-[36rem]"
           >
             <Image
               src="/media/home/proof-section/drdo.png"
@@ -57,7 +57,7 @@ export function ProofSection() {
               {featuredClientLogos.map((logo) => (
                 <div
                   key={logo.name}
-                  className="flex h-24 items-center justify-center border-b border-[#20202c]/14 bg-[#f0f0ef] px-4 sm:border-b-0 sm:border-r sm:border-[#20202c]/14 sm:last:border-r-0"
+                  className="interactive-card flex h-24 items-center justify-center border-b border-[#20202c]/14 bg-[#f0f0ef] px-4 sm:border-b-0 sm:border-r sm:border-[#20202c]/14 sm:last:border-r-0"
                 >
                   <Image
                     src={logo.src}
@@ -71,7 +71,7 @@ export function ProofSection() {
             </div>
             <Link
               href="/projects"
-              className="mt-10 inline-flex w-fit border border-[#20202c] px-5 py-3 text-xs font-semibold uppercase tracking-[0.12em] transition hover:bg-[#20202c] hover:text-white"
+              className="interactive-lift mt-10 inline-flex w-fit border border-[#20202c] px-5 py-3 text-xs font-semibold uppercase tracking-[0.12em] transition hover:bg-[#20202c] hover:text-white"
             >
               Explore work
             </Link>

@@ -239,6 +239,63 @@ img {
   color: var(--chrome-text);
 }
 
+.interactive-lift,
+.interactive-card,
+.interactive-link {
+  transition-duration: 260ms;
+  transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.interactive-lift {
+  transition-property: transform, box-shadow, background-color, border-color, color, opacity;
+}
+
+.interactive-lift:hover,
+.interactive-lift:focus-visible {
+  transform: translate3d(0, -2px, 0);
+  box-shadow: 0 16px 34px rgba(32, 32, 44, 0.12);
+}
+
+.interactive-lift:active {
+  transform: translate3d(0, 0, 0) scale(0.985);
+}
+
+.interactive-card {
+  transition-property: transform, box-shadow, background-color, border-color, color, opacity, filter;
+}
+
+.interactive-card:hover,
+.interactive-card:focus-within {
+  transform: translate3d(0, -4px, 0);
+  box-shadow: 0 18px 42px rgba(32, 32, 44, 0.11);
+}
+
+.interactive-link {
+  position: relative;
+  transition-property: color, opacity;
+}
+
+.interactive-link::after {
+  content: "";
+  position: absolute;
+  inset-inline: 0;
+  bottom: -0.18rem;
+  height: 1px;
+  background: currentColor;
+  opacity: 0;
+  transform: scaleX(0.65);
+  transform-origin: left;
+  transition:
+    opacity 220ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 220ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.interactive-link:hover::after,
+.interactive-link:focus-visible::after {
+  opacity: 0.55;
+  transform: scaleX(1);
+}
+
 .bleed-container-start {
   padding-left: 1rem;
 }
@@ -332,6 +389,22 @@ img {
 
   .signal-scan::after {
     animation: none;
+  }
+
+  .interactive-lift,
+  .interactive-card,
+  .interactive-link,
+  .interactive-link::after {
+    transition-duration: 0.01ms !important;
+  }
+
+  .interactive-lift:hover,
+  .interactive-lift:focus-visible,
+  .interactive-lift:active,
+  .interactive-card:hover,
+  .interactive-card:focus-within {
+    transform: none;
+    box-shadow: none;
   }
 }
 

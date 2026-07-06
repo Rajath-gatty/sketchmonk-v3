@@ -29,13 +29,13 @@ export function HeroSection() {
           <div className="flex flex-col justify-center gap-3 sm:flex-row">
             <a
               href="#contact"
-              className="border border-white bg-white px-6 py-4 text-center text-sm font-semibold uppercase tracking-[0.18em] text-black transition hover:bg-transparent hover:text-white"
+              className="interactive-lift border border-white bg-white px-6 py-4 text-center text-sm font-semibold uppercase tracking-[0.18em] text-black transition hover:bg-transparent hover:text-white"
             >
               Get Started
             </a>
             <a
               href="#work"
-              className="border border-white/25 px-6 py-4 text-center text-sm font-semibold uppercase tracking-[0.18em] text-white transition hover:border-white hover:bg-white hover:text-black"
+              className="interactive-lift border border-white/25 px-6 py-4 text-center text-sm font-semibold uppercase tracking-[0.18em] text-white transition hover:border-white hover:bg-white hover:text-black"
             >
               Explore impact
             </a>

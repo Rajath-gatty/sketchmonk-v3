@@ -64,7 +64,7 @@ export function PartnersSection() {
               type="button"
               onClick={goToPrevious}
               aria-label="Previous partner testimonial"
-              className="grid h-11 w-11 place-items-center border border-[#20202c]/45 text-xl text-[#20202c] transition duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:bg-[#20202c] hover:text-[#f4f4f1]"
+              className="interactive-lift grid h-11 w-11 place-items-center border border-[#20202c]/45 text-xl text-[#20202c] transition duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:bg-[#20202c] hover:text-[#f4f4f1]"
             >
               {"<"}
             </button>
@@ -72,7 +72,7 @@ export function PartnersSection() {
               type="button"
               onClick={goToNext}
               aria-label="Next partner testimonial"
-              className="grid h-11 w-11 place-items-center border border-[#20202c]/45 text-xl text-[#20202c] transition duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:bg-[#20202c] hover:text-[#f4f4f1]"
+              className="interactive-lift grid h-11 w-11 place-items-center border border-[#20202c]/45 text-xl text-[#20202c] transition duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:bg-[#20202c] hover:text-[#f4f4f1]"
             >
               {">"}
             </button>
@@ -103,7 +103,7 @@ export function PartnersSection() {
               key={quote.name}
               aria-label={`Show ${quote.name} testimonial`}
               onClick={() => setActiveIndex(index)}
-              className={`h-1.5 transition-all duration-300 ${
+              className={`h-1.5 transition-all duration-300 hover:-translate-y-0.5 active:translate-y-0 ${
                 activeIndex === index
                   ? "w-12 bg-[#20202c]"
                   : "w-6 bg-[#20202c]/24 hover:bg-[#20202c]/50"
@@ -127,7 +127,7 @@ function PartnerSlide({
 }) {
   return (
     <article
-      className={`relative flex min-h-[25rem] w-[18rem] shrink-0 flex-col justify-between overflow-hidden bg-[#f0f0ef] p-5 transition duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] sm:min-h-[25.25rem] sm:w-[18.25rem] sm:p-6 ${
+      className={`interactive-card relative flex min-h-[25rem] w-[18rem] shrink-0 flex-col justify-between overflow-hidden bg-[#f0f0ef] p-5 transition duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] sm:min-h-[25.25rem] sm:w-[18.25rem] sm:p-6 ${
         active
           ? "opacity-100"
           : "opacity-65 grayscale-[0.15] hover:opacity-100 hover:grayscale-0"
