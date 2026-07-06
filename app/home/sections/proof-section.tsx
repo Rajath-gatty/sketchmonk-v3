@@ -1,17 +1,17 @@
 import Image from "next/image";
 import Link from "next/link";
-import { proofCards } from "../content";
 
 const featuredClientLogos = [
   { name: "DRDO", src: "/media/clients/drdo.png" },
-  { name: "Government of India", src: "/media/clients/government-of-india.png" },
+  {
+    name: "Government of India",
+    src: "/media/clients/government-of-india.png",
+  },
   { name: "Trend Micro", src: "/media/clients/trend-micro.png" },
   { name: "Cleanstart", src: "/media/clients/cleanstart.png" },
 ] as const;
 
 export function ProofSection() {
-  const [featured] = proofCards;
-
   return (
     <section
       id="work"
@@ -24,7 +24,7 @@ export function ProofSection() {
             className="group relative min-h-[30rem] overflow-hidden bg-[#111] lg:min-h-[36rem]"
           >
             <Image
-              src="/media/home/defence.png"
+              src="/media/home/proof-section/drdo.png"
               alt=""
               fill
               sizes="(max-width: 1024px) 100vw, 48vw"
@@ -34,18 +34,18 @@ export function ProofSection() {
             <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/18 to-transparent" />
             <div className="absolute inset-x-0 bottom-0 p-6 sm:p-8">
               <p className="text-xs font-semibold uppercase tracking-[0.22em] text-white/70">
-                {featured.client} / {featured.sector}
+                DRDO / DEFENSE
               </p>
               <p className="mt-4 max-w-xl text-2xl leading-tight text-white sm:text-3xl">
-                {featured.title}
+                {"AI  for defense: from command centers to the field"}
               </p>
             </div>
           </Link>
 
           <div className="flex min-h-[30rem] flex-col justify-center bg-[#f8f8f5] p-8 lg:min-h-[36rem] lg:p-14">
-            <p className="text-xs font-semibold uppercase tracking-[0.28em] text-[#6843e6]">
+            {/* <p className="text-xs font-semibold uppercase tracking-[0.28em] text-[#6843e6]">
               Featured proof
-            </p>
+            </p> */}
             <h2 className="mt-6 text-5xl font-normal leading-[1.05] tracking-tight sm:text-6xl lg:text-[5.2rem]">
               Building Where Speed Meets Certainty
             </h2>
@@ -53,7 +53,7 @@ export function ProofSection() {
               At SketchMonk, design and build technology for environments where
               seconds count. AI-powered systems that perform without compromise.
             </p>
-            <div className="mt-10 grid grid-cols-2 border-y border-[#20202c]/14 sm:grid-cols-4">
+            <div className="mt-10 grid grid-cols-2 border border-[#20202c]/14 sm:grid-cols-4">
               {featuredClientLogos.map((logo) => (
                 <div
                   key={logo.name}
