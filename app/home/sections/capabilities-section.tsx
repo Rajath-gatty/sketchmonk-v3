@@ -26,7 +26,7 @@ const slides: CapabilitySlide[] = [
   {
     tab: "DEFENCE",
     kicker: "MISSION SOFTWARE",
-    title: "High-stakes interfaces for teams working where clarity matters",
+    title: "Automation Built for the Unforgiving",
     description:
       "Command dashboards, field workflows, and secure product layers shaped for defence, public sector, and critical operations.",
     image: "/media/home/defence.png",
@@ -35,7 +35,7 @@ const slides: CapabilitySlide[] = [
   {
     tab: "AI AUTOMATION",
     kicker: "AI OPERATIONS",
-    title: "Agentic systems that turn operational work into execution loops",
+    title: "AI-Powered Command for Every Outcome",
     description:
       "Private AI workflows, human review, reporting, and decision interfaces for teams that need speed without losing control.",
     image: "/media/home/ai.png",
@@ -44,7 +44,8 @@ const slides: CapabilitySlide[] = [
   {
     tab: "CYBERSECURITY",
     kicker: "SECURE PRODUCTS",
-    title: "Cyber-resilient platforms for monitoring, response, and governance",
+    title:
+      "The decision layer for cybersecurity companies building mission-critical systems",
     description:
       "We design and engineer systems that make risk, incidents, approvals, and compliance states visible to the people accountable for them.",
     image: "/media/home/cyber-security.png",
@@ -53,7 +54,7 @@ const slides: CapabilitySlide[] = [
   {
     tab: "SECURITY OPERATIONS",
     kicker: "OPERATIONAL SECURITY",
-    title: "Security operations software for teams accountable in real time",
+    title: "Operational Intelligence, Fully Automated",
     description:
       "Incident queues, command views, approvals, escalation paths, and audit trails designed for high-pressure operating environments.",
     image: "/media/home/security.png",
@@ -62,7 +63,7 @@ const slides: CapabilitySlide[] = [
   {
     tab: "ROBOTICS & MANUFACTURING",
     kicker: "INDUSTRIAL SYSTEMS",
-    title: "Operational software for robotics, manufacturing, and plant teams",
+    title: "From Data to Dominance, By Design",
     description:
       "Telemetry views, production workflows, inventory visibility, service operations, and automation shaped around teams on the ground.",
     image: "/media/home/robot.png",
@@ -208,7 +209,7 @@ export function CapabilitiesSection() {
               <div
                 key={slide.tab}
                 ref={index === 0 ? slideRef : undefined}
-                className="w-[86vw] shrink-0 sm:w-[78vw] xl:w-[76vw] 2xl:w-[72vw]"
+                className=" shrink-0  site-container "
               >
                 <SlideCard
                   slide={slide}
@@ -274,7 +275,7 @@ function SlideCard({
       <div className="absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-black/72 to-transparent" />
 
       <div className="relative z-10 flex h-full flex-col justify-between p-6 sm:p-8 lg:p-10">
-        <div className="max-w-3xl bg-[#1d1d1f]/88 p-6 backdrop-blur-sm sm:p-8">
+        <div className="max-w-2xl bg-[#1d1d1f]/88 p-6 backdrop-blur-sm sm:p-8">
           <p className="text-sm font-semibold uppercase tracking-[0.16em] text-white/78">
             {slide.kicker}
           </p>
