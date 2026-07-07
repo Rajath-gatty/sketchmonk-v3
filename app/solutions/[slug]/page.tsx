@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import { notFound } from "next/navigation";
 import {
   CardGrid,
@@ -18,7 +19,10 @@ type Props = {
 };
 
 export function generateStaticParams() {
-  return solutions.map((solution) => ({ slug: solution.slug }));
+  return solutions.flatMap((solution) => [
+    { slug: solution.slug },
+    ...(solution.aliases ?? []).map((slug) => ({ slug })),
+  ]);
 }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
@@ -92,20 +96,17 @@ export default async function SolutionPage({ params }: Props) {
           title={solution.title}
           copy={solution.summary}
         />
-        <section className="bg-[#e8e8e5] py-24">
+        <section className="bg-[#e8e8e5] pb-24">
           <div className="site-container">
-            <SectionIntro
-              eyebrow="What we build"
-              title="Operational Product Surfaces"
-              copy={solution.description}
-            />
-            <div className="mt-12">
-              <CardGrid
-                cards={solution.whatWeBuild.map((item) => ({
-                  title: item,
-                  description:
-                    "Designed and engineered as part of a secure product system with clear ownership, roles, and operating context.",
-                }))}
+            <div className="relative min-h-[24rem] overflow-hidden bg-[#101018]">
+              <Image
+                src={solution.heroImage}
+                alt=""
+                fill
+                sizes="100vw"
+                className="object-cover"
+                priority
+                unoptimized
               />
             </div>
           </div>
@@ -113,17 +114,43 @@ export default async function SolutionPage({ params }: Props) {
         <section className="bg-[#e8e8e5] py-24">
           <div className="site-container">
             <SectionIntro
-              eyebrow="Principles"
-              title="How We Design For Stakes"
-              copy="The design system is shaped around speed, reliability, confidence, and careful handling of sensitive context."
+              eyebrow="Rationale"
+              title={solution.rationale.title}
+              copy={solution.rationale.copy}
+            />
+          </div>
+        </section>
+        <section className="bg-[#e8e8e5] py-24">
+          <div className="site-container">
+            <SectionIntro
+              eyebrow="Offerings"
+              title="What We Build"
+              copy={solution.description}
+            />
+            <div className="mt-12">
+              <CardGrid cards={solution.offerings} />
+            </div>
+          </div>
+        </section>
+        <section className="bg-[#e8e8e5] py-24">
+          <div className="site-container">
+            <SectionIntro
+              eyebrow="Priorities"
+              title="Build Principles"
+              copy="Each service is shaped around the practical priorities that make the product usable, reliable, and ready for real teams."
             />
             <div className="mt-12 grid border-y border-[#20202c]/16 md:grid-cols-2">
-              {solution.principles.map((principle) => (
+              {solution.priorities.map((priority) => (
                 <div
-                  key={principle}
-                  className="border-b border-[#20202c]/16 bg-[#f0f0ef] p-5 text-lg font-normal text-[#20202c] md:border-r md:border-[#20202c]/16 md:[&:nth-child(2n)]:border-r-0"
+                  key={priority.title}
+                  className="border-b border-[#20202c]/16 bg-[#f0f0ef] p-5 md:border-r md:border-[#20202c]/16 md:[&:nth-child(2n)]:border-r-0"
                 >
-                  {principle}
+                  <h3 className="text-lg font-normal text-[#20202c]">
+                    {priority.title}
+                  </h3>
+                  <p className="mt-4 leading-7 text-[#626268]">
+                    {priority.description}
+                  </p>
                 </div>
               ))}
             </div>
@@ -132,19 +159,24 @@ export default async function SolutionPage({ params }: Props) {
         <section className="bg-[#e8e8e5] py-24">
           <div className="site-container">
             <SectionIntro
-              eyebrow="Relevant work"
-              title="Relevant Experience"
-              copy="Client and project experience connected to this capability area."
+              eyebrow="Why choose Sketchmonk"
+              title="Why Teams Bring This Work To Us"
+              copy="Sketchmonk combines product thinking, interface craft, and engineering judgment for service lines that need more than surface-level delivery."
             />
-            <div className="mt-10 flex flex-wrap gap-3">
-              {solution.proof.map((item) => (
-                <span
-                  key={item}
-                  className="border border-[#20202c]/18 bg-[#f0f0ef] px-4 py-3 text-sm font-semibold uppercase tracking-[0.12em] text-[#20202c]"
-                >
-                  {item}
-                </span>
-              ))}
+            <div className="mt-12">
+              <CardGrid cards={solution.whyChoose} />
+            </div>
+          </div>
+        </section>
+        <section className="bg-[#e8e8e5] py-24">
+          <div className="site-container">
+            <SectionIntro
+              eyebrow="Featured work"
+              title="Related Proof"
+              copy="Public work signals connected to this service area."
+            />
+            <div className="mt-12">
+              <CardGrid cards={solution.featuredWorks} />
             </div>
           </div>
         </section>

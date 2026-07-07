@@ -8,17 +8,20 @@ export type Project = {
   contribution: string[];
   capabilities: string[];
   relatedSolutions: string[];
+  heroImage: string;
+  liveTitle?: string;
   featured: boolean;
+  featuredWork?: boolean;
 };
 
 export const projects: Project[] = [
   {
-    slug: "drdo",
-    client: "DRDO",
+    slug: "drdo-dysl-ai",
+    client: "DRDO - DYSL - AI",
     title: "Defence-sector product engineering",
     sector: "Defence",
     summary:
-      "DRDO reflects Sketchmonk's experience with high-stakes product engineering in defence-sector contexts.",
+      "Productized shared concept into field-deployed AI for national security. Classified capability.",
     challenge:
       "Public copy stays intentionally high-level and focuses on capability in mission-critical product design, secure interfaces, and operational software.",
     contribution: [
@@ -26,17 +29,117 @@ export const projects: Project[] = [
       "Secure product workflow design",
       "Operational software planning for sensitive environments",
     ],
-    capabilities: ["Defence systems", "Secure interfaces", "Operational dashboards"],
-    relatedSolutions: ["defence-systems", "cyber-security"],
+    capabilities: [
+      "Defence systems",
+      "Secure interfaces",
+      "Operational dashboards",
+    ],
+    relatedSolutions: ["cyber-security"],
+    heroImage: "/media/projects/drdo.png",
+    featured: true,
+  },
+  {
+    slug: "cleanstart",
+    client: "Cleanstart",
+    title: "Security orchestration product",
+    sector: "Cyber Security",
+    summary:
+      "Co-built cybersecurity product with CleanStart. Engineered for speed. Delivered clean, Optimised performance intuitive UX.",
+    challenge:
+      "Security teams need orchestration surfaces that help them move from signal to response with clear context and reduced operational delay.",
+    contribution: [
+      "Security workflow product thinking",
+      "Operational dashboard and response-flow design",
+      "Cyber security product interface patterns",
+    ],
+    capabilities: [
+      "Security orchestration",
+      "Incident response workflows",
+      "Cyber security dashboards",
+    ],
+    relatedSolutions: ["cyber-security", "ai-automation"],
+    heroImage: "/media/projects/security-orchestrations-tool.png",
+    featured: true,
+    featuredWork: true,
+  },
+  {
+    slug: "anlyz-x-trend-micro",
+    client: "Anlyz x Trend Micro",
+    title: "Security orchestration product",
+    sector: "Cyber Security",
+    summary:
+      "Reimagined Analyz X usability with Trend Micro. Co-built under pressure. Led to acquisition",
+    challenge:
+      "Security teams need orchestration surfaces that help them move from signal to response with clear context and reduced operational delay.",
+    contribution: [
+      "Security workflow product thinking",
+      "Operational dashboard and response-flow design",
+      "Cyber security product interface patterns",
+    ],
+    capabilities: [
+      "Security orchestration",
+      "Incident response workflows",
+      "Cyber security dashboards",
+    ],
+    relatedSolutions: ["cyber-security", "ai-automation"],
+    heroImage: "/media/projects/security-orchestrations-tool.png",
+    featured: true,
+    featuredWork: true,
+  },
+  {
+    slug: "ai-and-automation",
+    client: "Fort AI",
+    title: "AI & Automation product experience",
+    sector: "AI & Automation",
+    summary:
+      "Defined the mission. Built Fort AI. A product security guards can run.",
+    challenge:
+      "Security teams need orchestration surfaces that help them move from signal to response with clear context and reduced operational delay.",
+    contribution: [
+      "Security workflow product thinking",
+      "Operational dashboard and response-flow design",
+      "Cyber security product interface patterns",
+    ],
+    capabilities: [
+      "Security orchestration",
+      "Incident response workflows",
+      "Cyber security dashboards",
+    ],
+    relatedSolutions: ["cyber-security", "ai-automation"],
+    heroImage: "/media/projects/security-orchestrations-tool.png",
+    featured: true,
+    featuredWork: true,
+  },
+  {
+    slug: "drdo",
+    client: "DRDO",
+    title: "Defence-sector product engineering",
+    sector: "Defence",
+    summary:
+      "Designed and deployed tactical support tool for combat units and training. Classified.",
+    challenge:
+      "Public copy stays intentionally high-level and focuses on capability in mission-critical product design, secure interfaces, and operational software.",
+    contribution: [
+      "Mission-critical interface thinking",
+      "Secure product workflow design",
+      "Operational software planning for sensitive environments",
+    ],
+    capabilities: [
+      "Defence systems",
+      "Secure interfaces",
+      "Operational dashboards",
+    ],
+    relatedSolutions: ["cyber-security"],
+    heroImage: "/media/projects/drdo.png",
     featured: true,
   },
   {
     slug: "eventus",
     client: "Eventus",
-    title: "Enterprise product delivery",
-    sector: "Enterprise",
+    title: "Eventus Cyber Security Platform",
+    sector: "Cyber Security",
     summary:
-      "Eventus reflects Sketchmonk's enterprise product delivery experience across scalable workflows and production-ready product systems.",
+      "Co-engineered new modules. Optimized performance, usability, and experience for Events Security.",
     challenge:
       "Enterprise product teams need clarity across users, workflows, integrations, and delivery milestones.",
     contribution: [
@@ -44,10 +147,88 @@ export const projects: Project[] = [
       "Interface systems for enterprise users",
       "Engineering support for deployable product increments",
     ],
-    capabilities: ["Enterprise platforms", "AI automation", "Product engineering"],
-    relatedSolutions: ["enterprise-platforms", "ai-automation"],
+    capabilities: [
+      "Enterprise platforms",
+      "AI automation",
+      "Product engineering",
+    ],
+    relatedSolutions: ["business-solutions", "ai-automation"],
+    heroImage: "/media/project-enterprise-platform-photo.png",
     featured: true,
   },
+  {
+    slug: "dex",
+    client: "DEX",
+    title: "Decentralized exchange product experience",
+    sector: "FinTech",
+    summary:
+      "A public featured-work signal from the live Sketchmonk projects page for a DEX product experience.",
+    challenge:
+      "Trading products need fast comprehension, secure flows, and clear transaction state visibility.",
+    contribution: [
+      "Trading and exchange product UX",
+      "Secure account and transaction flow planning",
+      "Financial product interface patterns",
+    ],
+    capabilities: [
+      "FinTech product design",
+      "Secure transaction flows",
+      "Trading interfaces",
+    ],
+    relatedSolutions: ["cyber-security", "business-solutions"],
+    heroImage: "/media/projects/dex.png",
+    featured: true,
+    featuredWork: true,
+  },
+  {
+    slug: "cultsport-campaign-website",
+    client: "Cultsport",
+    title: "Campaign website",
+    sector: "Fitness and commerce",
+    summary:
+      "A public featured-work signal from the live Sketchmonk projects page for a Cultsport campaign website.",
+    challenge:
+      "Campaign websites need strong brand clarity, fast performance, and user flows that convert attention into action.",
+    contribution: [
+      "Campaign website experience",
+      "Responsive interface design",
+      "Conversion-oriented page flow",
+    ],
+    capabilities: [
+      "Bespoke websites",
+      "Campaign experiences",
+      "Consumer product UX",
+    ],
+    relatedSolutions: ["bespoke-websites", "ecommerce-solutions"],
+    heroImage: "/media/project-consumer-platform-photo.png",
+    featured: true,
+    featuredWork: true,
+  },
+  {
+    slug: "financial-management-solution",
+    client: "Financial Management Solution",
+    title: "Financial management product",
+    sector: "Business solutions",
+    summary:
+      "A public featured-work signal from the live Sketchmonk projects page for financial management software.",
+    challenge:
+      "Finance operations software needs reliable workflows, clear reporting, and secure data handling.",
+    contribution: [
+      "Business workflow product design",
+      "Financial dashboard patterns",
+      "Operational reporting experience",
+    ],
+    capabilities: [
+      "Business applications",
+      "Financial workflows",
+      "Operational dashboards",
+    ],
+    relatedSolutions: ["business-solutions", "saas-products"],
+    heroImage: "/media/project-enterprise-platform-photo.png",
+    featured: true,
+    featuredWork: true,
+  },
+
   {
     slug: "anscer-robotics",
     client: "ANSCER Robotics",
@@ -62,8 +243,13 @@ export const projects: Project[] = [
       "Real-time monitoring dashboard patterns",
       "Operational telemetry and task-flow UX",
     ],
-    capabilities: ["Robotics interfaces", "Operational telemetry", "Industrial automation"],
-    relatedSolutions: ["defence-systems", "enterprise-platforms"],
+    capabilities: [
+      "Robotics interfaces",
+      "Operational telemetry",
+      "Industrial automation",
+    ],
+    relatedSolutions: ["cyber-security", "business-solutions"],
+    heroImage: "/media/project-robotics-telemetry-photo.png",
     featured: true,
   },
   {
@@ -80,8 +266,13 @@ export const projects: Project[] = [
       "Trading and wallet experience patterns",
       "KYC and secure account flow design",
     ],
-    capabilities: ["FinTech product design", "Secure flows", "Mobile platforms"],
-    relatedSolutions: ["cyber-security", "enterprise-platforms"],
+    capabilities: [
+      "FinTech product design",
+      "Secure flows",
+      "Mobile platforms",
+    ],
+    relatedSolutions: ["cyber-security", "business-solutions"],
+    heroImage: "/media/project-fintech-console-photo.png",
     featured: true,
   },
   {
@@ -98,8 +289,13 @@ export const projects: Project[] = [
       "Feature design support",
       "Mobile product flow refinement",
     ],
-    capabilities: ["Consumer product UX", "Mobile applications", "Engagement systems"],
-    relatedSolutions: ["enterprise-platforms"],
+    capabilities: [
+      "Consumer product UX",
+      "Mobile applications",
+      "Engagement systems",
+    ],
+    relatedSolutions: ["business-solutions"],
+    heroImage: "/media/project-consumer-platform-photo.png",
     featured: true,
   },
   {
@@ -116,8 +312,13 @@ export const projects: Project[] = [
       "Mobile and web platform workflows",
       "Consultation, prescription, records, and payment flows",
     ],
-    capabilities: ["Healthcare platforms", "Critical access workflows", "Mobile and web engineering"],
-    relatedSolutions: ["enterprise-platforms"],
+    capabilities: [
+      "Healthcare platforms",
+      "Critical access workflows",
+      "Mobile and web engineering",
+    ],
+    relatedSolutions: ["business-solutions"],
+    heroImage: "/media/project-healthcare-workflow-photo.png",
     featured: true,
   },
 ];
@@ -127,42 +328,42 @@ export const supportingProjects = [
     client: "Damensch",
     sector: "Retail",
     title: "Fashion commerce platform",
-    description: "E-commerce product experience, catalog, checkout, order tracking, and mobile commerce patterns.",
+    description:
+      "E-commerce product experience, catalog, checkout, order tracking, and mobile commerce patterns.",
   },
   {
     client: "BlockWiz",
     sector: "Blockchain",
     title: "NFT marketplace",
-    description: "Web3 interface, wallet connection, marketplace listing, minting flows, and smart contract interaction surfaces.",
+    description:
+      "Web3 interface, wallet connection, marketplace listing, minting flows, and smart contract interaction surfaces.",
   },
   {
     client: "IOPEX Technologies",
     sector: "Industrial Automation",
     title: "Industrial monitoring system",
-    description: "Real-time monitoring, data visualization, reporting, alerts, and control surfaces for process automation.",
+    description:
+      "Real-time monitoring, data visualization, reporting, alerts, and control surfaces for process automation.",
   },
   {
     client: "Superfone",
     sector: "Business communication",
     title: "Communication platform",
-    description: "Virtual numbers, call routing, analytics, CRM integration, and team communication workflows.",
+    description:
+      "Virtual numbers, call routing, analytics, CRM integration, and team communication workflows.",
   },
   {
     client: "Greatone",
     sector: "SaaS",
     title: "Cloud business platform",
-    description: "Multi-tenant SaaS architecture, user management, dashboards, billing, and configurable workflows.",
+    description:
+      "Multi-tenant SaaS architecture, user management, dashboards, billing, and configurable workflows.",
   },
 ] as const;
 
-export const projectVisuals: Record<string, string> = {
-  drdo: "/media/project-defence-operations.png",
-  eventus: "/media/project-enterprise-platform-photo.png",
-  "anscer-robotics": "/media/project-robotics-telemetry-photo.png",
-  pocketbits: "/media/project-fintech-console-photo.png",
-  cultfit: "/media/project-consumer-platform-photo.png",
-  quickdok: "/media/project-healthcare-workflow-photo.png",
-};
+export const projectVisuals: Record<string, string> = Object.fromEntries(
+  projects.map((project) => [project.slug, project.heroImage]),
+);
 
 export const supportingProjectVisuals: Record<string, string> = {
   Damensch: "/media/project-consumer-platform-photo.png",
@@ -175,4 +376,3 @@ export const supportingProjectVisuals: Record<string, string> = {
 export function getProject(slug: string) {
   return projects.find((project) => project.slug === slug);
 }
-

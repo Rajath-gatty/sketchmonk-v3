@@ -11,7 +11,7 @@ import {
   SectionIntro,
 } from "../../components/page-sections";
 import { company, siteUrl } from "../../content/site";
-import { getProject, projects, projectVisuals } from "../../content/projects";
+import { getProject, projects } from "../../content/projects";
 
 type Props = {
   params: Promise<{ slug: string }>;
@@ -101,7 +101,7 @@ export default async function ProjectPage({ params }: Props) {
               />
               <div className="relative mt-10 min-h-80 overflow-hidden bg-[#101018]">
                 <Image
-                  src={projectVisuals[project.slug]}
+                  src={project.heroImage}
                   alt=""
                   fill
                   sizes="(max-width: 1024px) 100vw, 42vw"
