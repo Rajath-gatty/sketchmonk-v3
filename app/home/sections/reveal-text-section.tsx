@@ -75,7 +75,7 @@ function RevealTextSection({ text }: { text: string }) {
   return (
     <section ref={sectionRef} className="bg-[#e8e8e5]  text-[#20202c] ">
       <div className="site-container border-y border-[#20202c]/28 py-7">
-        {/* <p className="text-xs font-semibold uppercase tracking-[0.28em] text-[#6843e6]">
+        {/* <p className="text-xs font-semibold uppercase tracking-[0.28em] text-[var(--signal-contrast)]">
           Operating thesis
         </p> */}
         <h2 className="my-8 max-w-6xl text-4xl font-normal leading-[1.08] tracking-tight sm:text-5xl lg:text-6xl">

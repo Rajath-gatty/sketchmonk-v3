@@ -3,9 +3,14 @@ export type SolutionItem = {
   description: string;
 };
 
+export type SolutionModule = SolutionItem & {
+  image: string;
+};
+
 export type Solution = {
   slug: string;
   aliases?: string[];
+  sourceUrl?: string;
   title: string;
   eyebrow: string;
   description: string;
@@ -18,6 +23,7 @@ export type Solution = {
     copy: string;
   };
   offerings: SolutionItem[];
+  serviceModules?: SolutionModule[];
   priorities: SolutionItem[];
   whyChoose: SolutionItem[];
   featuredWorks: SolutionItem[];
@@ -29,6 +35,7 @@ export type Solution = {
 export const solutions: Solution[] = [
   {
     slug: "ai-automation",
+    sourceUrl: "https://sketchmonk.tech/services/ai-and-automation",
     title: "Automation Done Right",
     eyebrow: "AI and automation",
     description:
@@ -62,6 +69,32 @@ export const solutions: Solution[] = [
         title: "Custom AI Solutions",
         description:
           "AI built for your business DNA, ecosystem, and measurable outcomes.",
+      },
+    ],
+    serviceModules: [
+      {
+        title: "AI-Powered Analytics",
+        description:
+          "AI-driven analytics that turn raw data into actionable insights, with forecasting and pattern recognition for clearer decisions.",
+        image: "/media/services/ai-automation/ai-01.png",
+      },
+      {
+        title: "Intelligent Process Automation",
+        description:
+          "Automation workflows powered by AI to cut repetitive tasks, improve efficiency, and adapt as operations change.",
+        image: "/media/services/ai-automation/ai-connection.png",
+      },
+      {
+        title: "Computer Vision Solutions",
+        description:
+          "Computer vision tools that recognize, track, and interpret visuals in real time for operational and defense-grade use cases.",
+        image: "/media/services/ai-automation/ai-connection.png",
+      },
+      {
+        title: "Custom AI Solutions",
+        description:
+          "Tailored AI products built around your business ecosystem, integration needs, and measurable impact.",
+        image: "/media/services/ai-automation/ai-robo.png",
       },
     ],
     priorities: [
@@ -136,6 +169,8 @@ export const solutions: Solution[] = [
   },
   {
     slug: "cyber-security",
+    sourceUrl:
+      "https://sketchmonk.tech/services/cybersecurity-product-development",
     title: "AI Cybersecurity Products for Resilient Growth",
     eyebrow: "Cyber security",
     description:
@@ -170,6 +205,26 @@ export const solutions: Solution[] = [
         title: "AI Security Interfaces",
         description:
           "AI-assisted product experiences that help analysts prioritize and act.",
+      },
+    ],
+    serviceModules: [
+      {
+        title: "Orchestrations and Automation",
+        description:
+          "SOC tools that automate incident response, reduce response time, and help security teams move from signal to action.",
+        image: "/media/services/cyber-security/cyber-11.png",
+      },
+      {
+        title: "AI-Powered Intelligence",
+        description:
+          "Threat intelligence platforms with optimized interfaces for real-time monitoring, intelligent detection, and actionable dashboards.",
+        image: "/media/services/cyber-security/cyber-11.png",
+      },
+      {
+        title: "Risk Monitoring and Compliance",
+        description:
+          "Risk monitoring and compliance products that help teams defend proactively against emerging threats.",
+        image: "/media/services/cyber-security/cyber-hand-connection.png",
       },
     ],
     priorities: [
@@ -241,6 +296,7 @@ export const solutions: Solution[] = [
   {
     slug: "business-solutions",
     aliases: ["enterprise-platforms"],
+    sourceUrl: "https://sketchmonk.tech/services/business-solution",
     title: "Solutions Tailored for Visionaries",
     eyebrow: "Business solutions",
     description:
@@ -275,6 +331,32 @@ export const solutions: Solution[] = [
         title: "Business Dashboards",
         description:
           "Decision surfaces that keep performance, status, and activity visible.",
+      },
+    ],
+    serviceModules: [
+      {
+        title: "Unified Business Platforms",
+        description:
+          "Scalable platforms that unify operations, data, and workflows so teams can make smarter decisions with less friction.",
+        image: "/media/services/business-solutions/bs-10.png",
+      },
+      {
+        title: "Smarter Workflow Automation",
+        description:
+          "Automation systems that streamline departmental processes, reduce manual effort, and minimize operational errors.",
+        image: "/media/services/business-solutions/business-chart.png",
+      },
+      {
+        title: "Intelligent Engagement Tools",
+        description:
+          "AI-driven engagement tools, from analytics to guided interactions, that help businesses strengthen customer relationships.",
+        image: "/media/services/business-solutions/bs-10.png",
+      },
+      {
+        title: "Tailored Business Applications",
+        description:
+          "Flexible applications designed around unique business needs and ready to adapt as the organization grows.",
+        image: "/media/services/business-solutions/business-chart.png",
       },
     ],
     priorities: [
@@ -345,6 +427,7 @@ export const solutions: Solution[] = [
   },
   {
     slug: "saas-products",
+    sourceUrl: "https://sketchmonk.tech/services/building-saas-products",
     title: "Build SaaS Products That Power the Future",
     eyebrow: "SaaS products",
     description:
@@ -379,6 +462,26 @@ export const solutions: Solution[] = [
         title: "Admin and API Systems",
         description:
           "Operational tools and integrations that keep SaaS products manageable.",
+      },
+    ],
+    serviceModules: [
+      {
+        title: "Cloud-Native AI Platforms",
+        description:
+          "Robust SaaS platforms built for availability, performance, and AI-driven optimization at scale.",
+        image: "/media/services/business-solutions/bs-10.png",
+      },
+      {
+        title: "Smart Customer Experience SaaS",
+        description:
+          "SaaS experiences that use AI to personalize workflows, improve adoption, and keep users moving through the product.",
+        image: "/media/services/saas-products/saas-01.png",
+      },
+      {
+        title: "Custom AI SaaS Applications",
+        description:
+          "AI-powered SaaS applications designed to adapt to unique business needs, integrations, and operating models.",
+        image: "/media/services/business-solutions/bs-10.png",
       },
     ],
     priorities: [
@@ -449,6 +552,7 @@ export const solutions: Solution[] = [
   },
   {
     slug: "ed-tech",
+    sourceUrl: "https://sketchmonk.tech/services/ed-tech",
     title: "AI-Powered Learning For a Smarter Future",
     eyebrow: "EdTech",
     description:
@@ -483,6 +587,26 @@ export const solutions: Solution[] = [
         title: "Content Workflows",
         description:
           "Systems for publishing, organizing, and managing learning material.",
+      },
+    ],
+    serviceModules: [
+      {
+        title: "Intelligent Learning Systems",
+        description:
+          "AI-driven platforms that personalize lessons in real time around each learner's pace, style, and progress.",
+        image: "/media/services/ed-tech/ed-01.png",
+      },
+      {
+        title: "Virtual and Hybrid Classrooms",
+        description:
+          "Connected classroom systems with interactive tools for real-time collaboration between educators and students.",
+        image: "/media/services/ed-tech/ed-tech.png",
+      },
+      {
+        title: "Gamified and Immersive Learning",
+        description:
+          "Interactive learning products that use game mechanics and immersive patterns to keep learners engaged.",
+        image: "/media/services/ed-tech/ed-01.png",
       },
     ],
     priorities: [
@@ -553,6 +677,7 @@ export const solutions: Solution[] = [
   },
   {
     slug: "health-tech",
+    sourceUrl: "https://sketchmonk.tech/services/health-tech",
     title: "Building the Future of Healthcare",
     eyebrow: "HealthTech",
     description:
@@ -587,6 +712,26 @@ export const solutions: Solution[] = [
         title: "Secure Health Platforms",
         description:
           "Product systems designed around privacy, roles, and reliability.",
+      },
+    ],
+    serviceModules: [
+      {
+        title: "Smart Health Care Solutions",
+        description:
+          "AI-powered platforms for virtual consultations, remote monitoring, patient engagement, and digital care journeys.",
+        image: "/media/services/health-tech/health-app.png",
+      },
+      {
+        title: "Predictive Health Insights",
+        description:
+          "AI models that analyze patient data to forecast risks, recommend treatments, and support proactive care.",
+        image: "/media/services/health-tech/doctor.png",
+      },
+      {
+        title: "Automated Healthcare Solutions",
+        description:
+          "Workflow automation for scheduling, billing, reporting, and operational tasks so providers can focus on care.",
+        image: "/media/services/health-tech/health-app.png",
       },
     ],
     priorities: [
@@ -657,6 +802,7 @@ export const solutions: Solution[] = [
   },
   {
     slug: "ecommerce-solutions",
+    sourceUrl: "https://sketchmonk.tech/services/ecommerce-solution",
     title: "From Idea to Checkout, We Build It All",
     eyebrow: "Ecommerce",
     description:
@@ -691,6 +837,26 @@ export const solutions: Solution[] = [
         title: "Commerce Operations",
         description:
           "Admin tools and integrations for catalogs, orders, customers, and reporting.",
+      },
+    ],
+    serviceModules: [
+      {
+        title: "Custom Online Stores",
+        description:
+          "Online stores that match the brand, streamline product discovery, and improve conversion with intuitive shopping flows.",
+        image: "/media/services/ecommerce-solutions/e-com-01.png",
+      },
+      {
+        title: "AI-Powered Shopping Journeys",
+        description:
+          "Smart search, recommendations, and personalization patterns that increase engagement and sales.",
+        image: "/media/services/ecommerce-solutions/e-commerce.png",
+      },
+      {
+        title: "Smart Inventory and Orders",
+        description:
+          "Automated stock and order systems that track activity in real time, streamline fulfillment, and reduce errors.",
+        image: "/media/services/ecommerce-solutions/e-com-01.png",
       },
     ],
     priorities: [
@@ -761,6 +927,7 @@ export const solutions: Solution[] = [
   },
   {
     slug: "bespoke-websites",
+    sourceUrl: "https://sketchmonk.tech/services/bespoke-website",
     title: "Websites That Work. User flows That Convert.",
     eyebrow: "Bespoke websites",
     description:
@@ -795,6 +962,26 @@ export const solutions: Solution[] = [
         title: "Conversion Flows",
         description:
           "User journeys designed around inquiry, signup, purchase, or lead capture.",
+      },
+    ],
+    serviceModules: [
+      {
+        title: "Custom Design, Zero Templates",
+        description:
+          "One-of-a-kind website systems shaped around the brand, audience, and conversion goal instead of generic templates.",
+        image: "/media/services/bespoke-websites/bespoke-02.png",
+      },
+      {
+        title: "Mobile-First and Future-Ready",
+        description:
+          "Responsive websites optimized for speed, accessibility, and performance from mobile through desktop.",
+        image: "/media/services/bespoke-websites/bespoke-01.png",
+      },
+      {
+        title: "Optimized for Speed and Search",
+        description:
+          "Clean, scalable web builds with performance and SEO foundations that help pages load quickly and rank stronger.",
+        image: "/media/services/bespoke-websites/bespoke-02.png",
       },
     ],
     priorities: [

@@ -21,7 +21,7 @@ export function ProofSection() {
         <div className="grid gap-12 lg:grid-cols-2 lg:items-stretch">
           <Link
             href="/projects/drdo"
-            className="interactive-card group relative min-h-[30rem] overflow-hidden bg-[#111] lg:min-h-[36rem]"
+            className="interactive-card premium-sheen motion-press premium-reveal group relative min-h-[30rem] overflow-hidden bg-[#111] lg:min-h-[36rem]"
           >
             <Image
               src="/media/home/proof-section/drdo.png"
@@ -42,8 +42,8 @@ export function ProofSection() {
             </div>
           </Link>
 
-          <div className="flex min-h-[30rem] flex-col justify-center bg-[#f8f8f5] p-8 lg:min-h-[36rem] lg:p-14">
-            {/* <p className="text-xs font-semibold uppercase tracking-[0.28em] text-[#6843e6]">
+          <div className="premium-reveal premium-delay-1 flex min-h-[30rem] flex-col justify-center bg-[#f8f8f5] p-8 lg:min-h-[36rem] lg:p-14">
+            {/* <p className="text-xs font-semibold uppercase tracking-[0.28em] text-[var(--signal-contrast)]">
               Featured proof
             </p> */}
             <h2 className="mt-6 text-5xl font-normal leading-[1.05] tracking-tight sm:text-6xl lg:text-[5.2rem]">
@@ -51,13 +51,13 @@ export function ProofSection() {
             </h2>
             <p className="mt-8 max-w-2xl text-lg leading-8 text-[#505057]">
               At SketchMonk, design and build technology for environments where
-              seconds count. AI-powered systems that perform without compromise.
+              seconds count. AI-powered systems that perform without compromise
             </p>
-            <div className="mt-10 grid grid-cols-2 border border-[#20202c]/14 sm:grid-cols-4">
+            <div className="premium-stagger mt-10 grid grid-cols-2 border border-[#20202c]/14 sm:grid-cols-4">
               {featuredClientLogos.map((logo) => (
                 <div
                   key={logo.name}
-                  className="interactive-card flex h-24 items-center justify-center border-b border-[#20202c]/14 bg-[#f0f0ef] px-4 sm:border-b-0 sm:border-r sm:border-[#20202c]/14 sm:last:border-r-0"
+                  className="interactive-card signal-tile flex h-24 items-center justify-center border-b border-[#20202c]/14 bg-[#f0f0ef] px-4 sm:border-b-0 sm:border-r sm:border-[#20202c]/14 sm:last:border-r-0"
                 >
                   <Image
                     src={logo.src}
@@ -71,7 +71,7 @@ export function ProofSection() {
             </div>
             <Link
               href="/projects"
-              className="interactive-lift mt-10 inline-flex w-fit border border-[#20202c] px-5 py-3 text-xs font-semibold uppercase tracking-[0.12em] transition hover:bg-[#20202c] hover:text-white"
+              className="interactive-lift motion-press mt-10 inline-flex w-fit border border-[#20202c] px-5 py-3 text-xs font-semibold uppercase tracking-[0.12em] transition hover:bg-[#20202c] hover:text-white"
             >
               Explore work
             </Link>

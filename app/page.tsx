@@ -14,7 +14,7 @@ export default function Home() {
       <HeroSection />
       <CapabilitiesSection />
       {/* <AutomationSection /> */}
-      <RevealTextSection text="We design and build AI systems that power real-time decisions for government and commercial enterprises across APAC — from command centers to factory floors." />
+      <RevealTextSection text="We design and build AI systems that power real-time decisions for government and commercial enterprises across APAC — from command centers to factory floors" />
       <ProofSection />
       <DomainsSection />
       <TrustMetricsSection />

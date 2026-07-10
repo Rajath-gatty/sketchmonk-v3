@@ -51,6 +51,7 @@ export default async function SolutionPage({ params }: Props) {
   }
 
   const url = `${siteUrl}/solutions/${solution.slug}`;
+  const serviceModules = solution.serviceModules ?? [];
 
   return (
     <>
@@ -98,7 +99,7 @@ export default async function SolutionPage({ params }: Props) {
         />
         <section className="bg-[#e8e8e5] pb-24">
           <div className="site-container">
-            <div className="relative min-h-[24rem] overflow-hidden bg-[#101018]">
+            <div className="premium-reveal premium-media relative min-h-[24rem] overflow-hidden bg-[#101018]">
               <Image
                 src={solution.heroImage}
                 alt=""
@@ -127,9 +128,42 @@ export default async function SolutionPage({ params }: Props) {
               title="What We Build"
               copy={solution.description}
             />
-            <div className="mt-12">
-              <CardGrid cards={solution.offerings} />
-            </div>
+            {serviceModules.length ? (
+              <div className="premium-stagger mt-12 grid border-y border-[#20202c]/16 md:grid-cols-2 xl:grid-cols-3">
+                {serviceModules.map((module) => (
+                  <article
+                    key={module.title}
+                    className="interactive-card premium-sheen motion-press group flex min-h-[30rem] flex-col overflow-hidden border-b border-[#20202c]/16 bg-[#f0f0ef] transition duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] hover:bg-[#f7f7f4] md:border-r md:border-[#20202c]/16 md:[&:nth-child(2n)]:border-r-0 xl:[&:nth-child(2n)]:border-r xl:[&:nth-child(3n)]:border-r-0"
+                  >
+                    <div className="premium-media relative min-h-52 overflow-hidden bg-[#101018]">
+                      <Image
+                        src={module.image}
+                        alt={module.title}
+                        fill
+                        sizes="(max-width: 768px) 100vw, (max-width: 1280px) 50vw, 33vw"
+                        className="object-cover"
+                        unoptimized
+                      />
+                    </div>
+                    <div className="flex flex-1 flex-col p-6">
+                      <p className="text-xs font-semibold uppercase tracking-[0.22em] text-[var(--signal-contrast)]">
+                        Service module
+                      </p>
+                      <h3 className="mt-10 text-2xl font-normal leading-tight text-[#20202c]">
+                        {module.title}
+                      </h3>
+                      <p className="mt-5 leading-7 text-[#626268]">
+                        {module.description}
+                      </p>
+                    </div>
+                  </article>
+                ))}
+              </div>
+            ) : (
+              <div className="mt-12">
+                <CardGrid cards={solution.offerings} />
+              </div>
+            )}
           </div>
         </section>
         <section className="bg-[#e8e8e5] py-24">
@@ -139,11 +173,11 @@ export default async function SolutionPage({ params }: Props) {
               title="Build Principles"
               copy="Each service is shaped around the practical priorities that make the product usable, reliable, and ready for real teams."
             />
-            <div className="mt-12 grid border-y border-[#20202c]/16 md:grid-cols-2">
+            <div className="premium-stagger mt-12 grid border-y border-[#20202c]/16 md:grid-cols-2">
               {solution.priorities.map((priority) => (
                 <div
                   key={priority.title}
-                  className="border-b border-[#20202c]/16 bg-[#f0f0ef] p-5 md:border-r md:border-[#20202c]/16 md:[&:nth-child(2n)]:border-r-0"
+                  className="signal-tile border-b border-[#20202c]/16 bg-[#f0f0ef] p-5 md:border-r md:border-[#20202c]/16 md:[&:nth-child(2n)]:border-r-0"
                 >
                   <h3 className="text-lg font-normal text-[#20202c]">
                     {priority.title}
@@ -177,6 +211,30 @@ export default async function SolutionPage({ params }: Props) {
             />
             <div className="mt-12">
               <CardGrid cards={solution.featuredWorks} />
+            </div>
+          </div>
+        </section>
+        <section className="bg-[#e8e8e5] py-24">
+          <div className="site-container grid gap-12 border-t border-[#20202c]/28 pt-7 lg:grid-cols-[0.75fr_1.25fr]">
+            <SectionIntro
+              eyebrow="Proof signals"
+              title="Experience Connected To This Service"
+              copy="A compact view of the public work signals, partners, and operating contexts connected to this service area."
+            />
+            <div className="premium-stagger grid border-y border-[#20202c]/16 sm:grid-cols-2">
+              {solution.proof.map((proof) => (
+                <div
+                  key={proof}
+                  className="signal-tile min-h-40 border-b border-[#20202c]/16 bg-[#f0f0ef] p-5 sm:border-r sm:border-[#20202c]/16 sm:[&:nth-child(2n)]:border-r-0"
+                >
+                  <p className="text-xs font-semibold uppercase tracking-[0.22em] text-[var(--signal-contrast)]">
+                    Proof
+                  </p>
+                  <p className="mt-10 text-2xl font-normal leading-tight text-[#20202c]">
+                    {proof}
+                  </p>
+                </div>
+              ))}
             </div>
           </div>
         </section>

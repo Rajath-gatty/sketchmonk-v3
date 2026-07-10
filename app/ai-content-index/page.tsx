@@ -37,14 +37,14 @@ export default function AiContentIndexPage() {
                 title="AI Resources"
                 copy="Markdown and plain-text resources designed to summarize Sketchmonk accurately for answer engines."
               />
-              <div className="mt-10 grid border-y border-[#20202c]/16">
+              <div className="premium-stagger mt-10 grid border-y border-[#20202c]/16">
                 {machineRoutes.map((route) => (
                   <Link
                     key={route}
                     href={route}
-                    className="border-b border-[#20202c]/16 bg-[#f0f0ef] p-5 transition duration-300 hover:bg-[#f7f7f4]"
+                    className="interactive-card premium-sheen motion-press border-b border-[#20202c]/16 bg-[#f0f0ef] p-5 transition duration-300 hover:bg-[#f7f7f4]"
                   >
-                    <p className="text-sm font-semibold text-[#6843e6]">
+                    <p className="text-sm font-semibold text-[var(--signal-contrast)]">
                       {route}
                     </p>
                     <p className="mt-3 text-sm leading-6 text-[#626268]">
@@ -60,12 +60,12 @@ export default function AiContentIndexPage() {
                 title="Site Pages"
                 copy="Primary pages that define Sketchmonk's solutions, proof, industries, and company entity."
               />
-              <div className="mt-10 grid border-y border-[#20202c]/16 sm:grid-cols-2">
+              <div className="premium-stagger mt-10 grid border-y border-[#20202c]/16 sm:grid-cols-2">
                 {humanRoutes.map((route) => (
                   <Link
                     key={route}
                     href={route}
-                    className="border-b border-[#20202c]/16 bg-[#f0f0ef] px-4 py-3 text-sm text-[#20202c] transition duration-300 hover:bg-[#f7f7f4] hover:text-[#6843e6] sm:border-r sm:border-[#20202c]/16 sm:[&:nth-child(2n)]:border-r-0"
+                    className="interactive-card premium-sheen motion-press border-b border-[#20202c]/16 bg-[#f0f0ef] px-4 py-3 text-sm text-[#20202c] transition duration-300 hover:bg-[#f7f7f4] hover:text-[var(--signal-contrast)] sm:border-r sm:border-[#20202c]/16 sm:[&:nth-child(2n)]:border-r-0"
                   >
                     {route === "/" ? "Home" : route}
                   </Link>

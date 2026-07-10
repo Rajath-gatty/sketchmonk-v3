@@ -6,7 +6,7 @@ export function TestimonialsSection() {
       <div className="site-container">
         <div className="grid gap-8 border-t border-[#20202c]/28 pt-7 lg:grid-cols-[0.8fr_1.2fr]">
           <div>
-            <p className="text-xs font-semibold uppercase tracking-[0.28em] text-[#6843e6]">
+            <p className="text-xs font-semibold uppercase tracking-[0.28em] text-[var(--signal-contrast)]">
               Client trust
             </p>
             <h2 className="mt-5 text-4xl font-normal leading-[1.06] tracking-tight text-[#20202c] sm:text-6xl">
@@ -34,7 +34,7 @@ export function TestimonialsSection() {
                 style={{ clipPath: "polygon(100% 0, 0 0, 100% 100%)" }}
               />
               <div>
-                <p className="text-xs font-semibold uppercase tracking-[0.22em] text-[#6843e6]">
+                <p className="text-xs font-semibold uppercase tracking-[0.22em] text-[var(--signal-contrast)]">
                   {testimonial.label}
                 </p>
                 <blockquote className="mt-10 max-w-xl text-2xl font-normal leading-tight text-[#20202c]">

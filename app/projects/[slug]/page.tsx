@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
 import Image from "next/image";
+import Link from "next/link";
 import { notFound } from "next/navigation";
 import {
-  CardGrid,
   FinalCta,
   JsonLd,
   PageHero,
@@ -47,6 +47,21 @@ export default async function ProjectPage({ params }: Props) {
   }
 
   const url = `${siteUrl}/projects/${project.slug}`;
+  const isSensitiveWork = [project.summary, project.challenge].some((copy) =>
+    /classified|sensitive/i.test(copy),
+  );
+  const projectFacts = [
+    { label: "Client", value: project.client },
+    { label: "Sector", value: project.sector },
+    {
+      label: "Engagement",
+      value: project.featuredWork ? "Featured work" : "Project signal",
+    },
+    {
+      label: "Visibility",
+      value: isSensitiveWork ? "Sensitive public summary" : "Public case note",
+    },
+  ];
 
   return (
     <>
@@ -91,58 +106,116 @@ export default async function ProjectPage({ params }: Props) {
           title={`${project.client}: ${project.title}`}
           copy={project.summary}
         />
-        <section className="bg-[#e8e8e5] py-24">
-          <div className="site-container grid gap-12 lg:grid-cols-[0.85fr_1.15fr]">
-            <div>
-              <SectionIntro
-                eyebrow="Challenge"
-                title="Product Context"
-                copy={project.challenge}
-              />
-              <div className="relative mt-10 min-h-80 overflow-hidden bg-[#101018]">
+        <section className="section-after-hero bg-[#e8e8e5] text-[#20202c]">
+          <div className="site-container">
+            <div className="grid gap-6 lg:grid-cols-[minmax(0,1.18fr)_minmax(21rem,0.82fr)] lg:items-stretch">
+              <div className="premium-reveal premium-media relative min-h-[28rem] overflow-hidden bg-[#101018] lg:min-h-[38rem]">
                 <Image
                   src={project.heroImage}
-                  alt=""
+                  alt={`${project.client} project visual`}
                   fill
-                  sizes="(max-width: 1024px) 100vw, 42vw"
+                  sizes="(max-width: 1024px) 100vw, 62vw"
                   className="object-cover"
                   priority
                   unoptimized
                 />
+                <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(16,16,24,0.08),rgba(16,16,24,0.82)),linear-gradient(90deg,rgba(16,16,24,0.36),transparent_56%)]" />
+                <div className="absolute inset-x-0 bottom-0 grid gap-6 p-6 text-[#f4f4f1] sm:p-8 lg:grid-cols-[1fr_auto] lg:items-end lg:p-10">
+                  <div>
+                    <p className="text-xs font-semibold uppercase tracking-[0.24em] text-[#f4f4f1]/68">
+                      Project dossier
+                    </p>
+                    <h2 className="mt-4 max-w-3xl text-3xl font-normal leading-tight tracking-tight sm:text-5xl">
+                      {project.title}
+                    </h2>
+                  </div>
+                  <Link
+                    href="/projects"
+                    className="interactive-lift motion-press w-fit border border-[#f4f4f1]/70 px-5 py-3 text-xs font-semibold uppercase tracking-[0.14em] text-[#f4f4f1] transition duration-300 hover:bg-[#f4f4f1] hover:text-[#20202c]"
+                  >
+                    All projects
+                  </Link>
+                </div>
               </div>
+
+              <aside className="premium-stagger grid border-y border-[#20202c]/16 sm:grid-cols-2 lg:grid-cols-1">
+                {projectFacts.map((fact) => (
+                  <div
+                    key={fact.label}
+                    className="signal-tile min-h-36 border-b border-[#20202c]/16 bg-[#f0f0ef] p-5 sm:border-r sm:border-[#20202c]/16 sm:[&:nth-child(2n)]:border-r-0 lg:border-r-0"
+                  >
+                    <p className="text-xs font-semibold uppercase tracking-[0.22em] text-[var(--signal-contrast)]">
+                      {fact.label}
+                    </p>
+                    <p className="mt-8 text-2xl font-normal leading-tight text-[#20202c]">
+                      {fact.value}
+                    </p>
+                  </div>
+                ))}
+              </aside>
             </div>
+          </div>
+        </section>
+
+        <section className="section-band bg-[#e8e8e5] text-[#20202c]">
+          <div className="site-container grid gap-12 border-t border-[#20202c]/28 pt-7 lg:grid-cols-[0.72fr_1.28fr]">
             <div>
-              <p className="text-xs font-semibold uppercase tracking-[0.22em] text-[#6843e6]">
+              <SectionIntro
+                eyebrow="Product context"
+                title="The Work Behind The Signal"
+                copy={project.challenge}
+              />
+            </div>
+
+            <div>
+              <p className="premium-reveal text-xs font-semibold uppercase tracking-[0.22em] text-[var(--signal-contrast)]">
                 Contribution
               </p>
-              <div className="mt-5 grid border-y border-[#20202c]/16">
-                {project.contribution.map((item) => (
-                  <div
+              <div className="premium-stagger mt-6 grid border-y border-[#20202c]/16">
+                {project.contribution.map((item, index) => (
+                  <article
                     key={item}
-                    className="border-b border-[#20202c]/16 bg-[#f0f0ef] p-5 text-lg font-normal text-[#20202c] last:border-b-0"
+                    className="signal-tile grid gap-5 border-b border-[#20202c]/16 bg-[#f0f0ef] p-5 last:border-b-0 sm:grid-cols-[5rem_1fr] sm:p-6"
                   >
-                    {item}
-                  </div>
+                    <span className="text-sm text-[#20202c]/44">
+                      /0.{index + 1}
+                    </span>
+                    <h3 className="text-xl font-normal leading-tight text-[#20202c] sm:text-2xl">
+                      {item}
+                    </h3>
+                  </article>
                 ))}
               </div>
             </div>
           </div>
         </section>
-        <section className="bg-[#e8e8e5] py-24">
-          <div className="site-container">
+
+        <section className="section-band bg-[#e8e8e5] text-[#20202c]">
+          <div className="site-container grid gap-12 lg:grid-cols-[0.8fr_1.2fr]">
             <SectionIntro
               eyebrow="Capabilities"
-              title="What This Demonstrates"
-              copy="Each project signal maps to a repeatable product engineering capability."
+              title="Capability Map"
+              copy="Each project signal maps to a repeatable product engineering capability Sketchmonk can bring into adjacent missions."
             />
-            <div className="mt-12">
-              <CardGrid
-                cards={project.capabilities.map((capability) => ({
-                  title: capability,
-                  description:
-                    "A reusable capability across high-stakes discovery, interface design, engineering, and deployment.",
-                }))}
-              />
+
+            <div className="premium-stagger grid border-y border-[#20202c]/16 md:grid-cols-2">
+              {project.capabilities.map((capability, index) => (
+                <article
+                  key={capability}
+                  className="interactive-card premium-sheen motion-press group min-h-64 border-b border-[#20202c]/16 bg-[#f0f0ef] p-6 transition duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] hover:bg-[#f7f7f4] md:border-r md:border-[#20202c]/16 md:[&:nth-child(2n)]:border-r-0"
+                >
+                  <p className="text-sm text-[#20202c]/42">
+                    {String(index + 1).padStart(2, "0")}
+                  </p>
+                  <h3 className="mt-16 text-2xl font-normal leading-tight text-[#20202c]">
+                    {capability}
+                  </h3>
+                  <p className="mt-5 leading-7 text-[#626268]">
+                    A repeatable capability across discovery, interface systems,
+                    engineering, and deployment for {project.sector} products.
+                  </p>
+                </article>
+              ))}
             </div>
           </div>
         </section>

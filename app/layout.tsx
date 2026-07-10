@@ -54,7 +54,7 @@ export default function RootLayout({
       className={cn("h-full", "antialiased", geistSans.variable, geistMono.variable, "font-sans", inter.variable)}
     >
       <head>
-        <meta name="theme-color" content="#6843e6" />
+        <meta name="theme-color" content="#e4dbff" />
         <link rel="alternate" type="text/plain" href="/llms.txt" />
         <link rel="alternate" type="text/markdown" href="/static-content.md" />
         <link rel="alternate" type="text/markdown" href="/ai-services.md" />
