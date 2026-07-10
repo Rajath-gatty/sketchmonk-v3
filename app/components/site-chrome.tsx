@@ -101,7 +101,7 @@ function SiteMenu({ pathname }: { pathname: string }) {
       <div className="theme-panel absolute left-0 right-0 top-[calc(100%+0.5rem)] p-5 backdrop-blur-xl sm:p-7">
         <div className="grid gap-8 lg:grid-cols-[0.9fr_1fr_0.7fr]">
           <div>
-            <p className="theme-rule border-t pt-3 text-[10px] font-semibold uppercase tracking-[0.22em] text-[#6843e6]">
+            <p className="theme-rule border-t pt-3 text-[10px] font-semibold uppercase tracking-[0.22em] text-[var(--signal-contrast)]">
               Navigation
             </p>
             <div className="mt-5 grid gap-1">
@@ -113,14 +113,14 @@ function SiteMenu({ pathname }: { pathname: string }) {
                     key={item.href}
                     href={item.href}
                     aria-current={active ? "page" : undefined}
-                    className={`theme-row group/link flex items-center justify-between border-b py-3 text-2xl font-normal tracking-tight transition hover:text-[#6843e6] sm:text-3xl ${
-                      active ? "text-[#6843e6]" : ""
+                    className={`theme-row group/link flex items-center justify-between border-b py-3 text-2xl font-normal tracking-tight transition hover:text-[var(--signal-contrast)] sm:text-3xl ${
+                      active ? "text-[var(--signal-contrast)]" : ""
                     }`}
                   >
                     {item.label}
                     <span
-                      className={`text-sm transition group-hover/link:text-[#6843e6] ${
-                        active ? "text-[#6843e6]" : "theme-muted"
+                      className={`text-sm transition group-hover/link:text-[var(--signal-contrast)] ${
+                        active ? "text-[var(--signal-contrast)]" : "theme-muted"
                       }`}
                     >
                       -&gt;
@@ -131,7 +131,7 @@ function SiteMenu({ pathname }: { pathname: string }) {
             </div>
           </div>
           <div>
-            <p className="theme-rule border-t pt-3 text-[10px] font-semibold uppercase tracking-[0.22em] text-[#6843e6]">
+            <p className="theme-rule border-t pt-3 text-[10px] font-semibold uppercase tracking-[0.22em] text-[var(--signal-contrast)]">
               Focus areas
             </p>
             <div className="mt-5 grid grid-cols-2 gap-3">
@@ -148,7 +148,7 @@ function SiteMenu({ pathname }: { pathname: string }) {
             </div>
           </div>
           <div>
-            <p className="theme-rule border-t pt-3 text-[10px] font-semibold uppercase tracking-[0.22em] text-[#6843e6]">
+            <p className="theme-rule border-t pt-3 text-[10px] font-semibold uppercase tracking-[0.22em] text-[var(--signal-contrast)]">
               Start
             </p>
             <p className="theme-muted mt-5 text-sm leading-6">

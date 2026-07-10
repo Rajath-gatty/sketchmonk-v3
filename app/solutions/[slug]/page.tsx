@@ -98,7 +98,7 @@ export default async function SolutionPage({ params }: Props) {
         />
         <section className="bg-[#e8e8e5] pb-24">
           <div className="site-container">
-            <div className="relative min-h-[24rem] overflow-hidden bg-[#101018]">
+            <div className="premium-reveal premium-media relative min-h-[24rem] overflow-hidden bg-[#101018]">
               <Image
                 src={solution.heroImage}
                 alt=""
@@ -139,11 +139,11 @@ export default async function SolutionPage({ params }: Props) {
               title="Build Principles"
               copy="Each service is shaped around the practical priorities that make the product usable, reliable, and ready for real teams."
             />
-            <div className="mt-12 grid border-y border-[#20202c]/16 md:grid-cols-2">
+            <div className="premium-stagger mt-12 grid border-y border-[#20202c]/16 md:grid-cols-2">
               {solution.priorities.map((priority) => (
                 <div
                   key={priority.title}
-                  className="border-b border-[#20202c]/16 bg-[#f0f0ef] p-5 md:border-r md:border-[#20202c]/16 md:[&:nth-child(2n)]:border-r-0"
+                  className="signal-tile border-b border-[#20202c]/16 bg-[#f0f0ef] p-5 md:border-r md:border-[#20202c]/16 md:[&:nth-child(2n)]:border-r-0"
                 >
                   <h3 className="text-lg font-normal text-[#20202c]">
                     {priority.title}

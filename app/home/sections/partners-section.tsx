@@ -54,17 +54,17 @@ export function PartnersSection() {
     <section className="bg-[#e8e8e5] pt-12 pb-16 text-[#20202c] lg:pt-16 lg:pb-20">
       <div className="site-container">
         <div className="flex flex-col gap-8 border-t border-[#20202c]/32 pt-7 lg:flex-row lg:items-start lg:justify-between">
-          <h3 className="max-w-5xl text-[2.6rem] font-normal leading-[1.08] tracking-tight text-[#20202c] sm:text-5xl">
+          <h3 className="premium-reveal max-w-5xl text-[2.6rem] font-normal leading-[1.08] tracking-tight text-[#20202c] sm:text-5xl">
             {/* What our partners say about us */}
             Years, Not Projects
           </h3>
 
-          <div className="flex gap-3 lg:pt-2">
+          <div className="premium-reveal premium-delay-1 flex gap-3 lg:pt-2">
             <button
               type="button"
               onClick={goToPrevious}
               aria-label="Previous partner testimonial"
-              className="interactive-lift grid h-11 w-11 place-items-center border border-[#20202c]/45 text-xl text-[#20202c] transition duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:bg-[#20202c] hover:text-[#f4f4f1]"
+              className="interactive-lift motion-press grid h-11 w-11 place-items-center border border-[#20202c]/45 text-xl text-[#20202c] transition duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:bg-[#20202c] hover:text-[#f4f4f1]"
             >
               {"<"}
             </button>
@@ -72,7 +72,7 @@ export function PartnersSection() {
               type="button"
               onClick={goToNext}
               aria-label="Next partner testimonial"
-              className="interactive-lift grid h-11 w-11 place-items-center border border-[#20202c]/45 text-xl text-[#20202c] transition duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:bg-[#20202c] hover:text-[#f4f4f1]"
+              className="interactive-lift motion-press grid h-11 w-11 place-items-center border border-[#20202c]/45 text-xl text-[#20202c] transition duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:bg-[#20202c] hover:text-[#f4f4f1]"
             >
               {">"}
             </button>
@@ -127,7 +127,7 @@ function PartnerSlide({
 }) {
   return (
     <article
-      className={`interactive-card relative flex min-h-[25rem] w-[18rem] shrink-0 flex-col justify-between overflow-hidden bg-[#f0f0ef] p-5 transition duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] sm:min-h-[25.25rem] sm:w-[18.25rem] sm:p-6 ${
+      className={`interactive-card premium-sheen motion-press relative flex min-h-[25rem] w-[18rem] shrink-0 flex-col justify-between overflow-hidden bg-[#f0f0ef] p-5 transition duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] sm:min-h-[25.25rem] sm:w-[18.25rem] sm:p-6 ${
         active
           ? "opacity-100"
           : "opacity-65 grayscale-[0.15] hover:opacity-100 hover:grayscale-0"

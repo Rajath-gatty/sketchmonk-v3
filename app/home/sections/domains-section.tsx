@@ -73,24 +73,24 @@ export function DomainsSection() {
       <div className="site-container">
         <div className="grid gap-8 border-t border-[#20202c]/28 pt-7 lg:grid-cols-[0.8fr_1.2fr]">
           <div>
-            {/* <p className="text-xs font-semibold uppercase tracking-[0.28em] text-[#6843e6]">
+            {/* <p className="text-xs font-semibold uppercase tracking-[0.28em] text-[var(--signal-contrast)]">
               Offerings
             </p> */}
-            <h2 className="mt-5 max-w-2xl text-4xl font-normal leading-[1.06] tracking-tight text-[#20202c] sm:text-6xl">
-              Building Systems That Cannot Fail.
+            <h2 className="premium-reveal mt-5 max-w-2xl text-4xl font-normal leading-[1.06] tracking-tight text-[#20202c] sm:text-6xl">
+              Building Systems That Cannot Fail
             </h2>
           </div>
-          <p className="max-w-2xl text-lg leading-8 text-[#55555b] lg:pt-12">
+          <p className="premium-reveal premium-delay-1 max-w-2xl text-lg leading-8 text-[#55555b] lg:pt-12">
             Engineered systems. Human clarity. Mission critical products built
-            without compromise.
+            without compromise
           </p>
         </div>
-        <div className="mt-14 grid border border-[#20202c]/16 sm:grid-cols-2 lg:grid-cols-5">
+        <div className="premium-stagger mt-14 grid border border-[#20202c]/16 sm:grid-cols-2 lg:grid-cols-5">
           {domains.map((domain, index) => (
             <Link
               key={domain.name}
               href={domain.href}
-              className="group relative min-h-56 overflow-hidden border-b border-[#20202c]/16 bg-[#f0f0ef] p-5 outline-none transition duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] hover:bg-[#171717] focus-visible:ring-2 focus-visible:ring-[#6843e6] focus-visible:ring-offset-2 focus-visible:ring-offset-[#e8e8e5] sm:border-r sm:border-[#20202c]/16 lg:[&:nth-child(5n)]:border-r-0 lg:[&:nth-last-child(-n+5)]:border-b-0"
+              className="interactive-card motion-press group relative min-h-56 overflow-hidden border-b border-[#20202c]/16 bg-[#f0f0ef] p-5 outline-none transition duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] hover:bg-[#171717] focus-visible:ring-2 focus-visible:ring-[var(--signal-contrast)] focus-visible:ring-offset-2 focus-visible:ring-offset-[#e8e8e5] sm:border-r sm:border-[#20202c]/16 lg:[&:nth-child(5n)]:border-r-0 lg:[&:nth-last-child(-n+5)]:border-b-0"
             >
               <Image
                 src={domain.image}
@@ -112,7 +112,7 @@ export function DomainsSection() {
                 <div className="pt-16">
                   <p className="flex items-start justify-between gap-4 text-xl font-normal leading-tight text-[#20202c] transition duration-500 group-hover:-translate-y-2 group-hover:text-white group-focus-visible:-translate-y-2 group-focus-visible:text-white">
                     {domain.name}
-                    <span className="text-[#20202c]/34 transition duration-500 group-hover:translate-x-1 group-hover:text-[#6843e6] group-focus-visible:translate-x-1 group-focus-visible:text-[#6843e6]">
+                    <span className="text-[#20202c]/34 transition duration-500 group-hover:translate-x-1 group-hover:text-[var(--signal)] group-focus-visible:translate-x-1 group-focus-visible:text-[var(--signal)]">
                       -&gt;
                     </span>
                   </p>
@@ -128,16 +128,17 @@ export function DomainsSection() {
             key={"contact"}
             href={"/contact"}
             className="
+            interactive-card motion-press
             group relative min-h-56 overflow-hidden 
-            border-b border-[#20202c]/16 bg-[#6D49E6]/80
+            border-b border-[#20202c]/16 bg-[var(--signal)]
              p-5 outline-none transition duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] 
-             hover:bg-[#171717] focus-visible:ring-2 focus-visible:ring-[#6843e6] 
+             hover:bg-[#171717] focus-visible:ring-2 focus-visible:ring-[var(--signal-contrast)] 
              focus-visible:ring-offset-2 focus-visible:ring-offset-[#e8e8e5] 
              sm:border-r sm:border-[#20202c]/16 lg:[&:nth-child(5n)]:border-r-0 
              lg:[&:nth-last-child(-n+5)]:border-b-0
              "
           >
-            <div className="absolute inset-0 bg-[#6D49E6]/80  transition duration-500 group-hover:bg-[#6D49E6] group-focus-visible:bg-[#6D49E6]" />
+            <div className="absolute inset-0 bg-[var(--signal)] transition duration-500 group-hover:bg-[var(--signal)] group-focus-visible:bg-[var(--signal)]" />
             <div className="absolute inset-0 opacity-0 transition duration-500 group-hover:opacity-100 group-focus-visible:opacity-100">
               <div className="absolute inset-0 bg-gradient-to-t from-black/88 via-black/38 to-black/16" />
             </div>
@@ -154,7 +155,7 @@ export function DomainsSection() {
                 {String(10).padStart(2, "0")}
               </p> */}
               <div className="mt-auto">
-                <p className="flex items-start justify-between gap-4 text-3xl font-light leading-tight text-white transition duration-500 group-hover:-translate-y-2 group-hover:text-white group-focus-visible:-translate-y-2 group-focus-visible:text-white">
+                <p className="flex items-start justify-between gap-4 text-3xl font-light leading-tight text-[#20202c] transition duration-500 group-hover:-translate-y-2 group-hover:text-white group-focus-visible:-translate-y-2 group-focus-visible:text-white">
                   Write <br /> to us
                 </p>
                 <p className="mt-4 translate-y-3 text-sm leading-6 text-white/76 opacity-0 transition duration-500 group-hover:translate-y-0 group-hover:opacity-100 group-focus-visible:translate-y-0 group-focus-visible:opacity-100">

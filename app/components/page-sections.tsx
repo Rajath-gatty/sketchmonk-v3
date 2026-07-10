@@ -25,15 +25,15 @@ export function PageHero({
   copy: string;
 }) {
   return (
-    <section className="bg-[#e8e8e5] py-24 text-[#20202c] lg:py-28">
+    <section className="page-hero-band bg-[#e8e8e5] text-[#20202c]">
       <div className="site-container border-t border-[#20202c]/28 pt-7">
-        <p className="text-xs font-semibold uppercase tracking-[0.28em] text-[#6843e6]">
+        <p className="premium-reveal text-xs font-semibold uppercase tracking-[0.28em] text-[var(--signal-contrast)]">
           {eyebrow}
         </p>
-        <h1 className="mt-6 max-w-6xl text-5xl font-normal leading-[0.98] tracking-tight text-[#20202c] sm:text-6xl lg:text-[5.4rem]">
+        <h1 className="premium-reveal premium-delay-1 mt-6 max-w-6xl text-5xl font-normal leading-[0.98] tracking-tight text-[#20202c] sm:text-6xl lg:text-[5.4rem]">
           {title}
         </h1>
-        <p className="mt-8 max-w-3xl text-lg leading-8 text-[#55555b] sm:text-xl">
+        <p className="premium-reveal premium-delay-2 mt-8 max-w-3xl text-lg leading-8 text-[#55555b] sm:text-xl">
           {copy}
         </p>
       </div>
@@ -52,13 +52,15 @@ export function SectionIntro({
 }) {
   return (
     <div className="max-w-3xl">
-      <p className="text-xs font-semibold uppercase tracking-[0.26em] text-[#6843e6]">
+      <p className="premium-reveal text-xs font-semibold uppercase tracking-[0.26em] text-[var(--signal-contrast)]">
         {eyebrow}
       </p>
-      <h2 className="mt-5 text-4xl font-normal leading-[1.06] tracking-tight text-[#20202c] sm:text-6xl">
+      <h2 className="premium-reveal premium-delay-1 mt-5 text-4xl font-normal leading-[1.06] tracking-tight text-[#20202c] sm:text-6xl">
         {title}
       </h2>
-      <p className="mt-6 text-lg leading-8 text-[#55555b]">{copy}</p>
+      <p className="premium-reveal premium-delay-2 mt-6 text-lg leading-8 text-[#55555b]">
+        {copy}
+      </p>
     </div>
   );
 }
@@ -68,9 +70,9 @@ export function CardGrid({ cards }: { cards: Card[] }) {
     <div className="grid border-y border-[#20202c]/16 md:grid-cols-2 xl:grid-cols-3">
       {cards.map((card) => {
         const content = (
-          <article className="interactive-card group relative h-full min-h-72 overflow-hidden border-b border-[#20202c]/16 bg-[#f0f0ef] p-6 transition duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] hover:bg-[#f7f7f4] md:border-r md:border-[#20202c]/16 md:[&:nth-child(2n)]:border-r-0 xl:[&:nth-child(2n)]:border-r xl:[&:nth-child(3n)]:border-r-0">
+          <article className="interactive-card premium-sheen motion-press group relative h-full min-h-72 overflow-hidden border-b border-[#20202c]/16 bg-[#f0f0ef] p-6 transition duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] hover:bg-[#f7f7f4] md:border-r md:border-[#20202c]/16 md:[&:nth-child(2n)]:border-r-0 xl:[&:nth-child(2n)]:border-r xl:[&:nth-child(3n)]:border-r-0">
             {card.eyebrow ? (
-              <p className="text-xs font-semibold uppercase tracking-[0.22em] text-[#6843e6]">
+              <p className="text-xs font-semibold uppercase tracking-[0.22em] text-[var(--signal-contrast)]">
                 {card.eyebrow}
               </p>
             ) : null}
@@ -79,7 +81,7 @@ export function CardGrid({ cards }: { cards: Card[] }) {
             </h3>
             <p className="mt-5 leading-7 text-[#626268]">{card.description}</p>
             {card.href ? (
-              <span className="mt-8 inline-block text-sm text-[#20202c]/38 transition duration-500 group-hover:translate-x-1 group-hover:text-[#6843e6]">
+              <span className="premium-arrow mt-8 inline-block text-sm text-[#20202c]/38 transition duration-500 group-hover:text-[var(--signal-contrast)]">
                 -&gt;
               </span>
             ) : null}
@@ -108,7 +110,7 @@ export function FaqBlock({
       {faqs.map((faq) => (
         <article
           key={faq.question}
-          className="min-h-56 border-b border-[#20202c]/16 bg-[#f0f0ef] p-6 md:border-r md:border-[#20202c]/16 md:[&:nth-child(2n)]:border-r-0"
+          className="signal-tile min-h-56 border-b border-[#20202c]/16 bg-[#f0f0ef] p-6 md:border-r md:border-[#20202c]/16 md:[&:nth-child(2n)]:border-r-0"
         >
           <h3 className="text-xl font-normal leading-tight text-[#20202c]">
             {faq.question}
@@ -128,9 +130,9 @@ export function RelatedLinks({
   links: { label: string; href: string }[];
 }) {
   return (
-    <section className="bg-[#e8e8e5] py-16 text-[#20202c]">
+    <section className="section-band-tight bg-[#e8e8e5] text-[#20202c]">
       <div className="site-container border-t border-[#20202c]/28 pt-7">
-        <p className="text-xs font-semibold uppercase tracking-[0.22em] text-[#6843e6]">
+        <p className="text-xs font-semibold uppercase tracking-[0.22em] text-[var(--signal-contrast)]">
           {title}
         </p>
         <div className="mt-6 flex flex-wrap gap-3">
@@ -138,7 +140,7 @@ export function RelatedLinks({
             <Link
               key={link.href}
               href={link.href}
-              className="interactive-lift border border-[#20202c]/18 bg-[#f0f0ef] px-4 py-3 text-sm text-[#20202c] transition duration-300 hover:border-[#6843e6] hover:text-[#6843e6]"
+              className="interactive-lift motion-press premium-sheen border border-[#20202c]/18 bg-[#f0f0ef] px-4 py-3 text-sm text-[#20202c] transition duration-300 hover:border-[var(--signal-contrast)] hover:text-[var(--signal-contrast)]"
             >
               {link.label}
             </Link>
@@ -153,13 +155,13 @@ export function FinalCta() {
   return (
     <section
       id="contact"
-      className="bg-[#e8e8e5] pt-0 pb-24 text-[#20202c] lg:pb-28"
+      className="section-cta-band bg-[#e8e8e5] text-[#20202c]"
     >
       <div className="site-container border-t border-[#20202c]/28 pt-7">
-        <div className="mt-6 grid gap-10 bg-[#20202c] p-7 text-[#f4f4f1] sm:p-10 lg:grid-cols-[1fr_auto] lg:items-end lg:p-14">
+        <div className="premium-sheen premium-reveal mt-6 grid gap-10 bg-[#20202c] p-7 text-[#f4f4f1] sm:p-10 lg:grid-cols-[1fr_auto] lg:items-end lg:p-14">
           <div>
             <h2 className="max-w-4xl text-4xl font-normal leading-tight tracking-tight sm:text-6xl">
-              Build with us. Deploy with us. Win with us.
+              Build with us. Deploy with us. Win with us
             </h2>
             <p className="mt-6 max-w-2xl text-lg leading-8 text-[#d4d4d0]">
               {` We don't deliver projects and walk away. We build with you, inside
@@ -168,7 +170,7 @@ export function FinalCta() {
           </div>
           <a
             href="mailto:hello@sketchmonk.com?subject=Strategic%20consultation"
-            className="interactive-lift border border-[#f4f4f1]/70 bg-[#f4f4f1] px-6 py-4 text-center text-sm font-semibold uppercase tracking-[0.18em] text-[#20202c] transition duration-300 hover:bg-transparent hover:text-[#f4f4f1]"
+            className="interactive-lift motion-press border border-[#f4f4f1]/70 bg-[#f4f4f1] px-6 py-4 text-center text-sm font-semibold uppercase tracking-[0.18em] text-[#20202c] transition duration-300 hover:bg-transparent hover:text-[#f4f4f1]"
           >
             Book a strategic consultation
           </a>
@@ -186,4 +188,3 @@ export function JsonLd({ data }: { data: Record<string, unknown> }) {
     />
   );
 }
-

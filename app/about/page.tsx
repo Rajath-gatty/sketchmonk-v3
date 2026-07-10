@@ -36,7 +36,7 @@ export default function AboutPage() {
         />
         <section className="bg-[#e8e8e5] py-24">
           <div className="site-container grid gap-12 lg:grid-cols-[0.85fr_1.15fr] lg:items-center">
-            <div>
+            <div className="premium-reveal premium-media">
               <Image
                 src={company.logo3d}
                 alt="Sketchmonk 3D logo"
@@ -51,11 +51,11 @@ export default function AboutPage() {
                 title="Mission-critical product engineering from Bangalore."
                 copy={company.description}
               />
-              <div className="mt-10 grid border-y border-[#20202c]/16 sm:grid-cols-2">
+              <div className="premium-stagger mt-10 grid border-y border-[#20202c]/16 sm:grid-cols-2">
                 {metrics.map((metric) => (
                   <div
                     key={metric.label}
-                    className="border-b border-[#20202c]/16 bg-[#f0f0ef] p-5 sm:border-r sm:border-[#20202c]/16 sm:[&:nth-child(2n)]:border-r-0"
+                    className="signal-tile border-b border-[#20202c]/16 bg-[#f0f0ef] p-5 sm:border-r sm:border-[#20202c]/16 sm:[&:nth-child(2n)]:border-r-0"
                   >
                     <p className="text-3xl font-normal text-[#20202c]">
                       {metric.value}
@@ -76,13 +76,13 @@ export default function AboutPage() {
               title="Testimonials"
               copy="Direct client words from long-term partnerships, product delivery, and responsive execution."
             />
-            <div className="mt-12 grid border-y border-[#20202c]/16 md:grid-cols-2">
+            <div className="premium-stagger mt-12 grid border-y border-[#20202c]/16 md:grid-cols-2">
               {testimonials.map((testimonial) => (
                 <figure
                   key={testimonial.person}
-                  className="border-b border-[#20202c]/16 bg-[#f0f0ef] p-6 md:border-r md:border-[#20202c]/16 md:[&:nth-child(2n)]:border-r-0"
+                  className="interactive-card premium-sheen motion-press border-b border-[#20202c]/16 bg-[#f0f0ef] p-6 md:border-r md:border-[#20202c]/16 md:[&:nth-child(2n)]:border-r-0"
                 >
-                  <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#6843e6]">
+                  <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[var(--signal-contrast)]">
                     {testimonial.label}
                   </p>
                   <blockquote className="mt-6 text-xl leading-8 text-[#20202c]">

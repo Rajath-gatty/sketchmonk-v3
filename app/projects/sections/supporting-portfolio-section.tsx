@@ -13,15 +13,15 @@ export function SupportingPortfolioSection() {
         <SectionIntro
           eyebrow="More work"
           title="Supporting Portfolio"
-          copy="Additional work across commerce, blockchain, industrial automation, communications, and SaaS."
+          copy="Additional work across commerce, blockchain, industrial automation, communications, and SaaS"
         />
-        <div className="mt-12 grid border-y border-[#20202c]/16 md:grid-cols-2 xl:grid-cols-3">
+        <div className="premium-stagger mt-12 grid border-y border-[#20202c]/16 md:grid-cols-2 xl:grid-cols-3">
           {supportingProjects.map((project) => (
             <article
               key={project.client}
-              className="group border-b border-[#20202c]/16 bg-[#f0f0ef] p-5 transition duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] hover:bg-[#f7f7f4] md:border-r md:border-[#20202c]/16 md:[&:nth-child(2n)]:border-r-0 xl:[&:nth-child(2n)]:border-r xl:[&:nth-child(3n)]:border-r-0"
+              className="interactive-card premium-sheen motion-press group border-b border-[#20202c]/16 bg-[#f0f0ef] p-5 transition duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] hover:bg-[#f7f7f4] md:border-r md:border-[#20202c]/16 md:[&:nth-child(2n)]:border-r-0 xl:[&:nth-child(2n)]:border-r xl:[&:nth-child(3n)]:border-r-0"
             >
-              <div className="relative min-h-44 overflow-hidden bg-[#101018]">
+              <div className="premium-media relative min-h-44 overflow-hidden bg-[#101018]">
                 <Image
                   src={supportingProjectVisuals[project.client]}
                   alt=""
@@ -31,7 +31,7 @@ export function SupportingPortfolioSection() {
                   unoptimized
                 />
               </div>
-              <p className="mt-6 text-xs font-semibold uppercase tracking-[0.22em] text-[#6843e6]">
+              <p className="mt-6 text-xs font-semibold uppercase tracking-[0.22em] text-[var(--signal-contrast)]">
                 {project.sector}
               </p>
               <h3 className="mt-10 text-2xl font-normal leading-tight text-[#20202c]">

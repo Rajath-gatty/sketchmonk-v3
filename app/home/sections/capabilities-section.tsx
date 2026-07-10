@@ -146,7 +146,7 @@ export function CapabilitiesSection() {
       <div className="site-container">
         {/* <div className="mb-10 flex items-end justify-between gap-6">
           <div className="max-w-3xl">
-            <p className="text-xs font-semibold uppercase tracking-[0.28em] text-[#6843e6]">
+            <p className="text-xs font-semibold uppercase tracking-[0.28em] text-[var(--signal-contrast)]">
               Product systems
             </p>
             <h2 className="mt-4 text-4xl font-semibold tracking-tight sm:text-5xl">
@@ -162,7 +162,7 @@ export function CapabilitiesSection() {
         </div> */}
 
         <div
-          className="flex items-center gap-3 overflow-x-auto pb-2"
+          className="premium-reveal flex items-center gap-3 overflow-x-auto pb-2"
           role="tablist"
           aria-label="Capability carousel"
         >
@@ -178,7 +178,7 @@ export function CapabilitiesSection() {
                 aria-selected={isActive}
                 aria-controls={`capability-slide-${index}`}
                 onClick={() => selectSlide(index)}
-                className={`relative h-11 shrink-0 overflow-hidden px-4 text-left text-sm font-medium transition duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-0.5 active:translate-y-0 sm:text-base ${
+                className={`motion-press relative h-11 shrink-0 overflow-hidden px-4 text-left text-sm font-medium transition duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-0.5 active:translate-y-0 sm:text-base ${
                   isActive
                     ? "bg-[#d2d2ce] text-[#171717]"
                     : "bg-white text-[#9a9a94] hover:text-[#171717]"
@@ -236,7 +236,7 @@ export function CapabilitiesSection() {
               type="button"
               aria-label="Previous capability slide"
               onClick={selectPreviousSlide}
-              className="pointer-events-auto absolute left-0 top-1/2 grid h-12 w-12 -translate-x-1/2 -translate-y-1/2 place-items-center border border-white/50 bg-black/36 text-white backdrop-blur-md transition duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:scale-105 hover:border-white hover:bg-white hover:text-black active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/80 sm:-translate-x-[calc(100%+0.75rem)]"
+              className="motion-press pointer-events-auto absolute left-0 top-1/2 grid h-12 w-12 -translate-x-1/2 -translate-y-1/2 place-items-center border border-white/50 bg-black/36 text-white backdrop-blur-md transition duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:scale-105 hover:border-white hover:bg-white hover:text-black active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/80 sm:-translate-x-[calc(100%+0.75rem)]"
             >
               <ChevronLeft aria-hidden="true" className="h-5 w-5" />
             </button>
@@ -244,7 +244,7 @@ export function CapabilitiesSection() {
               type="button"
               aria-label="Next capability slide"
               onClick={selectNextSlide}
-              className="pointer-events-auto absolute right-0 top-1/2 grid h-12 w-12 -translate-y-1/2 translate-x-1/2 place-items-center border border-white/50 bg-black/36 text-white backdrop-blur-md transition duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:scale-105 hover:border-white hover:bg-white hover:text-black active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/80 sm:translate-x-[calc(100%+0.75rem)]"
+              className="motion-press pointer-events-auto absolute right-0 top-1/2 grid h-12 w-12 -translate-y-1/2 translate-x-1/2 place-items-center border border-white/50 bg-black/36 text-white backdrop-blur-md transition duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:scale-105 hover:border-white hover:bg-white hover:text-black active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/80 sm:translate-x-[calc(100%+0.75rem)]"
             >
               <ChevronRight aria-hidden="true" className="h-5 w-5" />
             </button>
@@ -317,12 +317,12 @@ function SlideCard({
         </div>
 
         <div className="mt-10 grid gap-3 text-sm text-white/80 sm:grid-cols-[1fr_auto] sm:items-end">
-          <p className="max-w-xl border-l-2 border-[#6843e6] pl-4">
+          <p className="max-w-xl border-l-2 border-[var(--signal)] pl-4">
             {slide.proof}
           </p>
           <Link
             href="/projects"
-            className="interactive-lift inline-flex items-center justify-center border border-white/70 px-5 py-3 text-xs font-semibold uppercase tracking-[0.08em] transition hover:bg-white hover:text-black"
+            className="interactive-lift motion-press inline-flex items-center justify-center border border-white/70 px-5 py-3 text-xs font-semibold uppercase tracking-[0.08em] transition hover:bg-white hover:text-black"
           >
             Explore projects
           </Link>
@@ -341,7 +341,7 @@ function SlideCard({
       onMouseLeave={() => hoverApi.start({ hover: 0 })}
       onFocus={() => hoverApi.start({ hover: 1 })}
       onBlur={() => hoverApi.start({ hover: 0 })}
-      className="signal-scan relative min-h-[34rem] overflow-hidden bg-[#101010] text-white shadow-2xl shadow-black/20 sm:min-h-[38rem] lg:min-h-[42rem]"
+      className="relative min-h-[34rem] overflow-hidden bg-[#101010] text-white shadow-2xl shadow-black/20 sm:min-h-[38rem] lg:min-h-[42rem]"
       style={cardSpring}
     >
       {content}

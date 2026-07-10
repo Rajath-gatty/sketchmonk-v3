@@ -115,11 +115,11 @@ export default async function IndustryPage({ params }: Props) {
               title="Client and Project Experience"
               copy="Project and client examples connected to this industry."
             />
-            <div className="mt-10 flex flex-wrap gap-3">
+            <div className="premium-stagger mt-10 flex flex-wrap gap-3">
               {industry.projects.map((project) => (
                 <span
                   key={project}
-                  className="border border-[#20202c]/18 bg-[#f0f0ef] px-4 py-3 text-sm font-semibold uppercase tracking-[0.12em] text-[#20202c]"
+                  className="signal-tile border border-[#20202c]/18 bg-[#f0f0ef] px-4 py-3 text-sm font-semibold uppercase tracking-[0.12em] text-[#20202c]"
                 >
                   {project}
                 </span>

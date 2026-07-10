@@ -40,23 +40,25 @@ export function AutomationSection() {
       className="bg-[#f4f4f1] py-24 text-[#262633] lg:py-32"
     >
       <div className="site-container">
-        <h2 className="mx-auto  text-center text-3xl font-normal leading-[1.1] tracking-tight sm:text-6xl lg:text-[3rem]">
+        <h2 className="premium-reveal mx-auto text-center text-3xl font-normal leading-[1.1] tracking-tight sm:text-6xl lg:text-[3rem]">
           We design and build AI systems that power real-time decisions for
           government and commercial enterprises across APAC — from command
           centers to factory floors.
         </h2>
 
         <div className="mt-24">
-          <p className="mb-8 text-xl text-[#262633]">Our software</p>
+          <p className="premium-reveal premium-delay-1 mb-8 text-xl text-[#262633]">
+            Our software
+          </p>
         </div>
       </div>
 
-      <div className="border-t border-[#262633]/10">
+      <div className="premium-stagger border-t border-[#262633]/10">
         {softwareRows.map((row, index) => (
           <article
             key={row.name}
             tabIndex={0}
-            className="group overflow-hidden border-b border-[#262633]/10 outline-none transition-colors duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] hover:bg-[#ececea] focus-visible:bg-[#ececea]"
+            className="motion-press group overflow-hidden border-b border-[#262633]/10 outline-none transition-colors duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] hover:bg-[#ececea] focus-visible:bg-[#ececea]"
           >
             <div className="site-container grid gap-6 py-8 sm:py-10 lg:min-h-[14rem] lg:grid-cols-[15rem_minmax(16rem,0.55fr)_1fr_4rem] lg:items-center">
               <div className="flex h-full flex-col justify-between gap-8">
@@ -68,7 +70,7 @@ export function AutomationSection() {
                 </span>
               </div>
 
-              <div className="relative min-h-44 overflow-hidden bg-[#101018] opacity-0 transition-[opacity,transform] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:translate-y-0 group-hover:scale-100 group-hover:opacity-100 group-focus-visible:translate-y-0 group-focus-visible:scale-100 group-focus-visible:opacity-100 lg:min-h-40 lg:translate-x-4 lg:scale-95">
+              <div className="premium-media relative min-h-44 overflow-hidden bg-[#101018] opacity-0 transition-[opacity,transform] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:translate-y-0 group-hover:scale-100 group-hover:opacity-100 group-focus-visible:translate-y-0 group-focus-visible:scale-100 group-focus-visible:opacity-100 lg:min-h-40 lg:translate-x-4 lg:scale-95">
                 <Image
                   src={row.image}
                   alt=""

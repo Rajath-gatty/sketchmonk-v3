@@ -99,7 +99,7 @@ export default async function ProjectPage({ params }: Props) {
                 title="Product Context"
                 copy={project.challenge}
               />
-              <div className="relative mt-10 min-h-80 overflow-hidden bg-[#101018]">
+              <div className="premium-media relative mt-10 min-h-80 overflow-hidden bg-[#101018]">
                 <Image
                   src={project.heroImage}
                   alt=""
@@ -112,14 +112,14 @@ export default async function ProjectPage({ params }: Props) {
               </div>
             </div>
             <div>
-              <p className="text-xs font-semibold uppercase tracking-[0.22em] text-[#6843e6]">
+              <p className="text-xs font-semibold uppercase tracking-[0.22em] text-[var(--signal-contrast)]">
                 Contribution
               </p>
-              <div className="mt-5 grid border-y border-[#20202c]/16">
+              <div className="premium-stagger mt-5 grid border-y border-[#20202c]/16">
                 {project.contribution.map((item) => (
                   <div
                     key={item}
-                    className="border-b border-[#20202c]/16 bg-[#f0f0ef] p-5 text-lg font-normal text-[#20202c] last:border-b-0"
+                    className="signal-tile border-b border-[#20202c]/16 bg-[#f0f0ef] p-5 text-lg font-normal text-[#20202c] last:border-b-0"
                   >
                     {item}
                   </div>
