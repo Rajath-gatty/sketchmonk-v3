@@ -156,6 +156,29 @@ export const projects: Project[] = [
     heroImage: "/media/project-enterprise-platform-photo.png",
     featured: true,
   },
+    {
+    slug: "lear-corporation-x-dechen",
+    client: "Lear Corporation x Dechen",
+    title: "Lear corporation x dechen",
+    sector: "Automotive",
+    summary:
+      "Co-created inventory app for Lear. Zebra and RFID powered. Saved millions",
+    challenge:
+      "Enterprise product teams need clarity across users, workflows, integrations, and delivery milestones.",
+    contribution: [
+      "Product discovery and workflow mapping",
+      "Interface systems for enterprise users",
+      "Engineering support for deployable product increments",
+    ],
+    capabilities: [
+      "Enterprise platforms",
+      "AI automation",
+      "Product engineering",
+    ],
+    relatedSolutions: ["business-solutions", "ai-automation"],
+    heroImage: "/media/project-enterprise-platform-photo.png",
+    featured: true,
+  },
   {
     slug: "dex",
     client: "DEX",
