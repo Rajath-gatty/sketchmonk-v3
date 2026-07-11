@@ -1,5 +1,6 @@
 "use client";
 
+import { useEffect, useRef } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
@@ -85,8 +86,22 @@ export function SiteFooter() {
 }
 
 function SiteMenu({ pathname }: { pathname: string }) {
+  const detailsRef = useRef<HTMLDetailsElement>(null);
+
+  useEffect(() => {
+    if (detailsRef.current) {
+      detailsRef.current.open = false;
+    }
+  }, [pathname]);
+
+  const handleLinkClick = () => {
+    if (detailsRef.current) {
+      detailsRef.current.open = false;
+    }
+  };
+
   return (
-    <details className="group static">
+    <details ref={detailsRef} className="group static">
       <summary
         aria-label="Open navigation menu"
         className="theme-menu-button interactive-lift flex h-11 cursor-pointer list-none items-center gap-3 px-3 text-[11px] font-semibold uppercase tracking-[0.2em] transition [&::-webkit-details-marker]:hidden"
@@ -113,6 +128,7 @@ function SiteMenu({ pathname }: { pathname: string }) {
                     key={item.href}
                     href={item.href}
                     aria-current={active ? "page" : undefined}
+                    onClick={handleLinkClick}
                     className={`theme-row group/link flex items-center justify-between border-b py-3 text-2xl font-normal tracking-tight transition hover:text-[var(--signal-contrast)] sm:text-3xl ${
                       active ? "text-[var(--signal-contrast)]" : ""
                     }`}
