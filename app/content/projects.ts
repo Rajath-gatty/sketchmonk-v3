@@ -106,7 +106,7 @@ export const projects: Project[] = [
       "Cyber security dashboards",
     ],
     relatedSolutions: ["cyber-security", "ai-automation"],
-    heroImage: "/media/projects/security-orchestrations-tool.png",
+    heroImage: "/media/projects/fortai.jpg",
     featured: true,
     featuredWork: true,
   },
@@ -130,7 +130,7 @@ export const projects: Project[] = [
       "Operational dashboards",
     ],
     relatedSolutions: ["cyber-security"],
-    heroImage: "/media/projects/drdo.png",
+    heroImage: "/media/projects/drdo2.jpg",
     featured: true,
   },
   {
@@ -153,200 +153,111 @@ export const projects: Project[] = [
       "Product engineering",
     ],
     relatedSolutions: ["business-solutions", "ai-automation"],
-    heroImage: "/media/project-enterprise-platform-photo.png",
+    heroImage: "/media/projects/eventus.jpeg",
     featured: true,
   },
-    {
-    slug: "lear-corporation-x-dechen",
-    client: "Lear Corporation x Dechen",
-    title: "Lear corporation x dechen",
-    sector: "Automotive",
-    summary:
-      "Co-created inventory app for Lear. Zebra and RFID powered. Saved millions",
-    challenge:
-      "Enterprise product teams need clarity across users, workflows, integrations, and delivery milestones.",
-    contribution: [
-      "Product discovery and workflow mapping",
-      "Interface systems for enterprise users",
-      "Engineering support for deployable product increments",
-    ],
-    capabilities: [
-      "Enterprise platforms",
-      "AI automation",
-      "Product engineering",
-    ],
-    relatedSolutions: ["business-solutions", "ai-automation"],
-    heroImage: "/media/project-enterprise-platform-photo.png",
-    featured: true,
-  },
-  {
-    slug: "dex",
-    client: "DEX",
-    title: "Decentralized exchange product experience",
-    sector: "FinTech",
-    summary:
-      "A public featured-work signal from the live Sketchmonk projects page for a DEX product experience.",
-    challenge:
-      "Trading products need fast comprehension, secure flows, and clear transaction state visibility.",
-    contribution: [
-      "Trading and exchange product UX",
-      "Secure account and transaction flow planning",
-      "Financial product interface patterns",
-    ],
-    capabilities: [
-      "FinTech product design",
-      "Secure transaction flows",
-      "Trading interfaces",
-    ],
-    relatedSolutions: ["cyber-security", "business-solutions"],
-    heroImage: "/media/projects/dex.png",
-    featured: true,
-    featuredWork: true,
-  },
-  {
-    slug: "cultsport-campaign-website",
-    client: "Cultsport",
-    title: "Campaign website",
-    sector: "Fitness and commerce",
-    summary:
-      "A public featured-work signal from the live Sketchmonk projects page for a Cultsport campaign website.",
-    challenge:
-      "Campaign websites need strong brand clarity, fast performance, and user flows that convert attention into action.",
-    contribution: [
-      "Campaign website experience",
-      "Responsive interface design",
-      "Conversion-oriented page flow",
-    ],
-    capabilities: [
-      "Bespoke websites",
-      "Campaign experiences",
-      "Consumer product UX",
-    ],
-    relatedSolutions: ["bespoke-websites", "ecommerce-solutions"],
-    heroImage: "/media/project-consumer-platform-photo.png",
-    featured: true,
-    featuredWork: true,
-  },
-  {
-    slug: "financial-management-solution",
-    client: "Financial Management Solution",
-    title: "Financial management product",
-    sector: "Business solutions",
-    summary:
-      "A public featured-work signal from the live Sketchmonk projects page for financial management software.",
-    challenge:
-      "Finance operations software needs reliable workflows, clear reporting, and secure data handling.",
-    contribution: [
-      "Business workflow product design",
-      "Financial dashboard patterns",
-      "Operational reporting experience",
-    ],
-    capabilities: [
-      "Business applications",
-      "Financial workflows",
-      "Operational dashboards",
-    ],
-    relatedSolutions: ["business-solutions", "saas-products"],
-    heroImage: "/media/project-enterprise-platform-photo.png",
-    featured: true,
-    featuredWork: true,
-  },
-
-  {
-    slug: "anscer-robotics",
-    client: "ANSCER Robotics",
-    title: "Autonomous Mobile Robots control interface",
-    sector: "Robotics",
-    summary:
-      "Tablet-based robot control and monitoring experiences for Autonomous Mobile Robots used in hospital and industrial logistics.",
-    challenge:
-      "Robotics operators need real-time control, telemetry, task visibility, and safety states in a compact operational interface.",
-    contribution: [
-      "Robot control interface design",
-      "Real-time monitoring dashboard patterns",
-      "Operational telemetry and task-flow UX",
-    ],
-    capabilities: [
-      "Robotics interfaces",
-      "Operational telemetry",
-      "Industrial automation",
-    ],
-    relatedSolutions: ["cyber-security", "business-solutions"],
-    heroImage: "/media/project-robotics-telemetry-photo.png",
-    featured: true,
-  },
-  {
-    slug: "pocketbits",
-    client: "PocketBits",
-    title: "Cryptocurrency exchange platform",
-    sector: "FinTech",
-    summary:
-      "Mobile trading, secure wallet experiences, real-time market data, and KYC-oriented product flows for a cryptocurrency exchange.",
-    challenge:
-      "Financial products need security, fast comprehension, real-time data, and smooth onboarding without losing trust.",
-    contribution: [
-      "Mobile app UI/UX design",
-      "Trading and wallet experience patterns",
-      "KYC and secure account flow design",
-    ],
-    capabilities: [
-      "FinTech product design",
-      "Secure flows",
-      "Mobile platforms",
-    ],
-    relatedSolutions: ["cyber-security", "business-solutions"],
-    heroImage: "/media/project-fintech-console-photo.png",
-    featured: true,
-  },
-  {
-    slug: "cultfit",
-    client: "CULT.FIT",
-    title: "Fitness and wellness product experience",
-    sector: "Fitness and wellness",
-    summary:
-      "User experience improvements for workout tracking, class bookings, trainer discovery, and fitness engagement.",
-    challenge:
-      "Consumer wellness products need fast booking, motivating feedback loops, and clear progress visibility.",
-    contribution: [
-      "UX improvements for booking and engagement",
-      "Feature design support",
-      "Mobile product flow refinement",
-    ],
-    capabilities: [
-      "Consumer product UX",
-      "Mobile applications",
-      "Engagement systems",
-    ],
-    relatedSolutions: ["business-solutions"],
-    heroImage: "/media/project-consumer-platform-photo.png",
-    featured: true,
-  },
-  {
-    slug: "quickdok",
-    client: "QuickDok",
-    title: "Telemedicine platform",
-    sector: "Healthcare",
-    summary:
-      "A healthcare access platform covering doctor discovery, appointment booking, video consultations, prescriptions, records, and payments.",
-    challenge:
-      "Healthcare platforms must help patients and providers complete critical workflows with clarity, trust, and low friction.",
-    contribution: [
-      "Healthcare product design",
-      "Mobile and web platform workflows",
-      "Consultation, prescription, records, and payment flows",
-    ],
-    capabilities: [
-      "Healthcare platforms",
-      "Critical access workflows",
-      "Mobile and web engineering",
-    ],
-    relatedSolutions: ["business-solutions"],
-    heroImage: "/media/project-healthcare-workflow-photo.png",
-    featured: true,
-  },
+   
 ];
 
 export const supportingProjects = [
+      {
+      client: "Lear corporation x dechen",
+      title: "Lear corporation x dechen",
+      sector: "Manufacturing",
+      description:
+        "Co-created inventory app for Lear. Zebra and RFID powered. Saved millions",
+    }, 
+   {
+    client: "Threat X",
+    title: "Threat X",
+    sector: "Cyber Security",
+    description:
+      "Advanced threat Intelligence system designed & developed. ",
+  },
+  {
+    client: "Analyzers",
+    title: "Analyzers",
+    sector: "Cyber Security",
+    description:
+      "An Open source platform designed to analzye rogue URL’s and Malware’s",
+  }, 
+    {
+    client: "Confidential",
+    title: "Confidential",
+    sector: "Cyber Security",
+    description:
+      "Risk & compliance decision infrastructure. Deployed where exposure isn’t an option. Designed in stealth. Operational under pressure.",
+  }, 
+    {
+    client: "Garagzy",
+    title: "Garagzy",
+    sector: "Manufacturing",
+    description:
+      "The operating system for garages worldwide. Standardized. Scalable. Built to run the business behind every bay.",
+  }, 
+    {
+    client: "Anscer Robotics",
+    title: "Anscer Robotics",
+    sector: "Manufacturing & Robotics",
+    description:
+      "Robot fleet command, re-engineered. Streamlined UX to turn complex operations into decisive, repeatable action.",
+  }, 
+    {
+    client: "Panda Terminal",
+    title: "Panda Terminal",
+    sector: "FinTech",
+    description:
+      "Cross-venue execution and analytics. CEX and DEX unified. Hyperliquid-native depth. One terminal. Total visibility.",
+  }, 
+    {
+    client: "Ezkart",
+    title: "Ezkart",
+    sector: "AI & Automation",
+    description:
+      "Commerce re-imagined. AI agents and automation replacing friction with decisions. Built for scale, not experiments.",
+  }, 
+  {
+    client: "DEX",
+    title: "Decentralized exchange product experience",
+    sector: "FinTech",
+    description:
+      "A public featured-work signal from the live Sketchmonk projects page for a DEX product experience.",
+  },
+  {
+    client: "Cultsport",
+    title: "Campaign website",
+    sector: "Fitness and commerce",
+    description:
+      "A public featured-work signal from the live Sketchmonk projects page for a Cultsport campaign website.",
+  },
+  {
+    client: "Financial Management Solution",
+    title: "Financial management product",
+    sector: "Business solutions",
+    description:
+      "A public featured-work signal from the live Sketchmonk projects page for financial management software.",
+  },
+  {
+    client: "PocketBits",
+    title: "Cryptocurrency exchange platform",
+    sector: "FinTech",
+    description:
+      "Mobile trading, secure wallet experiences, real-time market data, and KYC-oriented product flows for a cryptocurrency exchange.",
+  },
+  {
+    client: "CULT.FIT",
+    title: "Fitness and wellness product experience",
+    sector: "Fitness and wellness",
+    description:
+      "User experience improvements for workout tracking, class bookings, trainer discovery, and fitness engagement.",
+  },
+  {
+    client: "QuickDok",
+    title: "Telemedicine platform",
+    sector: "Healthcare",
+    description:
+      "A healthcare access platform covering doctor discovery, appointment booking, video consultations, prescriptions, records, and payments.",
+  },
   {
     client: "Damensch",
     sector: "Retail",
@@ -389,6 +300,20 @@ export const projectVisuals: Record<string, string> = Object.fromEntries(
 );
 
 export const supportingProjectVisuals: Record<string, string> = {
+  "Threat X": "/media/projects/threatx.jpg",
+  "Lear corporation x dechen": "/media/project-fintech-console-photo.png",
+  "Anscer Robotics": "/media/project-fintech-console-photo.png",
+  "Panda Terminal": "/media/project-fintech-console-photo.png",
+  "Ezkart": "/media/project-fintech-console-photo.png",
+  "DEX": "/media/project-fintech-console-photo.png",
+  "Cultsport": "/media/project-fintech-console-photo.png",
+  "Financial Management Solution": "/media/project-fintech-console-photo.png",
+  "Analyzers": "/media/project-fintech-console-photo.png",
+  "Confidential": "/media/project-fintech-console-photo.png",
+  "Garagzy": "/media/project-fintech-console-photo.png",
+  "PocketBits": "/media/project-fintech-console-photo.png",
+  "CULT.FIT": "/media/project-fintech-console-photo.png",
+  "QuickDok": "/media/project-fintech-console-photo.png",
   Damensch: "/media/project-consumer-platform-photo.png",
   BlockWiz: "/media/project-fintech-console-photo.png",
   "IOPEX Technologies": "/media/project-robotics-telemetry-photo.png",
