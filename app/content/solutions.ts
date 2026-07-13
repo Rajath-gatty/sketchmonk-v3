@@ -75,25 +75,25 @@ export const solutions: Solution[] = [
       {
         title: "AI-Powered Analytics",
         description:
-          "AI-driven analytics that turn raw data into actionable insights, with forecasting and pattern recognition for clearer decisions.",
+          "We build AI-driven analytics that turn raw data into actionable insights. Forecasting and pattern recognition help businesses act with clarity.",
         image: "/media/services/ai-automation/ai-01.png",
       },
       {
         title: "Intelligent Process Automation",
         description:
-          "Automation workflows powered by AI to cut repetitive tasks, improve efficiency, and adapt as operations change.",
+          "We design automation workflows powered by AI to cut repetitive tasks. Our builds enhance efficiency, scalability, and adaptability.",
         image: "/media/services/ai-automation/ai-connection.png",
       },
       {
         title: "Computer Vision Solutions",
         description:
-          "Computer vision tools that recognize, track, and interpret visuals in real time for operational and defense-grade use cases.",
+          "We Build computer vision tools that recognize, track, and interpret visuals in real time. Our collaboration with DRDO highlights impact in defense innovation.",
         image: "/media/services/ai-automation/ai-connection.png",
       },
       {
         title: "Custom AI Solutions",
         description:
-          "Tailored AI products built around your business ecosystem, integration needs, and measurable impact.",
+          "We develop tailored AI solutions to fit unique ecosystems. Every build is flexible, integration-ready, and focused on measurable impact.",
         image: "/media/services/ai-automation/ai-robo.png",
       },
     ],
@@ -101,22 +101,22 @@ export const solutions: Solution[] = [
       {
         title: "Accuracy by Design",
         description:
-          "Reliable systems with precision embedded into the core product experience.",
+          "Every system we build is crafted with precision and reliability, embedding accuracy at the core to deliver consistent and trustworthy outcomes.",
       },
       {
         title: "Scalability",
         description:
-          "Solutions designed to grow with demand, complexity, and adoption.",
+          "We design our solutions to grow alongside your business, ensuring they handle increasing demands and complexity with ease.",
       },
       {
         title: "Automation First",
         description:
-          "Workflow automation that frees teams for strategy and innovation.",
+          "Our builds focus on automating repetitive workflows from the start, freeing your teams to concentrate on innovation and strategy.",
       },
       {
         title: "Ethical AI",
         description:
-          "Fairness, transparency, and compliance considered in every build.",
+          "We embed fairness, transparency, and compliance into every build, ensuring responsible AI systems that align with ethical standards.",
       },
     ],
     whyChoose: [
