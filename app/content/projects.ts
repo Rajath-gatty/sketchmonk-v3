@@ -251,48 +251,48 @@ export const supportingProjects = [
     description:
       "User experience improvements for workout tracking, class bookings, trainer discovery, and fitness engagement.",
   },
-  {
-    client: "QuickDok",
-    title: "Telemedicine platform",
-    sector: "Healthcare",
-    description:
-      "A healthcare access platform covering doctor discovery, appointment booking, video consultations, prescriptions, records, and payments.",
-  },
-  {
-    client: "Damensch",
-    sector: "Retail",
-    title: "Fashion commerce platform",
-    description:
-      "E-commerce product experience, catalog, checkout, order tracking, and mobile commerce patterns.",
-  },
-  {
-    client: "BlockWiz",
-    sector: "Blockchain",
-    title: "NFT marketplace",
-    description:
-      "Web3 interface, wallet connection, marketplace listing, minting flows, and smart contract interaction surfaces.",
-  },
-  {
-    client: "IOPEX Technologies",
-    sector: "Industrial Automation",
-    title: "Industrial monitoring system",
-    description:
-      "Real-time monitoring, data visualization, reporting, alerts, and control surfaces for process automation.",
-  },
-  {
-    client: "Superfone",
-    sector: "Business communication",
-    title: "Communication platform",
-    description:
-      "Virtual numbers, call routing, analytics, CRM integration, and team communication workflows.",
-  },
-  {
-    client: "Greatone",
-    sector: "SaaS",
-    title: "Cloud business platform",
-    description:
-      "Multi-tenant SaaS architecture, user management, dashboards, billing, and configurable workflows.",
-  },
+  // {
+  //   client: "QuickDok",
+  //   title: "Telemedicine platform",
+  //   sector: "Healthcare",
+  //   description:
+  //     "A healthcare access platform covering doctor discovery, appointment booking, video consultations, prescriptions, records, and payments.",
+  // },
+  // {
+  //   client: "Damensch",
+  //   sector: "Retail",
+  //   title: "Fashion commerce platform",
+  //   description:
+  //     "E-commerce product experience, catalog, checkout, order tracking, and mobile commerce patterns.",
+  // },
+  // {
+  //   client: "BlockWiz",
+  //   sector: "Blockchain",
+  //   title: "NFT marketplace",
+  //   description:
+  //     "Web3 interface, wallet connection, marketplace listing, minting flows, and smart contract interaction surfaces.",
+  // },
+  // {
+  //   client: "IOPEX Technologies",
+  //   sector: "Industrial Automation",
+  //   title: "Industrial monitoring system",
+  //   description:
+  //     "Real-time monitoring, data visualization, reporting, alerts, and control surfaces for process automation.",
+  // },
+  // {
+  //   client: "Superfone",
+  //   sector: "Business communication",
+  //   title: "Communication platform",
+  //   description:
+  //     "Virtual numbers, call routing, analytics, CRM integration, and team communication workflows.",
+  // },
+  // {
+  //   client: "Greatone",
+  //   sector: "SaaS",
+  //   title: "Cloud business platform",
+  //   description:
+  //     "Multi-tenant SaaS architecture, user management, dashboards, billing, and configurable workflows.",
+  // },
 ] as const;
 
 export const projectVisuals: Record<string, string> = Object.fromEntries(

@@ -11,7 +11,7 @@ export function SupportingPortfolioSection() {
     <section className="bg-[#e8e8e5] py-24">
       <div className="site-container">
         <SectionIntro
-          eyebrow="More work"
+          eyebrow=""
           title="Supporting Portfolio"
           copy="Additional work across commerce, blockchain, industrial automation, communications, and SaaS"
         />

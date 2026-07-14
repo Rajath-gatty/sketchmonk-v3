@@ -102,7 +102,7 @@ export default async function ProjectPage({ params }: Props) {
           }}
         />
         <PageHero
-          eyebrow={project.sector}
+          eyebrow=""
           title={`${project.client}: ${project.title}`}
           copy={project.summary}
         />
@@ -161,16 +161,16 @@ export default async function ProjectPage({ params }: Props) {
           <div className="site-container grid gap-12 border-t border-[#20202c]/28 pt-7 lg:grid-cols-[0.72fr_1.28fr]">
             <div>
               <SectionIntro
-                eyebrow="Product context"
+                eyebrow=""
                 title="The Work Behind The Signal"
                 copy={project.challenge}
               />
             </div>
 
             <div>
-              <p className="premium-reveal text-xs font-semibold uppercase tracking-[0.22em] text-[var(--signal-contrast)]">
+              {/* <p className="premium-reveal text-xs font-semibold uppercase tracking-[0.22em] text-[var(--signal-contrast)]">
                 Contribution
-              </p>
+              </p> */}
               <div className="premium-stagger mt-6 grid border-y border-[#20202c]/16">
                 {project.contribution.map((item, index) => (
                   <article
@@ -193,7 +193,7 @@ export default async function ProjectPage({ params }: Props) {
         <section className="section-band bg-[#e8e8e5] text-[#20202c]">
           <div className="site-container grid gap-12 lg:grid-cols-[0.8fr_1.2fr]">
             <SectionIntro
-              eyebrow="Capabilities"
+              eyebrow=""
               title="Capability Map"
               copy="Each project signal maps to a repeatable product engineering capability Sketchmonk can bring into adjacent missions."
             />

@@ -9,7 +9,7 @@ export function FeaturedProjectsSection() {
     <section className="bg-[#e8e8e5] py-24">
       <div className="site-container">
         <SectionIntro
-          eyebrow="Featured"
+          eyebrow=""
           title="Project Proof Technology In The Field"
           copy="Detail pages are careful where project details are sensitive and specific where public portfolio material is available"
         />
