@@ -53,6 +53,17 @@ export default async function SolutionPage({ params }: Props) {
   const url = `${siteUrl}/solutions/${solution.slug}`;
   const serviceModules = solution.serviceModules ?? [];
 
+  const featuredClientLogos = [
+  { name: "DRDO", src: "/media/clients/drdo.png" },
+  {
+    name: "Government of India",
+    src: "/media/clients/government-of-india.png",
+  },
+  { name: "Trend Micro", src: "/media/clients/trend-micro.png" },
+  { name: "Cleanstart", src: "/media/clients/cleanstart.png" },
+] as const;
+
+
   return (
     <>
       <PageShell>
@@ -250,6 +261,29 @@ export default async function SolutionPage({ params }: Props) {
             href: `/projects/${project}`,
           }))}
         />
+      <section className="site-container">
+            <SectionIntro
+              eyebrow=""
+              title="Our Partners"
+              copy=""
+            />
+        <div className="premium-stagger  mt-10 grid grid-cols-2 border border-[#20202c]/14 sm:grid-cols-4">
+              {featuredClientLogos.map((logo) => (
+                <div
+                  key={logo.name}
+                  className="interactive-card signal-tile flex h-24 items-center justify-center border-b border-[#20202c]/14 bg-[#f0f0ef] px-4 sm:border-b-0 sm:border-r sm:border-[#20202c]/14 sm:last:border-r-0"
+                >
+                  <Image
+                    src={logo.src}
+                    alt={logo.name}
+                    width={132}
+                    height={48}
+                    className="max-h-12 w-auto object-contain opacity-70 grayscale transition duration-300 hover:opacity-100 hover:grayscale-0"
+                  />
+                </div>
+              ))}
+            </div>
+      </section>
         <FinalCta />
       </PageShell>
     </>

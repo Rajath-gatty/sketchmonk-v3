@@ -82,19 +82,19 @@ export const solutions: Solution[] = [
         title: "Intelligent Process Automation",
         description:
           "We design automation workflows powered by AI to cut repetitive tasks. Our builds enhance efficiency, scalability, and adaptability.",
-        image: "/media/services/ai-automation/ai-connection.png",
+        image: "/media/services/ai-automation/image-2.webp",
       },
       {
         title: "Computer Vision Solutions",
         description:
           "We Build computer vision tools that recognize, track, and interpret visuals in real time. Our collaboration with DRDO highlights impact in defense innovation.",
-        image: "/media/services/ai-automation/ai-connection.png",
+        image: "/media/services/ai-automation/image-3.webp",
       },
       {
         title: "Custom AI Solutions",
         description:
           "We develop tailored AI solutions to fit unique ecosystems. Every build is flexible, integration-ready, and focused on measurable impact.",
-        image: "/media/services/ai-automation/ai-robo.png",
+        image: "/media/services/ai-automation/image-4.webp",
       },
     ],
     priorities: [
@@ -209,61 +209,61 @@ export const solutions: Solution[] = [
     ],
     serviceModules: [
       {
-        title: "Orchestrations and Automation",
+        title: "Orchestrations & Automation",
         description:
-          "SOC tools that automate incident response, reduce response time, and help security teams move from signal to action.",
-        image: "/media/services/cyber-security/cyber-11.png",
+          "We build SOC tools for major players that automate incident response. Deployed at leading cybersecurity companies. Reduces response times from hours to minutes.",
+        image: "/media/services/cyber-security/image-1.webp",
       },
       {
         title: "AI-Powered Intelligence",
         description:
-          "Threat intelligence platforms with optimized interfaces for real-time monitoring, intelligent detection, and actionable dashboards.",
-        image: "/media/services/cyber-security/cyber-11.png",
+          "We build threat intelligence platforms with optimized interfaces for real-time monitoring. Our AI solutions deliver intelligent detection and actionable insights through intuitive dashboards.",
+        image: "/media/services/cyber-security/image-2.webp",
       },
       {
         title: "Risk Monitoring and Compliance",
         description:
-          "Risk monitoring and compliance products that help teams defend proactively against emerging threats.",
-        image: "/media/services/cyber-security/cyber-hand-connection.png",
+          "Engineering & crafting risk monitoring & compliance tools that proactively defend against emerging threats and ensure regulatory compliance.",
+        image: "/media/services/cyber-security/image-3.webp",
       },
     ],
     priorities: [
       {
-        title: "Signal Clarity",
+        title: "Security-Centric Design",
         description:
-          "Prioritize meaningful security information before adding more panels.",
+          "We embed security into the foundation of our software-secure coding, risk mitigation, and proactive vulnerability handling from day one.",
       },
       {
-        title: "Auditability",
+        title: "Access Control",
         description:
-          "Keep decisions, permissions, and evidence trails visible and traceable.",
+          "Strong authentication and role-based access ensure only the right people access sensitive data, minimizing insider and external risks.",
       },
       {
-        title: "Analyst Speed",
+        title: "Data Encryption",
         description:
-          "Design workflows that reduce friction across triage, escalation, and review.",
+          "End-to-end encryption safeguards critical information in storage and transit, protecting confidentiality and integrity at all times.",
       },
       {
-        title: "Secure Foundations",
+        title: "Compliance & Standards",
         description:
-          "Build interfaces and platforms with role-based controls and operational safety.",
+          "Our solutions align with global security frameworks and regulatory requirements, helping your business stay compliant while building customer trust.",
       },
     ],
     whyChoose: [
       {
-        title: "Security Product Focus",
+        title: "Expertise You Can Trust",
         description:
-          "We understand the product demands behind cyber workflows, dashboards, and investigations.",
+          "Building Cybersecurity Solutions for Fortune 500 Companies",
       },
       {
-        title: "Careful Public Copy",
+        title: "Proven Results",
         description:
-          "Sensitive project details stay high-level while still communicating capability.",
+          "Trusted by thousands for daily security operations",
       },
       {
-        title: "Design and Engineering Together",
+        title: "Scalable Partnership",
         description:
-          "Sketchmonk connects UX clarity with robust implementation for complex security systems.",
+          "Enterprise-grade solutions, build without compromise.",
       },
     ],
     featuredWorks: [
@@ -273,7 +273,7 @@ export const solutions: Solution[] = [
           "A workflow platform signal for security operations and coordinated response.",
       },
       {
-        title: "Cyber Product Interfaces",
+        title: "Threat Intelligence solution",
         description:
           "Public-facing proof for analyst-focused dashboards and security workflows.",
       },
@@ -335,67 +335,62 @@ export const solutions: Solution[] = [
     ],
     serviceModules: [
       {
-        title: "Unified Business Platforms",
+        title: "Enterprise Platforms",
         description:
-          "Scalable platforms that unify operations, data, and workflows so teams can make smarter decisions with less friction.",
-        image: "/media/services/business-solutions/bs-10.png",
+          "We build scalable platforms that unify operations, data, and workflows. Our solutions enable smarter decision-making and seamless business integration.",
+        image: "/media/services/business-solutions/image-1.webp",
       },
       {
-        title: "Smarter Workflow Automation",
+        title: "Workflow Automation",
         description:
-          "Automation systems that streamline departmental processes, reduce manual effort, and minimize operational errors.",
-        image: "/media/services/business-solutions/business-chart.png",
+          "Automate repetitive tasks and streamline processes across departments. Reduce manual effort, minimize errors, and improve overall efficiency.",
+        image: "/media/services/business-solutions/image-2.webp",
       },
       {
-        title: "Intelligent Engagement Tools",
+        title: "Customer Engagement Tools",
         description:
-          "AI-driven engagement tools, from analytics to guided interactions, that help businesses strengthen customer relationships.",
-        image: "/media/services/business-solutions/bs-10.png",
+          "Boost customer interactions with AI-driven tools that personalize experiences. From chatbots to analytics, we help businesses strengthen relationships.",
+        image: "/media/services/business-solutions/image-3.webp",
       },
       {
-        title: "Tailored Business Applications",
+        title: "Custom Business Applications",
         description:
-          "Flexible applications designed around unique business needs and ready to adapt as the organization grows.",
-        image: "/media/services/business-solutions/business-chart.png",
+          "We design and develop applications tailored to unique business needs. Flexible and future-ready, they adapt as your organization grows.",
+        image: "/media/services/business-solutions/image-4.webp",
       },
     ],
     priorities: [
       {
-        title: "Operational Fit",
+        title: "Business-Centric Design",
         description:
-          "Start with how teams actually work before designing the interface.",
+          "We build solutions tailored to your workflows, KPIs, and long-term goals. Every product is designed to fit your business context and drive measurable outcomes.",
       },
       {
-        title: "Maintainability",
+        title: "Scalability",
         description:
-          "Build systems with clear ownership, stable patterns, and long-term change in mind.",
+          "We engineer solutions that grow with your team, processes, and customers. Our builds are designed to handle increasing demand while ensuring consistent performance.",
       },
       {
-        title: "Role Clarity",
+        title: "Integration Ready",
         description:
-          "Give each user the right level of access, visibility, and action.",
-      },
-      {
-        title: "Scale Readiness",
-        description:
-          "Prepare platforms for more users, more workflows, and more complexity.",
+          "We create platforms that connect seamlessly with your existing tools and systems. This reduces friction, speeds up adoption, and boosts efficiency across workflows.",
       },
     ],
     whyChoose: [
       {
-        title: "Product Strategy Included",
+        title: "Proven Expertise",
         description:
-          "We connect business goals to the product structure needed to support them.",
+          "15+ Years of experience delivering workflow, automation, and enterprise-grade solutions.",
       },
       {
-        title: "End-to-End Delivery",
+        title: "Results You Can Measure",
         description:
-          "Sketchmonk can support discovery, design, architecture, build, and launch.",
+          "Crafting result-driven solutions that deliver measurable impact.",
       },
       {
-        title: "Built for Real Teams",
+        title: "Collaborative Approach",
         description:
-          "Interfaces are designed for repeat use, not just first impressions.",
+          "We build alongside you, ensuring solutions that truly fit your needs.",
       },
     ],
     featuredWorks: [
@@ -405,7 +400,7 @@ export const solutions: Solution[] = [
           "A business platform signal for structured workflows and reporting.",
       },
       {
-        title: "Enterprise Operations Platforms",
+        title: "Quality Analysis Tool",
         description:
           "Public proof for scalable portals, dashboards, and internal systems.",
       },
@@ -465,30 +460,30 @@ export const solutions: Solution[] = [
       },
     ],
     serviceModules: [
-      {
+            {
         title: "Cloud-Native AI Platforms",
         description:
-          "Robust SaaS platforms built for availability, performance, and AI-driven optimization at scale.",
-        image: "/media/services/business-solutions/bs-10.png",
+          "Robust SaaS platforms built for high availability, performance, and AI-driven optimization.",
+        image: "/media/services/saas-products/image-1.webp"
       },
       {
         title: "Smart Customer Experience SaaS",
         description:
-          "SaaS experiences that use AI to personalize workflows, improve adoption, and keep users moving through the product.",
-        image: "/media/services/saas-products/saas-01.png",
+          "We combine experience and efficiency to turn your ideas into scalable MVPs, delivering results faster without compromising quality.",
+        image: "/media/services/saas-products/image-2.webp"
       },
       {
         title: "Custom AI SaaS Applications",
         description:
-          "AI-powered SaaS applications designed to adapt to unique business needs, integrations, and operating models.",
-        image: "/media/services/business-solutions/bs-10.png",
+          "We help you build AI-powered SaaS solutions, thoughtfully designed to adapt to your unique business needs.",
+        image: "/media/services/saas-products/image-3.webp"
       },
     ],
     priorities: [
       {
-        title: "User Activation",
+        title: "AI-Enhanced Design",
         description:
-          "Help new users reach useful outcomes quickly through focused onboarding.",
+          "We blend human-centered UX with AI-driven personalization to ensure intuitive interfaces that adapt to user behavior, boosting adoption and satisfaction.",
       },
       {
         title: "Product Scalability",
@@ -496,31 +491,35 @@ export const solutions: Solution[] = [
           "Plan for more customers, features, data, and operational complexity.",
       },
       {
-        title: "Clear Permissions",
+        title: "Future-Proof Scalability",
         description:
-          "Keep accounts, teams, roles, and ownership understandable.",
+          "Built on cloud-native foundations, our SaaS grows effortlessly with your business. AI predicts demand, auto-optimizes resources, and ensures peak performance at every stage.",
       },
       {
-        title: "Reliable Iteration",
+        title: "Seamless AI Integration",
         description:
-          "Build a product foundation that can evolve without constant rewrites.",
+          "Our platforms connect easily with your existing systems through APIs and embedded AI models, enabling smarter workflows without disrupting your current ecosystem.",
       },
+      {
+        title: "Security & Trust by AI",
+        description: "Security is woven into every layer. From compliance and encryption to AI-driven threat detection, we safeguard your SaaS so you can innovate with confidence."
+      }
     ],
     whyChoose: [
       {
-        title: "SaaS Thinking",
+        title: "First Movers in AI",
         description:
-          "We design around activation, retention, operations, and long-term product value.",
+          "We are among the earliest tech companies to adopt AI, leveraging it to deliver smarter, faster, and more innovative solutions.",
       },
       {
-        title: "Full-Stack Delivery",
+        title: "Custom Builds, Not Templates",
         description:
-          "Sketchmonk connects UX, frontend, backend, dashboards, and integrations.",
+          "Every business idea and solution is unique. We approach everything with attention to detail and never cut corners to create a one-size-fits-all approach.",
       },
       {
-        title: "Launch and Scale Support",
+        title: "Designed to Evolve",
         description:
-          "From MVPs to maturing platforms, we build with the next stage in mind.",
+          "The products we build are well-architected and designed to return as scalable microservices, ensuring flexibility, reusability, and long-term efficiency.",
       },
     ],
     featuredWorks: [
@@ -593,59 +592,59 @@ export const solutions: Solution[] = [
       {
         title: "Intelligent Learning Systems",
         description:
-          "AI-driven platforms that personalize lessons in real time around each learner's pace, style, and progress.",
-        image: "/media/services/ed-tech/ed-01.png",
+          "Sketchmonk builds AI-driven platforms that personalize lessons in real time, tailoring content to each learner’s pace and style. This ensures deeper engagement and better learning outcomes.",
+        image: "/media/services/ed-tech/image-1.webp",
       },
       {
         title: "Virtual and Hybrid Classrooms",
         description:
-          "Connected classroom systems with interactive tools for real-time collaboration between educators and students.",
-        image: "/media/services/ed-tech/ed-tech.png",
+          "Seamless virtual and hybrid classrooms built to help educators and students connect anywhere, with interactive tools enabling real-time collaboration.",
+        image: "/media/services/ed-tech/image-2.webp",
       },
       {
         title: "Gamified and Immersive Learning",
         description:
-          "Interactive learning products that use game mechanics and immersive patterns to keep learners engaged.",
-        image: "/media/services/ed-tech/ed-01.png",
+          "Engaging platforms with gamification and interactivity designed to transform learning into a fun and memorable journey.",
+        image: "/media/services/ed-tech/image-3.webp",
       },
     ],
     priorities: [
       {
-        title: "Learner Clarity",
+        title: "Scalable Architecture",
         description:
-          "Make next steps, progress, and outcomes easy to understand.",
+          "Our approach ensures platforms are built for future growth. Every build is engineered to handle more users, more data, and evolving needs - without compromising speed or performance.",
       },
       {
-        title: "Personalization",
+        title: "Seamless User Experience",
         description:
-          "Use AI thoughtfully to adapt support without overwhelming learners.",
+          "We craft intuitive interfaces that simplify complex learning journeys. By focusing on engagement, learners stay motivated while educators can manage platforms with ease.",
       },
       {
-        title: "Educator Control",
+        title: "Data Security & Privacy",
         description:
-          "Give teaching teams practical tools to manage content and intervention.",
+          "Strong safeguards are implemented to protect learner information and institutional data. Each build follows global compliance standards, ensuring trust and confidentiality.",
       },
       {
-        title: "Accessible Experiences",
+        title: "Continuous Innovation",
         description:
-          "Design learning products that are readable, responsive, and inclusive.",
+          "Our solutions evolve with industry trends by adopting emerging technologies like AI, AR, and automation - ensuring long-term relevance and impact.",
       },
     ],
     whyChoose: [
       {
-        title: "Human-Centered AI",
+        title: "Future-Ready Solutions",
         description:
-          "We use AI to support learning behavior, not replace thoughtful education design.",
+          "Platforms built for scalability, innovation, and adaptability.",
       },
       {
-        title: "Platform Experience",
+        title: "Proven Expertise",
         description:
-          "Sketchmonk builds the dashboards, portals, and workflows education products need.",
+          "Experience across multiple industries, applying best practices in design and security.",
       },
       {
-        title: "Designed for Adoption",
+        title: "Trusted Partnership",
         description:
-          "Interfaces are shaped for repeated use by learners, teachers, and operations teams.",
+          "From concept to deployment, we act as your technology partner, ensuring continuous innovation.",
       },
     ],
     featuredWorks: [
@@ -719,58 +718,58 @@ export const solutions: Solution[] = [
         title: "Smart Health Care Solutions",
         description:
           "AI-powered platforms for virtual consultations, remote monitoring, patient engagement, and digital care journeys.",
-        image: "/media/services/health-tech/health-app.png",
+        image: "/media/services/health-tech/image-1.webp",
       },
       {
         title: "Predictive Health Insights",
         description:
-          "AI models that analyze patient data to forecast risks, recommend treatments, and support proactive care.",
-        image: "/media/services/health-tech/doctor.png",
+          "AI-driven models that analyze patient data to forecast risks and recommend treatments. Built to support proactive care and improve health outcomes.",
+        image: "/media/services/health-tech/image-2.webp",
       },
       {
         title: "Automated Healthcare Solutions",
         description:
-          "Workflow automation for scheduling, billing, reporting, and operational tasks so providers can focus on care.",
-        image: "/media/services/health-tech/health-app.png",
+          "Automated workflows for scheduling, billing, and reporting. Built to cut errors, save time, and let providers focus on delivering better patient care.",
+        image: "/media/services/health-tech/image-3.webp",
       },
     ],
     priorities: [
       {
-        title: "Trust and Clarity",
+        title: "User-Centric Design",
         description:
-          "Make sensitive actions understandable for patients and care teams.",
+          "We build solutions around user journeys, making them accessible, intuitive, and engaging. Our platforms empower users to actively manage their healthcare",
       },
       {
-        title: "Workflow Reliability",
+        title: "Clinical Accuracy",
         description:
-          "Support scheduling, intake, and follow-up without unnecessary friction.",
+          "Every build ensures data precision and compliance with medical standards. We reduce errors and improve trust through reliable outcomes.",
       },
       {
-        title: "Privacy Awareness",
+        title: "Secure Interoperability",
         description:
-          "Keep access, visibility, and sensitive data handling front of mind.",
+          "Our systems connect seamlessly while protecting sensitive patient data. Built-in safeguards keep care delivery secure and compliant.",
       },
       {
-        title: "Responsive Access",
+        title: "Scalable Innovation",
         description:
-          "Design experiences that work across devices and care contexts.",
+          "We future-proof solutions to grow with evolving healthcare needs. Every build adapts to new technologies and innovations.",
       },
     ],
     whyChoose: [
       {
-        title: "Care-Aware Product Design",
+        title: "Healthcare Precision",
         description:
-          "We shape interfaces around real healthcare moments and user confidence.",
+          "Proven expertise in crafting solutions tailored to clinical workflows and patient needs.",
       },
       {
-        title: "Secure Platform Thinking",
+        title: "Data-Driven Outcomes",
         description:
-          "Sketchmonk builds with roles, data sensitivity, and workflow continuity in mind.",
+          "AI-powered insights that improve decision-making and drive better health results.",
       },
       {
-        title: "Operational Depth",
+        title: "Secure & Scalable",
         description:
-          "We support the dashboards and back-office tools behind patient experiences.",
+          "Compliant, future-ready platforms designed to grow with evolving healthcare demands.",
       },
     ],
     featuredWorks: [
@@ -843,59 +842,59 @@ export const solutions: Solution[] = [
       {
         title: "Custom Online Stores",
         description:
-          "Online stores that match the brand, streamline product discovery, and improve conversion with intuitive shopping flows.",
-        image: "/media/services/ecommerce-solutions/e-com-01.png",
+          "We build custom online stores that match your brand, streamline shopping, and boost conversions with intuitive design.",
+        image: "/media/services/ecommerce-solutions/image-1.webp",
       },
       {
         title: "AI-Powered Shopping Journeys",
         description:
-          "Smart search, recommendations, and personalization patterns that increase engagement and sales.",
-        image: "/media/services/ecommerce-solutions/e-commerce.png",
+          "We build smart shopping experiences with AI-driven search and recommendations that increase engagement and sales.",
+        image: "/media/services/ecommerce-solutions/image-2.webp",
       },
       {
         title: "Smart Inventory and Orders",
         description:
-          "Automated stock and order systems that track activity in real time, streamline fulfillment, and reduce errors.",
-        image: "/media/services/ecommerce-solutions/e-com-01.png",
+          "We build automated stock and order systems that track in real time, streamline fulfillment, and cut errors.",
+        image: "/media/services/ecommerce-solutions/image-3.webp",
       },
     ],
     priorities: [
       {
-        title: "Conversion Clarity",
+        title: "Engaging Shopping Experiences",
         description:
-          "Keep product value, pricing, actions, and checkout steps obvious.",
+          "We build customer journeys that make browsing simple and enjoyable, while turning visits into repeat sales through intuitive design and personalization.",
       },
       {
-        title: "Brand Trust",
+        title: "Sales-Driven Performance",
         description:
-          "Create buying experiences that feel polished, consistent, and credible.",
+          "Fast load times, smooth navigation, and frictionless checkouts - we prioritize performance that directly drives higher conversions and customer loyalty.",
       },
       {
-        title: "Mobile First",
+        title: "Efficient Operations",
         description:
-          "Design commerce flows for fast decisions on smaller screens.",
+          "From inventory tracking to order fulfillment, we design smart systems that reduce errors and keep your business running seamlessly.",
       },
       {
-        title: "Operational Control",
+        title: "Global Trust & Security",
         description:
-          "Support the teams managing products, campaigns, orders, and reporting.",
+          "We build with multi-currency support, global scalability, and enterprise-grade security to help you expand confidently while protecting your customers.",
       },
     ],
     whyChoose: [
       {
-        title: "Idea to Launch",
+        title: "Trusted Expertise",
         description:
-          "Sketchmonk can support strategy, design, build, integrations, and rollout.",
+          "Proven track record in crafting custom e-commerce platforms tailored to every business.",
       },
       {
-        title: "Conversion-Minded UX",
+        title: "Results That Scale",
         description:
-          "We focus on the customer journey as much as the visual polish.",
+          "From launch to enterprise growth, we deliver solutions that grow with you.",
       },
       {
-        title: "Commerce Systems",
+        title: "Innovation Built-In",
         description:
-          "We build the backend workflows that keep ecommerce experiences running.",
+          "AI, automation, and smart workflows power every store we build.",
       },
     ],
     featuredWorks: [
@@ -968,59 +967,59 @@ export const solutions: Solution[] = [
       {
         title: "Custom Design, Zero Templates",
         description:
-          "One-of-a-kind website systems shaped around the brand, audience, and conversion goal instead of generic templates.",
-        image: "/media/services/bespoke-websites/bespoke-02.png",
+          "Forget generic templates-every website we design is a one-of-a-kind digital identity. Your brand, vision, and goals drive every element of the experience.",
+        image: "/media/services/bespoke-websites/image-1.webp",
       },
       {
         title: "Mobile-First and Future-Ready",
         description:
-          "Responsive websites optimized for speed, accessibility, and performance from mobile through desktop.",
-        image: "/media/services/bespoke-websites/bespoke-01.png",
+          "Our websites are responsive by default and optimized for speed, accessibility, and performance. From mobile to desktop, your brand always looks and works flawlessly.",
+        image: "/media/services/bespoke-websites/image-2.webp",
       },
       {
         title: "Optimized for Speed and Search",
         description:
-          "Clean, scalable web builds with performance and SEO foundations that help pages load quickly and rank stronger.",
-        image: "/media/services/bespoke-websites/bespoke-02.png",
+          "We build with performance and SEO in mind-clean code, lightning-fast load times, and a structure that helps your website rank higher and grow stronger.",
+        image: "/media/services/bespoke-websites/image-3.webp",
       },
     ],
     priorities: [
       {
-        title: "Message First",
+        title: "Scalable Foundations",
         description:
-          "Clarify the offer before decorating the interface.",
+          "We build websites with flexible architecture that can adapt as your business grows. From new features to rising traffic, your site stays reliable and ready for the future.",
       },
       {
-        title: "Responsive Craft",
+        title: "User-Centered Design",
         description:
-          "Make pages feel intentional across desktop, tablet, and mobile.",
+          "Every detail is designed for clarity, simplicity, and impact. Smooth navigation and intuitive flows keep users engaged while guiding them toward action.",
       },
       {
-        title: "Performance Awareness",
+        title: "Security by Default",
         description:
-          "Balance rich visuals with speed, readability, and stable layouts.",
+          "Your website is protected from the start with modern security and compliance practices. We ensure safe data handling and resilience against evolving threats.",
       },
       {
-        title: "Conversion Focus",
+        title: "Performance-Driven Builds",
         description:
-          "Shape content and interaction around the next useful user action.",
+          "Speed, SEO, and reliability are built into every project. With clean code and optimized structure, your website ranks higher and delivers a seamless experience.",
       },
     ],
     whyChoose: [
       {
-        title: "Strategy Meets Craft",
+        title: "Future-Ready Websites",
         description:
-          "Sketchmonk combines content structure, UX, visual design, and engineering.",
+          "Our builds are designed with scalability, adaptability, and the latest tech-ensuring your website grows alongside your business.",
       },
       {
-        title: "Built Beyond Templates",
+        title: "Proven Design Expertise",
         description:
-          "Each website is shaped around the brand, audience, and business goal.",
+          "With years of cross-industry experience, we bring best practices in design, UX, and development to craft websites that truly perform.",
       },
       {
-        title: "Launch-Ready Execution",
+        title: "Trusted Digital Partner",
         description:
-          "We build responsive, maintainable pages ready for real-world use.",
+          "We go beyond delivery-acting as your ongoing partner for innovation, updates, and continuous improvement.",
       },
     ],
     featuredWorks: [
