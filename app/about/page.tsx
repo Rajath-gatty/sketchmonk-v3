@@ -7,7 +7,7 @@ import {
   PageShell,
   SectionIntro,
 } from "../components/page-sections";
-import { company, metrics, siteUrl, testimonials } from "../content/site";
+import { company, metrics, siteUrl, team, testimonials } from "../content/site";
 
 export const metadata: Metadata = {
   title: "About Sketchmonk | Mission-Critical Product Engineering Company",
@@ -97,6 +97,41 @@ export default function AboutPage() {
                     </p>
                   </figcaption>
                 </figure>
+              ))}
+            </div>
+          </div>
+        </section>
+        <section className="bg-[#e8e8e5] py-24 border-t border-[#20202c]/16">
+          <div className="site-container">
+            <SectionIntro
+              eyebrow=""
+              title="Our Leaders"
+              copy="The great minds behind our work."
+            />
+            <div className="premium-stagger mt-12 grid border-t border-l border-[#20202c]/16 sm:grid-cols-2 lg:grid-cols-3">
+              {team.map((member) => (
+                <div
+                  key={member.name}
+                  className="flex items-center gap-5 p-6 bg-[#f0f0ef] border-r border-b border-[#20202c]/16"
+                >
+                  <div className="relative h-24 w-24 flex-shrink-0 overflow-hidden rounded-2xl">
+                    <Image
+                      src={member.image}
+                      alt={member.name}
+                      width={96}
+                      height={96}
+                      className="h-full w-full object-cover grayscale"
+                    />
+                  </div>
+                  <div>
+                    <h3 className="text-lg font-medium leading-tight text-[#20202c]">
+                      {member.name}
+                    </h3>
+                    <p className="mt-1 whitespace-pre-line text-sm leading-normal text-[#68686d]">
+                      {member.role}
+                    </p>
+                  </div>
+                </div>
               ))}
             </div>
           </div>
