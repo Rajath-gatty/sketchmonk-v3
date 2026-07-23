@@ -7,7 +7,7 @@ import { company, siteUrl } from "./content/site";
 import "./globals.css";
 import { cn } from "@/lib/utils";
 
-const inter = Inter({subsets:['latin'],variable:'--font-sans'});
+const inter = Inter({ subsets: ['latin'], variable: '--font-sans' });
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -37,7 +37,12 @@ export const metadata: Metadata = {
       "Serious technology products for high-stakes operations across defence, cyber security, AI automation, robotics, and enterprise systems.",
     url: "https://sketchmonk.com",
     siteName: "Sketchmonk",
-    images: [company.logo3d],
+    images: [{
+      url: `${siteUrl}${company.logo3d}`,
+      width: 1200,
+      height: 630,
+      alt: "Sketchmonk Logo",
+    },],
     type: "website",
   },
 };

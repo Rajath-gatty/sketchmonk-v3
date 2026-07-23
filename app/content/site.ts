@@ -25,8 +25,8 @@ export const metrics = [
 ] as const;
 
 export const primaryNav = [
-  { label: "Solutions", href: "/solutions" },
   { label: "Projects", href: "/projects" },
+  { label: "Solutions", href: "/solutions" },
   { label: "Industries", href: "/industries" },
   { label: "About", href: "/about" },
 ] as const;
@@ -51,17 +51,6 @@ export const footerLinkGroups = [
         href: "/solutions/business-solutions",
       },
       { label: "SaaS Products", href: "/solutions/saas-products" },
-    ],
-  },
-  {
-    title: "Projects",
-    links: [
-      { label: "Projects Overview", href: "/projects" },
-      { label: "DRDO", href: "/projects/drdo" },
-      { label: "Eventus", href: "/projects/eventus" },
-      { label: "ANSCER Robotics", href: "/projects/anscer-robotics" },
-      { label: "PocketBits", href: "/projects/pocketbits" },
-      { label: "QuickDok", href: "/projects/quickdok" },
     ],
   },
   {

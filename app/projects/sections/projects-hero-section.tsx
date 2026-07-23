@@ -4,10 +4,11 @@ export function ProjectsHeroSection() {
   return (
     <section className="relative isolate -mt-24 min-h-screen overflow-hidden bg-[#05070a] text-[#f4f4f1]">
       <Image
-        src="/media/products/hero-bg.png"
+        src="/media/products/hero-bg.avif"
         alt=""
         fill
         sizes="100vw"
+        quality={98}
         className="object-cover object-center"
         priority
         unoptimized
