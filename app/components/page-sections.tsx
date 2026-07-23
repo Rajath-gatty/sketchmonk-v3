@@ -106,7 +106,7 @@ export function FaqBlock({
   faqs: { question: string; answer: string }[];
 }) {
   return (
-    <div className="grid border-y border-[#20202c]/16 md:grid-cols-2">
+    <div className="grid border-y border-[#20202c]/16 md:grid-cols-3">
       {faqs.map((faq) => (
         <article
           key={faq.question}

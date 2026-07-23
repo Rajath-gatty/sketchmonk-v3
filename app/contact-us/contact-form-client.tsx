@@ -177,6 +177,24 @@ export default function ContactFormClient() {
                   6.13, Za&apos;abeel 1, Zaa&apos;beel Palace St, Dubai -<br />
                   United Arab Emirates
                 </p>
+                <div className="flex gap-4 items-center">
+                  <div className="text-[var(--signal-contrast)] mt-1 shrink-0">
+                    <Phone className="h-6 w-6" />
+                  </div>
+                  <div>
+                    <div className="mt-1 space-y-1">
+                      <a
+                        href="tel:+971585465206"
+                        className="block text-sm font-medium text-[#20202c] hover:text-[var(--signal-contrast)] dark:text-[#f4f4f1] dark:hover:text-[#a594fd] transition"
+                      >
+                        +971 58 546 5206
+                      </a>
+                    </div>
+                    <p className="mt-1 text-sm text-[#626268] dark:text-zinc-400">
+                      Mon-Fri 8am to 8pm
+                    </p>
+                  </div>
+                </div>
               </div>
 
               <div>
@@ -185,12 +203,30 @@ export default function ContactFormClient() {
                   Tank Shore Rd, EWS Colony, Stage 2, BTM Layout,<br />
                   Bengaluru, Karnataka 560076
                 </p>
+                <div className="flex gap-4 items-center">
+                  <div className="text-[var(--signal-contrast)] mt-1 shrink-0">
+                    <Phone className="h-6 w-6" />
+                  </div>
+                  <div>
+                    <div className="mt-1 space-y-1">
+                      <a
+                        href="tel:+919505366819"
+                        className="block text-sm font-medium text-[#20202c] hover:text-[var(--signal-contrast)] dark:text-[#f4f4f1] dark:hover:text-[#a594fd] transition"
+                      >
+                        +91 95053 66819
+                      </a>
+                    </div>
+                    <p className="mt-1 text-sm text-[#626268] dark:text-zinc-400">
+                      Mon-Fri 8am to 8pm
+                    </p>
+                  </div>
+                </div>
               </div>
             </div>
           </div>
 
           {/* Call us */}
-          <div className="flex gap-4">
+          {/* <div className="flex gap-4">
             <div className="text-[var(--signal-contrast)] mt-1.5 shrink-0">
               <Phone className="h-6 w-6" />
             </div>
@@ -214,7 +250,7 @@ export default function ContactFormClient() {
                 </a>
               </div>
             </div>
-          </div>
+          </div> */}
         </div>
 
         {/* Right Column: Form Container */}
@@ -424,8 +460,8 @@ export default function ContactFormClient() {
                         consent
                           ? "bg-[#20202c] dark:bg-[#f4f4f1] border-[#20202c] dark:border-[#f4f4f1] text-[#f4f4f1] dark:text-[#20202c]"
                           : errors.consent
-                          ? "border-destructive bg-destructive/5"
-                          : "border-[#20202c]/30 dark:border-zinc-600 bg-white/80 dark:bg-zinc-900 group-hover:border-[#20202c]"
+                            ? "border-destructive bg-destructive/5"
+                            : "border-[#20202c]/30 dark:border-zinc-600 bg-white/80 dark:bg-zinc-900 group-hover:border-[#20202c]"
                       )}
                     >
                       {consent && <Check className="h-3 w-3 stroke-[3]" />}
