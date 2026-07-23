@@ -25,8 +25,8 @@ export const metrics = [
 ] as const;
 
 export const primaryNav = [
-  { label: "Solutions", href: "/solutions" },
   { label: "Projects", href: "/projects" },
+  { label: "Solutions", href: "/solutions" },
   { label: "Industries", href: "/industries" },
   { label: "About", href: "/about" },
 ] as const;
@@ -51,17 +51,6 @@ export const footerLinkGroups = [
         href: "/solutions/business-solutions",
       },
       { label: "SaaS Products", href: "/solutions/saas-products" },
-    ],
-  },
-  {
-    title: "Projects",
-    links: [
-      { label: "Projects Overview", href: "/projects" },
-      { label: "DRDO", href: "/projects/drdo" },
-      { label: "Eventus", href: "/projects/eventus" },
-      { label: "ANSCER Robotics", href: "/projects/anscer-robotics" },
-      { label: "PocketBits", href: "/projects/pocketbits" },
-      { label: "QuickDok", href: "/projects/quickdok" },
     ],
   },
   {
@@ -181,3 +170,42 @@ export const publicRoutes = [
   "/ai-portfolio.md",
   "/ai-faq.md",
 ] as const;
+
+export const team = [
+  {
+    name: "Francisco Ho",
+    role: "Director - APAC",
+    image: "/media/team/person-1.webp",
+  },
+  {
+    name: "Mohit Ahuja",
+    role: "Director\nGrowth - UAE",
+    image: "/media/team/person-2.webp",
+  },
+  {
+    name: "Arun J",
+    role: "Director - AI & Data\nEngineering - UAE",
+    image: "/media/team/person-3.webp",
+  },
+  {
+    name: "Fazil VN",
+    role: "Director - Strategy",
+    image: "/media/team/person-4.webp",
+  },
+  {
+    name: "Akshay R",
+    role: "Director - Product manager",
+    image: "/media/team/person-5.webp",
+  },
+  {
+    name: "Midhun P",
+    role: "Director - CTO",
+    image: "/media/team/person-6.webp",
+  },
+  {
+    name: "Arjun P",
+    role: "Director - Solutions Architect",
+    image: "/media/team/person-7.webp",
+  },
+] as const;
+

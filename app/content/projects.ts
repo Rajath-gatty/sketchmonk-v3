@@ -82,7 +82,7 @@ export const projects: Project[] = [
       "Cyber security dashboards",
     ],
     relatedSolutions: ["cyber-security", "ai-automation"],
-    heroImage: "/media/projects/security-orchestrations-tool.png",
+    heroImage: "/media/products/hero-bg.avif",
     featured: true,
     featuredWork: true,
   },
@@ -160,7 +160,7 @@ export const projects: Project[] = [
 ];
 
 export const supportingProjects = [
-      {
+    {
       client: "Lear corporation x dechen",
       title: "Lear corporation x dechen",
       sector: "Manufacturing",
@@ -231,68 +231,68 @@ export const supportingProjects = [
       "A public featured-work signal from the live Sketchmonk projects page for a Cultsport campaign website.",
   },
   {
-    client: "Financial Management Solution",
-    title: "Financial management product",
-    sector: "Business solutions",
-    description:
-      "A public featured-work signal from the live Sketchmonk projects page for financial management software.",
-  },
-  {
-    client: "PocketBits",
-    title: "Cryptocurrency exchange platform",
-    sector: "FinTech",
-    description:
-      "Mobile trading, secure wallet experiences, real-time market data, and KYC-oriented product flows for a cryptocurrency exchange.",
-  },
-  {
-    client: "CULT.FIT",
-    title: "Fitness and wellness product experience",
-    sector: "Fitness and wellness",
-    description:
-      "User experience improvements for workout tracking, class bookings, trainer discovery, and fitness engagement.",
-  },
-  {
-    client: "QuickDok",
-    title: "Telemedicine platform",
-    sector: "Healthcare",
-    description:
-      "A healthcare access platform covering doctor discovery, appointment booking, video consultations, prescriptions, records, and payments.",
-  },
-  {
     client: "Damensch",
     sector: "Retail",
     title: "Fashion commerce platform",
     description:
       "E-commerce product experience, catalog, checkout, order tracking, and mobile commerce patterns.",
   },
-  {
-    client: "BlockWiz",
-    sector: "Blockchain",
-    title: "NFT marketplace",
-    description:
-      "Web3 interface, wallet connection, marketplace listing, minting flows, and smart contract interaction surfaces.",
-  },
-  {
-    client: "IOPEX Technologies",
-    sector: "Industrial Automation",
-    title: "Industrial monitoring system",
-    description:
-      "Real-time monitoring, data visualization, reporting, alerts, and control surfaces for process automation.",
-  },
-  {
-    client: "Superfone",
-    sector: "Business communication",
-    title: "Communication platform",
-    description:
-      "Virtual numbers, call routing, analytics, CRM integration, and team communication workflows.",
-  },
-  {
-    client: "Greatone",
-    sector: "SaaS",
-    title: "Cloud business platform",
-    description:
-      "Multi-tenant SaaS architecture, user management, dashboards, billing, and configurable workflows.",
-  },
+  // {
+  //   client: "Financial Management Solution",
+  //   title: "Financial management product",
+  //   sector: "Business solutions",
+  //   description:
+  //     "A public featured-work signal from the live Sketchmonk projects page for financial management software.",
+  // },
+  // {
+  //   client: "PocketBits",
+  //   title: "Cryptocurrency exchange platform",
+  //   sector: "FinTech",
+  //   description:
+  //     "Mobile trading, secure wallet experiences, real-time market data, and KYC-oriented product flows for a cryptocurrency exchange.",
+  // },
+  // {
+  //   client: "CULT.FIT",
+  //   title: "Fitness and wellness product experience",
+  //   sector: "Fitness and wellness",
+  //   description:
+  //     "User experience improvements for workout tracking, class bookings, trainer discovery, and fitness engagement.",
+  // },
+  // {
+  //   client: "QuickDok",
+  //   title: "Telemedicine platform",
+  //   sector: "Healthcare",
+  //   description:
+  //     "A healthcare access platform covering doctor discovery, appointment booking, video consultations, prescriptions, records, and payments.",
+  // },
+  // {
+  //   client: "BlockWiz",
+  //   sector: "Blockchain",
+  //   title: "NFT marketplace",
+  //   description:
+  //     "Web3 interface, wallet connection, marketplace listing, minting flows, and smart contract interaction surfaces.",
+  // },
+  // {
+  //   client: "IOPEX Technologies",
+  //   sector: "Industrial Automation",
+  //   title: "Industrial monitoring system",
+  //   description:
+  //     "Real-time monitoring, data visualization, reporting, alerts, and control surfaces for process automation.",
+  // },
+  // {
+  //   client: "Superfone",
+  //   sector: "Business communication",
+  //   title: "Communication platform",
+  //   description:
+  //     "Virtual numbers, call routing, analytics, CRM integration, and team communication workflows.",
+  // },
+  // {
+  //   client: "Greatone",
+  //   sector: "SaaS",
+  //   title: "Cloud business platform",
+  //   description:
+  //     "Multi-tenant SaaS architecture, user management, dashboards, billing, and configurable workflows.",
+  // },
 ] as const;
 
 export const projectVisuals: Record<string, string> = Object.fromEntries(
@@ -301,16 +301,16 @@ export const projectVisuals: Record<string, string> = Object.fromEntries(
 
 export const supportingProjectVisuals: Record<string, string> = {
   "Threat X": "/media/projects/threatx.jpg",
-  "Lear corporation x dechen": "/media/project-fintech-console-photo.png",
+  "Lear corporation x dechen": "/media/products/lear.jpeg",
   "Anscer Robotics": "/media/project-fintech-console-photo.png",
   "Panda Terminal": "/media/project-fintech-console-photo.png",
   "Ezkart": "/media/project-fintech-console-photo.png",
   "DEX": "/media/project-fintech-console-photo.png",
   "Cultsport": "/media/project-fintech-console-photo.png",
   "Financial Management Solution": "/media/project-fintech-console-photo.png",
-  "Analyzers": "/media/project-fintech-console-photo.png",
+  "Analyzers": "/media/products/analyze.jpeg",
   "Confidential": "/media/project-fintech-console-photo.png",
-  "Garagzy": "/media/project-fintech-console-photo.png",
+  "Garagzy": "/media/products/garagzy.jpeg",
   "PocketBits": "/media/project-fintech-console-photo.png",
   "CULT.FIT": "/media/project-fintech-console-photo.png",
   "QuickDok": "/media/project-fintech-console-photo.png",
