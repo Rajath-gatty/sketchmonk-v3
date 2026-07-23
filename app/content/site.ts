@@ -172,21 +172,21 @@ export const publicRoutes = [
 ] as const;
 
 export const team = [
-  {
-    name: "Francisco Ho",
-    role: "Director - APAC",
-    image: "/media/team/person-1.webp",
-  },
-  {
-    name: "Mohit Ahuja",
-    role: "Director\nGrowth - UAE",
-    image: "/media/team/person-2.webp",
-  },
-  {
-    name: "Arun J",
-    role: "Director - AI & Data\nEngineering - UAE",
-    image: "/media/team/person-3.webp",
-  },
+  // {
+  //   name: "Francisco Ho",
+  //   role: "Director - APAC",
+  //   image: "/media/team/person-1.webp",
+  // },
+  // {
+  //   name: "Mohit Ahuja",
+  //   role: "Director\nGrowth - UAE",
+  //   image: "/media/team/person-2.webp",
+  // },
+  // {
+  //   name: "Arun J",
+  //   role: "Director - AI & Data\nEngineering - UAE",
+  //   image: "/media/team/person-3.webp",
+  // },
   {
     name: "Fazil VN",
     role: "Director - Strategy",
@@ -209,3 +209,15 @@ export const team = [
   },
 ] as const;
 
+export const advisors = [
+  {
+    name: "Naresh Kurup",
+    role: "Brand / Marketing Communications Strategist",
+    image: "/media/team/naresh-kurup.avif",
+  },
+  {
+    name: "Rajesh Hariharan",
+    role: "Dechen Consulting Group Inc.",
+    image: "/media/team/rajesh.avif",
+  }
+] as const;

@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import { notFound } from "next/navigation";
+import { FeaturedWorkCarousel } from "../../components/featured-work-carousel";
 import {
   CardGrid,
   FaqBlock,
@@ -54,14 +55,14 @@ export default async function SolutionPage({ params }: Props) {
   const serviceModules = solution.serviceModules ?? [];
 
   const featuredClientLogos = [
-  { name: "DRDO", src: "/media/clients/drdo.png" },
-  {
-    name: "Government of India",
-    src: "/media/clients/government-of-india.png",
-  },
-  { name: "Trend Micro", src: "/media/clients/trend-micro.png" },
-  { name: "Cleanstart", src: "/media/clients/cleanstart.png" },
-] as const;
+    { name: "DRDO", src: "/media/clients/drdo.png" },
+    {
+      name: "Government of India",
+      src: "/media/clients/government-of-india.png",
+    },
+    { name: "Trend Micro", src: "/media/clients/trend-micro.png" },
+    { name: "Cleanstart", src: "/media/clients/cleanstart.png" },
+  ] as const;
 
 
   return (
@@ -126,16 +127,17 @@ export default async function SolutionPage({ params }: Props) {
         <section className="bg-[#e8e8e5] py-24">
           <div className="site-container">
             <SectionIntro
-              eyebrow="Rationale"
+              eyebrow=""
               title={solution.rationale.title}
               copy={solution.rationale.copy}
             />
           </div>
         </section>
+        {/* Add the projects section here */}
         <section className="bg-[#e8e8e5] py-24">
           <div className="site-container">
             <SectionIntro
-              eyebrow="Offerings"
+              eyebrow=""
               title="What We Build"
               copy={solution.description}
             />
@@ -180,7 +182,7 @@ export default async function SolutionPage({ params }: Props) {
         <section className="bg-[#e8e8e5] py-24">
           <div className="site-container">
             <SectionIntro
-              eyebrow="Priorities"
+              eyebrow=""
               title="Build Principles"
               copy="Each service is shaped around the practical priorities that make the product usable, reliable, and ready for real teams."
             />
@@ -204,7 +206,7 @@ export default async function SolutionPage({ params }: Props) {
         <section className="bg-[#e8e8e5] py-24">
           <div className="site-container">
             <SectionIntro
-              eyebrow="Why choose Sketchmonk"
+              eyebrow=""
               title="Why Teams Bring This Work To Us"
               copy="Sketchmonk combines product thinking, interface craft, and engineering judgment for service lines that need more than surface-level delivery."
             />
@@ -216,16 +218,14 @@ export default async function SolutionPage({ params }: Props) {
         <section className="bg-[#e8e8e5] py-24">
           <div className="site-container">
             <SectionIntro
-              eyebrow="Featured work"
+              eyebrow=""
               title="Related Proof"
               copy="Public work signals connected to this service area."
             />
-            <div className="mt-12">
-              <CardGrid cards={solution.featuredWorks} />
-            </div>
           </div>
+          <FeaturedWorkCarousel slides={solution.featuredWorks} />
         </section>
-        <section className="bg-[#e8e8e5] py-24">
+        {solution.proof && solution.proof.length > 0 && <section className="bg-[#e8e8e5] py-24">
           <div className="site-container grid gap-12 border-t border-[#20202c]/28 pt-7 lg:grid-cols-[0.75fr_1.25fr]">
             <SectionIntro
               eyebrow="Proof signals"
@@ -248,7 +248,7 @@ export default async function SolutionPage({ params }: Props) {
               ))}
             </div>
           </div>
-        </section>
+        </section>}
         <section className="bg-[#e8e8e5] pb-24">
           <div className="site-container">
             <FaqBlock faqs={solution.faqs} />
@@ -261,29 +261,29 @@ export default async function SolutionPage({ params }: Props) {
             href: `/projects/${project}`,
           }))}
         />
-      <section className="site-container">
-            <SectionIntro
-              eyebrow=""
-              title="Our Partners"
-              copy=""
-            />
-        <div className="premium-stagger  mt-10 grid grid-cols-2 border border-[#20202c]/14 sm:grid-cols-4">
-              {featuredClientLogos.map((logo) => (
-                <div
-                  key={logo.name}
-                  className="interactive-card signal-tile flex h-24 items-center justify-center border-b border-[#20202c]/14 bg-[#f0f0ef] px-4 sm:border-b-0 sm:border-r sm:border-[#20202c]/14 sm:last:border-r-0"
-                >
-                  <Image
-                    src={logo.src}
-                    alt={logo.name}
-                    width={132}
-                    height={48}
-                    className="max-h-12 w-auto object-contain opacity-70 grayscale transition duration-300 hover:opacity-100 hover:grayscale-0"
-                  />
-                </div>
-              ))}
-            </div>
-      </section>
+        {/* <section className="site-container">
+          <SectionIntro
+            eyebrow=""
+            title="Our Partners"
+            copy=""
+          />
+          <div className="premium-stagger  mt-10 grid grid-cols-2 border border-[#20202c]/14 sm:grid-cols-4">
+            {featuredClientLogos.map((logo) => (
+              <div
+                key={logo.name}
+                className="interactive-card signal-tile flex h-24 items-center justify-center border-b border-[#20202c]/14 bg-[#f0f0ef] px-4 sm:border-b-0 sm:border-r sm:border-[#20202c]/14 sm:last:border-r-0"
+              >
+                <Image
+                  src={logo.src}
+                  alt={logo.name}
+                  width={132}
+                  height={48}
+                  className="max-h-12 w-auto object-contain opacity-70 grayscale transition duration-300 hover:opacity-100 hover:grayscale-0"
+                />
+              </div>
+            ))}
+          </div>
+        </section> */}
         <FinalCta />
       </PageShell>
     </>

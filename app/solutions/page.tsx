@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowUpRight, Boxes, Cpu, ShieldCheck } from "lucide-react";
+import { Boxes, Cpu, ShieldCheck } from "lucide-react";
 import {
   FinalCta,
   JsonLd,
@@ -58,7 +58,7 @@ export default function SolutionsPage() {
           }}
         />
         <PageHero
-          eyebrow="Services"
+          eyebrow=""
           title="Technology services for teams turning complex work into usable product systems."
           copy="From AI automation and cyber security to SaaS, commerce, health, learning, and bespoke websites, Sketchmonk designs the interface, workflow, and engineering foundation together."
         />
@@ -139,16 +139,16 @@ export default function SolutionsPage() {
         <section className="section-band bg-[#e8e8e5]">
           <div className="site-container">
             <SectionIntro
-              eyebrow="Capability map"
+              eyebrow=""
               title="Choose the track closest to the outcome you need."
               copy="Each solution page is a practical briefing with offerings, principles, proof, FAQs, and related projects."
             />
-            <div className="premium-stagger content-gap-lg grid gap-4 md:grid-cols-2 xl:grid-cols-4">
-              {solutions.map((solution, index) => (
+            <div className="premium-stagger mt-12 grid border-y border-[#20202c]/16 md:grid-cols-2 xl:grid-cols-4">
+              {solutions.map((solution) => (
                 <Link
                   key={solution.slug}
                   href={`/solutions/${solution.slug}`}
-                  className="interactive-card premium-sheen motion-press group flex min-h-[33rem] flex-col overflow-hidden border border-[#20202c]/14 bg-[#f0f0ef] transition duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] hover:border-[var(--signal-contrast)] hover:bg-[#f7f7f4]"
+                  className="interactive-card premium-sheen motion-press group border-b border-[#20202c]/16 bg-[#f0f0ef] p-5 transition duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] hover:bg-[#f7f7f4] md:border-r md:border-[#20202c]/16 md:[&:nth-child(2n)]:border-r-0 xl:[&:nth-child(2n)]:border-r xl:[&:nth-child(4n)]:border-r-0"
                 >
                   <div className="premium-media relative min-h-52 overflow-hidden bg-[#101018]">
                     <Image
@@ -156,44 +156,32 @@ export default function SolutionsPage() {
                       alt=""
                       fill
                       sizes="(max-width: 768px) 100vw, (max-width: 1280px) 50vw, 25vw"
-                      className="object-cover"
+                      className="object-cover transition duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-105"
                       unoptimized
                     />
-                    <div className="absolute inset-0 bg-gradient-to-t from-black/68 via-black/16 to-transparent" />
-                    <div className="absolute left-4 right-4 top-4 flex items-start justify-between gap-4">
-                      <p className="bg-[#f4f4f1] px-3 py-2 text-[11px] font-semibold uppercase tracking-[0.18em] text-[#20202c]">
-                        {solution.eyebrow}
-                      </p>
-                      <span className="text-xs text-white/62">
-                        {String(index + 1).padStart(2, "0")}
+                  </div>
+                  <p className="mt-6 text-xs font-semibold uppercase tracking-[0.22em] text-[var(--signal-contrast)]">
+                    {solution.eyebrow}
+                  </p>
+                  <h3 className="mt-10 text-2xl font-normal leading-tight text-[#20202c]">
+                    {solution.title}
+                  </h3>
+                  <p className="mt-5 leading-7 text-[#626268]">
+                    {solution.description}
+                  </p>
+                  <div className="mt-6 flex flex-wrap gap-2">
+                    {solution.offerings.slice(0, 2).map((offering) => (
+                      <span
+                        key={offering.title}
+                        className="border border-[#20202c]/12 px-3 py-2 text-xs leading-none text-[#20202c]/64"
+                      >
+                        {offering.title}
                       </span>
-                    </div>
+                    ))}
                   </div>
-                  <div className="flex flex-1 flex-col p-5">
-                    <h3 className="text-2xl font-normal leading-tight text-[#20202c]">
-                      {solution.title}
-                    </h3>
-                    <p className="mt-5 text-sm leading-7 text-[#626268]">
-                      {solution.description}
-                    </p>
-                    <div className="mt-6 flex flex-wrap gap-2">
-                      {solution.offerings.slice(0, 2).map((offering) => (
-                        <span
-                          key={offering.title}
-                          className="border border-[#20202c]/12 px-3 py-2 text-xs leading-none text-[#20202c]/64"
-                        >
-                          {offering.title}
-                        </span>
-                      ))}
-                    </div>
-                    <span className="mt-auto inline-flex items-center gap-2 pt-8 text-sm text-[#20202c]/46 transition duration-500 group-hover:text-[var(--signal-contrast)]">
-                      Open service brief
-                      <ArrowUpRight
-                        aria-hidden="true"
-                        className="premium-arrow h-4 w-4 transition duration-500"
-                      />
-                    </span>
-                  </div>
+                  <span className="premium-arrow mt-8 inline-block text-sm text-[#20202c]/38 transition duration-500 group-hover:text-[var(--signal-contrast)]">
+                    -&gt;
+                  </span>
                 </Link>
               ))}
             </div>
