@@ -74,7 +74,7 @@ Principles:
 ${bullets(solution.priorities.map((item) => `${item.title}: ${item.description}`))}
 
 Related experience:
-${bullets(solution.proof)}
+${bullets(solution?.proof ?? [])}
 `,
   )
   .join("\n")}
