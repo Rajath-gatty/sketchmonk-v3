@@ -1,4 +1,5 @@
 import Link from "next/link";
+import type { NumberStat } from "../content/industries";
 
 type Card = {
   eyebrow?: string;
@@ -58,8 +59,7 @@ export function SectionIntro({
       <h2 className="premium-reveal premium-delay-1 mt-5 text-4xl font-normal leading-[1.06] tracking-tight text-[#20202c] sm:text-6xl">
         {title}
       </h2>
-      <p className="premium-reveal premium-delay-2 mt-6 text-lg leading-8 text-[#55555b]">
-        {copy}
+      <p className="premium-reveal premium-delay-2 mt-6 text-lg leading-8 text-[#55555b]" dangerouslySetInnerHTML={{ __html: copy }}>
       </p>
     </div>
   );
@@ -96,6 +96,49 @@ export function CardGrid({ cards }: { cards: Card[] }) {
           <div key={card.title}>{content}</div>
         );
       })}
+    </div>
+  );
+}
+
+export function NumbersGrid({ numbers }: { numbers: NumberStat[] }) {
+  if (!numbers.length) return null;
+
+  const [hero, ...rest] = numbers;
+
+  return (
+    <div className="premium-stagger">
+      {/* Hero stat — full width */}
+      <article className="border-t border-[#20202c]/16 pb-10 pt-6">
+        <p className="text-xs font-semibold uppercase tracking-[0.22em] text-[#55555b]">
+          {hero.label}
+        </p>
+        <p className="mt-4 text-5xl font-semibold leading-[1.05] tracking-tight text-[#20202c] sm:text-7xl lg:text-[5.6rem]">
+          {hero.value}
+        </p>
+        <p className="mt-4 text-base leading-7 text-[#55555b]">
+          {hero.description}
+        </p>
+      </article>
+
+      {/* Remaining stats — 2-column grid */}
+      <div className="grid gap-x-6 sm:grid-cols-2">
+        {rest.map((stat) => (
+          <article
+            key={stat.label}
+            className="border-t border-[#20202c]/16 pb-10 pt-6"
+          >
+            <p className="text-xs font-semibold uppercase tracking-[0.22em] text-[#55555b]">
+              {stat.label}
+            </p>
+            <p className="mt-4 text-4xl font-semibold leading-[1.08] tracking-tight text-[#20202c] sm:text-5xl lg:text-6xl">
+              {stat.value}
+            </p>
+            <p className="mt-4 text-base leading-7 text-[#55555b]">
+              {stat.description}
+            </p>
+          </article>
+        ))}
+      </div>
     </div>
   );
 }

@@ -104,7 +104,7 @@ export function FeaturedWorkCarousel({
             <div
               key={slide.title}
               ref={index === 0 ? slideRef : undefined}
-              className="shrink-0 site-container"
+              className="shrink-0 site-container max-w-4xl"
             >
               <FeaturedSlideCard
                 slide={slide}
@@ -115,7 +115,7 @@ export function FeaturedWorkCarousel({
             </div>
           ))}
         </animated.div>
-        <div className="site-container pointer-events-none absolute inset-y-0 left-1/2 z-30 -translate-x-1/2">
+        <div className="site-container max-w-4xl pointer-events-none absolute inset-y-0 left-1/2 z-30 -translate-x-1/2">
           <button
             type="button"
             aria-label="Previous slide"
@@ -202,10 +202,10 @@ function FeaturedSlideCard({
 
       <div className="relative z-10 flex h-full flex-col justify-between p-6 sm:p-8 lg:p-10">
         <div className="max-w-2xl bg-[#1d1d1f]/60 p-6 backdrop-blur-sm sm:p-8">
-          <h3 className="mt-4 text-3xl font-semibold leading-[0.96] tracking-tight text-white sm:text-4xl lg:text-5xl">
+          <h3 className="mt-4 text-xl font-semibold leading-[0.96] tracking-tight text-white sm:text-4xl lg:text-2xl">
             {slide.title}
           </h3>
-          <p className="mt-6 max-w-2xl text-base leading-7 text-white/78 sm:text-lg">
+          <p className="mt-6 max-w-2xl text-sm leading-7 text-white/78 sm:text-md">
             {slide.description}
           </p>
         </div>

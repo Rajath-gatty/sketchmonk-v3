@@ -77,19 +77,19 @@ export const footerLinkGroups = [
 ] as const;
 
 export const priorityDomains = [
-  "Defence",
-  "Cyber security",
-  "AI automation",
-  "Manufacturing & Industrial automation",
+  "Defence & National Security",
+  "Cybersecurity & Threat Defense",
+  "Critical Infrastructure & Smart Manufacturing",
+  "Technology & SAAS",
+  "GovTech & Public Safety"
 ] as const;
 
 export const secondaryDomains = [
-  // "Manufacturing",
-  "Retail and commerce",
-  "FinTech",
-  "Healthcare",
-  "Fitness and wellness",
-  "SaaS",
+  "MedTech & Healthcare Engineering",
+  "Education & Corporate Training",
+  "Health & Wellness",
+  "Retail & Commerce",
+  "Fintech",
 ] as const;
 
 export const trustLogos = [
