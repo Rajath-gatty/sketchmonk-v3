@@ -5,11 +5,13 @@ import {
   FaqBlock,
   FinalCta,
   JsonLd,
+  NumbersGrid,
   PageHero,
   PageShell,
   RelatedLinks,
   SectionIntro,
 } from "../../components/page-sections";
+import { CapabilitiesSection } from "./capabilities-section";
 import { getIndustry, industries } from "../../content/industries";
 import { siteUrl } from "../../content/site";
 
@@ -90,24 +92,24 @@ export default async function IndustryPage({ params }: Props) {
           title={industry.title}
           copy={industry.description}
         />
-        <section className="bg-[#e8e8e5] py-24">
-          <div className="site-container">
-            <SectionIntro
-              eyebrow="Systems"
-              title="Common Systems We Build"
-              copy="The work starts with operating reality: who needs to decide, what data they need, and what must happen next."
-            />
-            <div className="mt-12">
-              <CardGrid
-                cards={industry.systems.map((system) => ({
-                  title: system,
-                  description:
-                    "Designed as part of a product system with clear workflows, ownership, and integration paths.",
-                }))}
+        <CapabilitiesSection
+          description={industry.description}
+          systems={industry.systems}
+        />
+        {industry.numbers && industry.numbers.length > 0 && (
+          <section className="bg-[#e8e8e5] py-24">
+            <div className="site-container">
+              <SectionIntro
+                eyebrow=""
+                title="The impact, measured"
+                copy="Real outcomes from deployed systems — not projections."
               />
+              <div className="mt-12">
+                <NumbersGrid numbers={industry.numbers} />
+              </div>
             </div>
-          </div>
-        </section>
+          </section>
+        )}
         <section className="bg-[#e8e8e5] py-24">
           <div className="site-container">
             <SectionIntro
@@ -139,7 +141,55 @@ export default async function IndustryPage({ params }: Props) {
             href: `/solutions/${solution}`,
           }))}
         />
-        <FinalCta />
+        <section
+          className="relative overflow-hidden"
+          style={{ backgroundColor: industry.resultsBanner.backgroundColor }}
+        >
+          {/* Warm gradient overlay for depth */}
+          <div
+            className="pointer-events-none absolute inset-0"
+            style={{
+              background:
+                "linear-gradient(135deg, rgba(0,0,0,0.15) 0%, transparent 50%, rgba(255,255,255,0.08) 100%)",
+            }}
+          />
+          {/* Subtle horizontal scan lines for texture */}
+          <div
+            className="pointer-events-none absolute inset-0 opacity-[0.04]"
+            style={{
+              backgroundImage:
+                "repeating-linear-gradient(0deg, rgba(255,255,255,0.5), rgba(255,255,255,0.5) 1px, transparent 1px, transparent 4px)",
+            }}
+          />
+
+          <div className="site-container relative z-10 py-16 lg:py-24">
+            {/* Top row: eyebrow + counter */}
+            <div className="flex items-center justify-between">
+              <p className="premium-reveal flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.28em] text-white/90">
+                <span className="inline-block h-2.5 w-2.5 bg-white/80" />
+                Results
+              </p>
+              <p className="premium-reveal text-sm tabular-nums text-white/50">
+                03
+              </p>
+            </div>
+
+            {/* Large heading */}
+            <h2 className="premium-reveal premium-delay-1 mt-10 max-w-5xl text-5xl font-bold leading-[0.95] tracking-tight text-white sm:text-4xl lg:text-7xl">
+              {industry.resultsBanner.heading}
+            </h2>
+
+            {/* CTA button */}
+            <div className="mt-12 lg:mt-16">
+              <a
+                href="mailto:hello@sketchmonk.com?subject=Get%20started"
+                className="interactive-lift motion-press inline-block border border-white/70 bg-white/10 px-6 py-3.5 text-xs font-semibold uppercase tracking-[0.22em] text-white backdrop-blur-sm transition duration-300 hover:bg-white hover:text-[#20202c]"
+              >
+                Get Started
+              </a>
+            </div>
+          </div>
+        </section>
       </PageShell>
     </>
   );

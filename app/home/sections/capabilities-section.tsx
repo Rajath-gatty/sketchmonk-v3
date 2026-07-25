@@ -178,11 +178,10 @@ export function CapabilitiesSection() {
                 aria-selected={isActive}
                 aria-controls={`capability-slide-${index}`}
                 onClick={() => selectSlide(index)}
-                className={`motion-press relative h-11 shrink-0 overflow-hidden px-4 text-left text-sm font-medium transition duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-0.5 active:translate-y-0 sm:text-base ${
-                  isActive
+                className={`motion-press relative h-11 shrink-0 overflow-hidden px-4 text-left text-sm font-medium transition duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-0.5 active:translate-y-0 sm:text-base ${isActive
                     ? "bg-[#d2d2ce] text-[#171717]"
                     : "bg-white text-[#9a9a94] hover:text-[#171717]"
-                }`}
+                  }`}
               >
                 <span className="relative z-10">{slide.tab}</span>
                 {isActive ? (

@@ -106,7 +106,7 @@ export default async function SolutionPage({ params }: Props) {
         />
         <PageHero
           eyebrow={solution.eyebrow}
-          title={solution.title}
+          title={solution?.innerPageTitle ?? solution.title}
           copy={solution.summary}
         />
         <section className="bg-[#e8e8e5] pb-24">
@@ -138,8 +138,8 @@ export default async function SolutionPage({ params }: Props) {
           <div className="site-container">
             <SectionIntro
               eyebrow=""
-              title="What We Build"
-              copy={solution.description}
+              title={"What We Build"}
+              copy={solution?.buildDescription ?? solution.description}
             />
             {serviceModules.length ? (
               <div className="premium-stagger mt-12 grid border-y border-[#20202c]/16 md:grid-cols-2 xl:grid-cols-3">
@@ -160,7 +160,7 @@ export default async function SolutionPage({ params }: Props) {
                     </div>
                     <div className="flex flex-1 flex-col p-6">
                       <p className="text-xs font-semibold uppercase tracking-[0.22em] text-[var(--signal-contrast)]">
-                        Service module
+                        {module?.eyebrow ?? 'Service module'}
                       </p>
                       <h3 className="mt-10 text-2xl font-normal leading-tight text-[#20202c]">
                         {module.title}
@@ -183,8 +183,8 @@ export default async function SolutionPage({ params }: Props) {
           <div className="site-container">
             <SectionIntro
               eyebrow=""
-              title="Build Principles"
-              copy="Each service is shaped around the practical priorities that make the product usable, reliable, and ready for real teams."
+              title={solution?.principleTitle ?? "Build Principles"}
+              copy={solution?.principlesDescription ?? "Each service is shaped around the practical priorities that make the product usable, reliable, and ready for real teams."}
             />
             <div className="premium-stagger mt-12 grid border-y border-[#20202c]/16 md:grid-cols-2">
               {solution.priorities.map((priority) => (
@@ -207,8 +207,8 @@ export default async function SolutionPage({ params }: Props) {
           <div className="site-container">
             <SectionIntro
               eyebrow=""
-              title="Why Teams Bring This Work To Us"
-              copy="Sketchmonk combines product thinking, interface craft, and engineering judgment for service lines that need more than surface-level delivery."
+              title={solution?.teamWorkTitle ?? "Why Teams Bring This Work To Us"}
+              copy={solution?.teamWorkDescription ?? "Sketchmonk combines product thinking, interface craft, and engineering judgment for service lines that need more than surface-level delivery."}
             />
             <div className="mt-12">
               <CardGrid cards={solution.whyChoose} />
@@ -220,7 +220,7 @@ export default async function SolutionPage({ params }: Props) {
             <SectionIntro
               eyebrow=""
               title="Related Proof"
-              copy="Public work signals connected to this service area."
+              copy={solution?.featuredWorkDescription ?? "Public work signals connected to this service area."}
             />
           </div>
           <FeaturedWorkCarousel slides={solution.featuredWorks} />
@@ -229,8 +229,8 @@ export default async function SolutionPage({ params }: Props) {
           <div className="site-container grid gap-12 border-t border-[#20202c]/28 pt-7 lg:grid-cols-[0.75fr_1.25fr]">
             <SectionIntro
               eyebrow="Proof signals"
-              title="Experience Connected To This Service"
-              copy="A compact view of the public work signals, partners, and operating contexts connected to this service area."
+              title={solution?.proofTitle ?? "Experience Connected To This Service"}
+              copy={solution?.proofSubtitle ?? "A compact view of the public work signals, partners, and operating contexts connected to this service area."}
             />
             <div className="premium-stagger grid border-y border-[#20202c]/16 sm:grid-cols-2">
               {solution.proof.map((proof) => (

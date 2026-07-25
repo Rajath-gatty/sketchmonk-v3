@@ -9,7 +9,7 @@ import {
   PageShell,
   SectionIntro,
 } from "../components/page-sections";
-import { industries } from "../content/industries";
+import { industries, industries2 } from "../content/industries";
 import { priorityDomains, secondaryDomains, siteUrl } from "../content/site";
 
 const industryVisuals: Record<string, string> = {
@@ -125,12 +125,12 @@ export default function IndustriesPage() {
                         <Link
                           key={domain}
                           href={
-                            domain === "Defence"
+                            domain === "Defence & National Security"
                               ? "/industries/defence"
                               : domain ===
-                                  "Manufacturing & Industrial automation"
+                                "Critical Infrastructure & Smart Manufacturing"
                                 ? "/industries/manufacturing"
-                                : domain === "Cyber security"
+                                : domain === "Cybersecurity & Threat Defense"
                                   ? "/solutions/cyber-security"
                                   : "/solutions/ai-automation"
                           }
@@ -205,12 +205,73 @@ export default function IndustriesPage() {
         <section className="section-band bg-[#e8e8e5]">
           <div className="site-container">
             <SectionIntro
-              eyebrow="Industry pages"
+              eyebrow=""
               title="Focused domain briefings"
               copy="Each page pairs domain language with systems, related services, proof, and FAQs so the offer is easy to evaluate and easy to cite."
             />
             <div className="premium-stagger content-gap-lg grid gap-4 md:grid-cols-2 xl:grid-cols-3">
               {industries.map((industry) => (
+                <Link
+                  key={industry.slug}
+                  href={`/industries/${industry.slug}`}
+                  className="interactive-card premium-sheen motion-press group flex min-h-[31rem] flex-col overflow-hidden border border-[#20202c]/14 bg-[#f0f0ef] transition duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] hover:border-[var(--signal-contrast)] hover:bg-[#f7f7f4]"
+                >
+                  <div className="premium-media relative min-h-56 overflow-hidden bg-[#101018]">
+                    <Image
+                      src={
+                        industryVisuals[industry.slug] ??
+                        "/media/project-enterprise-platform-photo.png"
+                      }
+                      alt=""
+                      fill
+                      sizes="(max-width: 768px) 100vw, (max-width: 1280px) 50vw, 33vw"
+                      className="object-cover"
+                      unoptimized
+                    />
+                    <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-black/8 to-transparent opacity-80" />
+                    <p className="absolute left-5 top-5 bg-[#f4f4f1] px-3 py-2 text-[11px] font-semibold uppercase tracking-[0.18em] text-[#20202c]">
+                      {industry.eyebrow}
+                    </p>
+                  </div>
+                  <div className="flex flex-1 flex-col p-5">
+                    <h3 className="text-2xl font-normal leading-tight text-[#20202c]">
+                      {industry.title}
+                    </h3>
+                    <p className="mt-5 leading-7 text-[#626268]">
+                      {industry.description}
+                    </p>
+                    <div className="mt-6 flex flex-wrap gap-2">
+                      {industry.systems.slice(0, 3).map((system) => (
+                        <span
+                          key={system}
+                          className="border border-[#20202c]/12 px-3 py-2 text-xs leading-none text-[#20202c]/64"
+                        >
+                          {system}
+                        </span>
+                      ))}
+                    </div>
+                    <span className="mt-auto inline-flex items-center gap-2 pt-8 text-sm text-[#20202c]/46 transition duration-500 group-hover:text-[var(--signal-contrast)]">
+                      Open briefing
+                      <ArrowUpRight
+                        aria-hidden="true"
+                        className="premium-arrow h-4 w-4 transition duration-500"
+                      />
+                    </span>
+                  </div>
+                </Link>
+              ))}
+            </div>
+          </div>
+        </section>
+        <section className="section-band bg-[#e8e8e5]">
+          <div className="site-container">
+            <SectionIntro
+              eyebrow=""
+              title="Focused domain briefings 2"
+              copy="Each page pairs domain language with systems, related services, proof, and FAQs so the offer is easy to evaluate and easy to cite."
+            />
+            <div className="premium-stagger content-gap-lg grid gap-4 md:grid-cols-2 xl:grid-cols-3">
+              {industries2.map((industry) => (
                 <Link
                   key={industry.slug}
                   href={`/industries/${industry.slug}`}

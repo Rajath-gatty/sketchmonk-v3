@@ -1,3 +1,5 @@
+"use client"
+
 import { MoveUpRight } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
@@ -89,7 +91,7 @@ export function DomainsSection() {
           {domains.map((domain, index) => (
             <Link
               key={domain.name}
-              href={domain.href}
+              href={domain?.href ?? '#'}
               className="interactive-card motion-press group relative min-h-56 overflow-hidden border-b border-[#20202c]/16 bg-[#f0f0ef] p-5 outline-none transition duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] hover:bg-[#171717] focus-visible:ring-2 focus-visible:ring-[var(--signal-contrast)] focus-visible:ring-offset-2 focus-visible:ring-offset-[#e8e8e5] sm:border-r sm:border-[#20202c]/16 lg:[&:nth-child(5n)]:border-r-0 lg:[&:nth-last-child(-n+5)]:border-b-0"
             >
               <Image

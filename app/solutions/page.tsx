@@ -16,25 +16,25 @@ const serviceSignals = [
   {
     icon: Cpu,
     label: "Product intelligence",
-    copy: "AI, automation, analytics, and agentic workflows shaped around real review loops.",
+    copy: "AI systems, automation workflows, analytics, and decision-support experiences built around how people actually work.",
   },
   {
     icon: ShieldCheck,
     label: "Operational trust",
-    copy: "Security, privacy, roles, auditability, and reliability stay visible in the experience.",
+    copy: "Security, privacy, governance, auditability, and reliability engineered into every layer of the product.",
   },
   {
     icon: Boxes,
     label: "Platform depth",
-    copy: "Dashboards, portals, commerce flows, SaaS systems, and bespoke websites that can evolve.",
+    copy: "Enterprise software, SaaS platforms, operational dashboards, commerce systems, and digital experiences built to evolve.",
   },
 ] as const;
 
 const engagementTracks = [
-  "Discover the operating model",
-  "Shape the product system",
-  "Build the workflow surface",
-  "Launch, learn, and extend",
+  "Understand the mission and operating environment",
+  "Design the system and decision flows",
+  "Engineer the platform and user experience",
+  "Deploy, optimize, and scale",
 ] as const;
 
 export const metadata: Metadata = {
@@ -59,8 +59,8 @@ export default function SolutionsPage() {
         />
         <PageHero
           eyebrow=""
-          title="Technology services for teams turning complex work into usable product systems."
-          copy="From AI automation and cyber security to SaaS, commerce, health, learning, and bespoke websites, Sketchmonk designs the interface, workflow, and engineering foundation together."
+          title="Technology systems for organizations operating at scale."
+          copy="From AI automation and cybersecurity to SaaS platforms, enterprise systems, commerce, healthcare, and education, Sketchmonk combines design, intelligence, and engineering to build products people trust and organizations rely on."
         />
         <section className="section-after-hero bg-[#e8e8e5]">
           <div className="site-container">
@@ -70,13 +70,10 @@ export default function SolutionsPage() {
                   Service system
                 </p>
                 <h2 className="mt-5 max-w-4xl text-4xl font-normal leading-[1.03] tracking-tight text-[#20202c] sm:text-6xl">
-                  Strategy, product design, and engineering in the same room.
+                  Design, intelligence, and engineering under one roof.
                 </h2>
                 <p className="mt-7 max-w-3xl text-lg leading-8 text-[#55555b]">
-                  These services are not isolated menu items. They are the
-                  building blocks we combine when a team needs an AI workflow,
-                  secure platform, customer product, or web experience that can
-                  survive real use.
+                  These capabilities are not standalone services. They are the disciplines we combine to build AI systems, operational platforms, secure products, and digital experiences designed for real-world adoption and long-term growth.
                 </p>
                 <div className="premium-stagger mt-10 grid gap-3 md:grid-cols-3">
                   {serviceSignals.map((signal) => {

@@ -1,6 +1,7 @@
 export type SolutionItem = {
   title: string;
   description: string;
+  eyebrow?: string;
   image?: string;
   slug?: string;
 };
@@ -14,8 +15,10 @@ export type Solution = {
   aliases?: string[];
   sourceUrl?: string;
   title: string;
+  innerPageTitle?: string;
   eyebrow: string;
   description: string;
+  buildDescription?: string;
   metadataTitle: string;
   metadataDescription: string;
   summary: string;
@@ -26,9 +29,16 @@ export type Solution = {
   };
   offerings: SolutionItem[];
   serviceModules?: SolutionModule[];
+  principleTitle?: string;
+  principlesDescription?: string;
+  teamWorkTitle?: string;
+  teamWorkDescription?: string; 
   priorities: SolutionItem[];
   whyChoose: SolutionItem[];
+  featuredWorkDescription?:string;
   featuredWorks: SolutionItem[];
+  proofTitle?:string;
+  proofSubtitle?:string;
   proof?: string[];
   faqs: { question: string; answer: string }[];
   relatedProjects: string[];
@@ -38,10 +48,11 @@ export const solutions: Solution[] = [
   {
     slug: "ai-automation",
     sourceUrl: "https://sketchmonk.tech/services/ai-and-automation",
-    title: "Automation Done Right",
+    title: "Intelligence That Executes",
     eyebrow: "AI and automation",
     description:
-      "We build advanced AI agentic solutions that align with your niche and business needs.",
+      "We build AI-powered systems, autonomous workflows, and agentic platforms that reduce operational friction and accelerate decision-making.",
+    buildDescription: "We build AI-powered systems that transform information into action, automate repetitive work, and help organizations operate with greater speed, accuracy, and confidence.",
     metadataTitle: "AI Automation Solutions | Sketchmonk",
     metadataDescription:
       "Sketchmonk builds AI agentic solutions, intelligent process automation, AI-powered analytics, computer vision tools, and custom AI products.",
@@ -49,18 +60,18 @@ export const solutions: Solution[] = [
       "Designed to work within your context, our AI and automation solutions drive efficiency, innovation, and measurable growth.",
     heroImage: "/media/services/ai-automation/ai-hero.jpg",
     rationale: {
-      title: "Why Automate",
-      copy: "We design and develop intelligent AI-driven products and automation platforms that feature learning systems that evolve with your organization's needs.",
+      title: "Why AI & Automation",
+      copy: "Organizations are generating more data, managing more complexity, and making more decisions than ever before. Traditional software captures information. Intelligent systems help teams act on it. \n\n At Sketchmonk, we design and engineer AI-powered products, autonomous workflows, and decision-support systems that integrate into real operations. From analytics and automation to computer vision and custom AI platforms, our solutions are built to reduce friction, increase visibility, and create measurable business impact.",
     },
     offerings: [
       {
-        title: "AI-Powered Analytics",
+        title: "AI Agents & Workflows",
         description:
-          "Data that thinks ahead through forecasting and pattern recognition.",
+          "AI agents and automated workflows that act as extensions of your team—reducing repetitive work and accelerating execution.",
       },
       {
-        title: "Intelligent Process Automation",
-        description: "Smarter workflows with less repetitive effort.",
+        title: "Decision Intelligence",
+        description: "AI powered analytics and decision support systems that surface relevant patterns, predict outcomes, and turn data into strategic clarity.",
       },
       {
         title: "Computer Vision Solutions",
@@ -75,69 +86,76 @@ export const solutions: Solution[] = [
     ],
     serviceModules: [
       {
-        title: "AI-Powered Analytics",
+        eyebrow: "Security Operations Platforms",
+        title: "Built for Detection, Investigation, and Response",
         description:
-          "We build AI-driven analytics that turn raw data into actionable insights. Forecasting and pattern recognition help businesses act with clarity.",
+          "We design and engineer platforms that help security teams manage incidents, correlate signals, automate investigations, and accelerate response across complex environments.",
         image: "/media/services/ai-automation/ai-01.png",
       },
       {
-        title: "Intelligent Process Automation",
+        eyebrow: "Threat Intelligence Systems",
+        title: "Intelligence That Drives Action",
         description:
-          "We design automation workflows powered by AI to cut repetitive tasks. Our builds enhance efficiency, scalability, and adaptability.",
+          "We build threat intelligence and advisory platforms that aggregate, enrich, and operationalize security data. Designed for analysts who need context, visibility, and actionable insights.",
         image: "/media/services/ai-automation/image-2.webp",
       },
       {
-        title: "Computer Vision Solutions",
+        eyebrow: "Governance, Risk & Compliance",
+        title: "Visibility Across Risk and Compliance",
         description:
-          "We Build computer vision tools that recognize, track, and interpret visuals in real time. Our collaboration with DRDO highlights impact in defense innovation.",
+          "We build GRC systems that centralize risk management, compliance workflows, audit readiness, policy management, and organizational oversight in a single operational platform.",
         image: "/media/services/ai-automation/image-3.webp",
       },
       {
-        title: "Custom AI Solutions",
+        eyebrow: "Secure Software & AI Infrastructure",
+        title: "Built for the AI Era",
         description:
-          "We develop tailored AI solutions to fit unique ecosystems. Every build is flexible, integration-ready, and focused on measurable impact.",
-        image: "/media/services/ai-automation/image-4.webp",
-      },
+          "We develop platforms that help organizations secure software supply chains, verify dependencies, reduce vulnerabilities, and deploy trusted AI-native applications with confidence.",
+        image: "/media/services/ai-automation/image-3.webp",
+      }
     ],
+    principlesDescription: "Every system is shaped around the principles that determine whether AI succeeds in production environments—not just in demonstrations.",
+    teamWorkDescription: "AI projects fail when they focus on models instead of operations. We combine product strategy, system design, and engineering execution to build solutions that teams can actually adopt and scale.",
     priorities: [
       {
         title: "Accuracy by Design",
         description:
-          "Every system we build is crafted with precision and reliability, embedding accuracy at the core to deliver consistent and trustworthy outcomes.",
+          "Reliable outputs begin with reliable foundations. We engineer systems with validation, monitoring, and feedback mechanisms that improve confidence and decision quality over time.",
       },
       {
-        title: "Scalability",
+        title: "Built to Scale",
         description:
-          "We design our solutions to grow alongside your business, ensuring they handle increasing demands and complexity with ease.",
+          "Our platforms are designed to grow alongside operational demands, supporting larger datasets, more users, and increasingly complex workflows without compromising performance.",
       },
       {
         title: "Automation First",
         description:
-          "Our builds focus on automating repetitive workflows from the start, freeing your teams to concentrate on innovation and strategy.",
+          "Automation is not an add-on. We identify repetitive processes and build intelligence directly into workflows, reducing manual effort while improving consistency and speed.",
       },
       {
-        title: "Ethical AI",
+        title: "Responsible AI",
         description:
-          "We embed fairness, transparency, and compliance into every build, ensuring responsible AI systems that align with ethical standards.",
+          "Transparency, governance, fairness, and security are considered from the start. We build AI systems that organizations can trust, deploy, and operate responsibly.",
       },
     ],
     whyChoose: [
       {
-        title: "Expertise You Can Trust",
+        title: "Product & Engineering Expertise",
         description:
-          "5+ years of experience building AI and automation platforms across industries.",
+          "Experience building AI-powered platforms, operational systems, and intelligent workflows across enterprise, cybersecurity, manufacturing, commerce, and emerging technology sectors",
       },
       {
-        title: "Proven Results",
+        title: "Systems Built for Real Use",
         description:
-          "Trusted by global partners to deliver scalable, intelligent solutions.",
+          "We focus on deployment, usability, and measurable outcomes—not prototypes that never leave the lab.",
       },
       {
-        title: "Scalable Partnership",
+        title: "Long-Term Technology Partner",
         description:
-          "From MVPs to enterprise-grade systems, Sketchmonk builds alongside teams for long-term success.",
+          "From early validation and MVPs to enterprise-scale deployments, we work alongside organizations as products evolve, teams grow, and requirements become more complex.",
       },
     ],
+    featuredWorkDescription: "Operational challenges translated into intelligent systems, automation, and measurable outcomes.",
     featuredWorks: [
       {
         title: "Fort AI ",
@@ -163,19 +181,26 @@ export const solutions: Solution[] = [
     // proof: ["Eventus", "IOPEX Technologies", "Greatone", "Superfone"],
     faqs: [
       {
-        question: "Does Sketchmonk build AI automation products?",
+        question: "Can Sketchmonk integrate AI with existing business systems?",
         answer:
-          "Yes. Sketchmonk builds AI-centered automation systems, agentic workflows, analytics dashboards, computer vision tools, and custom AI products.",
+          "Yes. We build AI and automation layers that integrate with existing software, operational workflows, databases, reporting systems, and enterprise platforms while maintaining visibility, control, and governance.",
       },
       {
-        question: "Can Sketchmonk connect AI to existing business systems?",
+        question: "Can Sketchmonk build custom AI solutions for specific industries?",
         answer:
-          "Yes. Sketchmonk designs automation layers around existing process logic, internal data, reporting, and business systems with clear review flows.",
+          "Yes. Every organization operates within a unique environment. We develop industry-specific AI systems for sectors including cybersecurity, manufacturing, healthcare, education, commerce, and enterprise operations.",
       },
       {
-        question: "Can Sketchmonk connect AI to existing business systems?",
-        answer:
-          "Yes. Sketchmonk designs automation layers around existing process logic, internal data, reporting, and business systems with clear review flows.",
+        question: "How do you ensure AI systems remain reliable?",
+        answer: "We combine data engineering, validation workflows, human review mechanisms, monitoring, and continuous improvement processes to ensure AI systems remain accurate, transparent, and dependable in production environments",
+      },
+      {
+        question: "Do you work with startups as well as enterprises?",
+        answer: "Yes. We partner with founders validating new ideas, growth-stage companies scaling products, and enterprise teams modernizing operations through AI and automation.",
+      },
+      {
+        question: "What types of AI systems does Sketchmonk build?",
+        answer: "Our work includes AI agents, workflow automation, predictive analytics, decision intelligence platforms, computer vision systems, recommendation engines, knowledge assistants, and custom machine learning applications",
       },
     ],
     relatedProjects: [
@@ -188,30 +213,34 @@ export const solutions: Solution[] = [
     slug: "cyber-security",
     sourceUrl:
       "https://sketchmonk.tech/services/cybersecurity-product-development",
-    title: "AI Cybersecurity Products for Resilient Growth",
+    title: "Security Built Into Operations",
+    innerPageTitle: "Cybersecurity Systems Built for Real Operations",
     eyebrow: "Cyber security",
     description:
-      "We build AI-enabled cyber security products, analyst workflows, and secure operational platforms for teams that need clarity under pressure.",
+      "We build cybersecurity platforms, analyst workflows, intelligence systems, and secure products designed for environments where visibility and response matter.",
+    buildDescription: "We build cybersecurity products, intelligence platforms, and operational systems designed for analysts, operators, compliance teams, and security leaders.",
     metadataTitle: "AI Cybersecurity Product Engineering | Sketchmonk",
     metadataDescription:
       "Sketchmonk builds AI cybersecurity products, SOC dashboards, threat investigation workflows, secure reporting systems, and risk platforms.",
     summary:
-      "Sketchmonk helps cyber teams turn complex signals into resilient products, faster decisions, and secure workflows.",
+      "Sketchmonk designs and engineers cybersecurity platforms, intelligence systems, and operational workflows that help security teams detect faster, investigate deeper, and respond with confidence.",
     heroImage: "/media/services/cyber-security/hero-bg.avif",
     rationale: {
-      title: "Why Cyber Resilience",
-      copy: "Security products need more than dashboards. We design systems that preserve evidence, reduce noise, and help teams act with confidence.",
+      title: "Why Cyber Resilience Matters",
+    copy: "Modern security teams are overwhelmed by alerts, fragmented tooling, and increasingly sophisticated threats. Visibility alone is no longer enough. <br /><br /> We build cybersecurity products that transform security data into operational intelligence. From threat detection and investigation to compliance and response, our platforms help teams reduce noise, preserve context, accelerate decisions, and operate effectively under pressure. <br /><br /> Our experience spans security operations, threat intelligence, risk and compliance, secure software supply chains, and AI-enabled security workflows used by organizations where reliability is non-negotiable.",
     },
+    principleTitle: "Engineering Principles",
+    principlesDescription: "Security products operate in environments where accuracy, visibility, and trust directly impact outcomes.",
     offerings: [
       {
-        title: "SOC Dashboards",
+        title: "Threat Intelligence Platforms",
         description:
-          "Operational views that make alerts, status, and escalation paths easier to read.",
+          "Platforms that consolidate threat data, alerts, and context into unified views that accelerate detection and response.",
       },
       {
-        title: "Threat Investigation Workflows",
+        title: "Security Operations Workflows",
         description:
-          "Structured flows for evidence review, triage, and response coordination.",
+          "Design and engineering of response workflows, incident management systems, and operational playbooks that reduce noise and sharpen focus.",
       },
       {
         title: "Risk Platforms",
@@ -246,43 +275,44 @@ export const solutions: Solution[] = [
     ],
     priorities: [
       {
-        title: "Security-Centric Design",
+        title: "Security by Design",
         description:
-          "We embed security into the foundation of our software-secure coding, risk mitigation, and proactive vulnerability handling from day one.",
+          "Security is embedded into architecture, workflows, permissions, and data flows from the beginning—not added later as a feature.",
       },
       {
-        title: "Access Control",
+        title: "Operational Clarity",
         description:
-          "Strong authentication and role-based access ensure only the right people access sensitive data, minimizing insider and external risks.",
+          "Security teams work under pressure. We design interfaces and workflows that surface the right information at the right time, reducing noise and improving response effectiveness.",
       },
       {
-        title: "Data Encryption",
+        title: "Trust Through Control",
         description:
-          "End-to-end encryption safeguards critical information in storage and transit, protecting confidentiality and integrity at all times.",
+          "Role-based access, auditability, governance controls, and secure collaboration are designed into every platform to support accountability and operational oversight.",
       },
       {
-        title: "Compliance & Standards",
+        title: "Built for Compliance",
         description:
-          "Our solutions align with global security frameworks and regulatory requirements, helping your business stay compliant while building customer trust.",
+          "Our systems align with industry frameworks, security standards, and regulatory requirements while maintaining usability for the teams operating them every day.",
       },
     ],
+    teamWorkDescription: "Building cybersecurity products requires more than software development. It requires understanding how analysts investigate threats, how operators respond to incidents, and how organizations manage risk at scale.",
     whyChoose: [
       {
-        title: "Expertise You Can Trust",
+        title: "Experience Across Security Domains",
         description:
-          "Building Cybersecurity Solutions for Fortune 500 Companies",
+          "Experience contributing to products spanning security operations, threat intelligence, governance, risk and compliance, secure software infrastructure, and AI-enabled security workflows.",
       },
       {
-        title: "Proven Results",
+        title: "Built for Security Teams",
         description:
-          "Trusted by thousands for daily security operations",
+          "Platforms designed around analyst workflows, operational visibility, investigation speed, and decision-making under pressure.",
       },
       {
-        title: "Scalable Partnership",
+        title: "Long-Term Product Partnership",
         description:
-          "Enterprise-grade solutions, build without compromise.",
+          "From early product strategy and interface design to engineering and continuous evolution, we help security products scale with growing operational demands.",
       },
-    ],
+    ],featuredWorkDescription: "Cybersecurity platforms, intelligence systems, and operational products built for security-first organizations.",
     featuredWorks: [
       {
         title: "Anlyz x Trend Micro",
@@ -305,22 +335,34 @@ export const solutions: Solution[] = [
         slug: '/projects/eventus'
       },
     ],
+    proofTitle: "Experience Across the Security Ecosystem",
+    proofSubtitle: "Organizations, products, and operating environments connected to our cybersecurity work.",
     proof: ["anlyzCyberal", "PocketBits", "Eventus"],
     faqs: [
       {
-        question: "Does Sketchmonk build cyber security products?",
+        question: "Does Sketchmonk build cybersecurity products?",
         answer:
-          "Yes. Sketchmonk builds cyber security product interfaces, SOC dashboards, analyst workflows, alert triage systems, and secure reporting platforms.",
+          "Yes. We design and engineer cybersecurity products including SIEM platforms, SOAR systems, threat intelligence solutions, governance, risk and compliance platforms, secure software infrastructure, and analyst-focused operational workflows.",
       },
       {
-        question: "Can Sketchmonk work on sensitive security products?",
+        question: "Can Sketchmonk work on sensitive or confidential security products?",
         answer:
-          "Yes. Sketchmonk keeps public copy careful while designing secure, role-aware workflows for high-stakes product environments.",
+          "Yes. Many security products operate within environments where confidentiality, controlled access, and operational security are critical. We regularly design and build systems with secure workflows, role-aware experiences, and restricted information exposure.",
       },
       {
-        question: "Can Sketchmonk work on sensitive security products?",
+        question: "Do you build products for security operations teams?",
         answer:
-          "Yes. Sketchmonk keeps public copy careful while designing secure, role-aware workflows for high-stakes product environments.",
+          "Yes. We have experience building platforms used for threat detection, investigation, intelligence analysis, incident response, compliance management, and security operations.",
+      },
+      {
+        question: "Can Sketchmonk build AI-enabled cybersecurity platforms?",
+        answer:
+          "Yes. We build AI-assisted security products that improve threat analysis, automate repetitive workflows, enrich intelligence, surface anomalies, and help teams respond faster to emerging threats.",
+      },
+      {
+        question: "What makes Sketchmonk different from a typical software development company?",
+        answer:
+          "We combine cybersecurity domain understanding, product thinking, user experience design, and engineering execution. The result is software that is not only secure and scalable, but also usable by the teams who depend on it every day.",
       },
     ],
     relatedProjects: ["security-orchestrations-tool", "pocketbits", "eventus"],
@@ -328,19 +370,21 @@ export const solutions: Solution[] = [
   {
     slug: "saas-products",
     sourceUrl: "https://sketchmonk.tech/services/building-saas-products",
-    title: "Build SaaS Products That Power the Future",
+    title: "Software Built to Scale",
+    innerPageTitle: "SaaS Products Built to Scale",
     eyebrow: "SaaS products",
     description:
-      "We design and engineer SaaS products with scalable architecture, clear onboarding, reliable billing flows, and product experiences built for growth.",
+      "We design and engineer SaaS platforms with resilient architecture, intuitive experiences, and operational foundations built for growth.",
+    buildDescription: "We design and engineer SaaS platforms that balance usability, scalability, and operational reliability. From AI-native products to enterprise-grade platforms, every system is built to evolve with the business behind it.",
     metadataTitle: "SaaS Product Development | Sketchmonk",
     metadataDescription:
       "Sketchmonk builds SaaS products, multi-tenant platforms, dashboards, subscription flows, onboarding systems, APIs, and admin tools.",
     summary:
-      "Sketchmonk helps teams shape SaaS ideas into usable, scalable, and maintainable product platforms.",
+      "Sketchmonk designs and engineers SaaS platforms that transform ideas into durable products. Built for adoption, operational efficiency, and long-term growth from day one.",
     heroImage: "/media/services/saas-products/saas-01.png",
     rationale: {
-      title: "Why SaaS Needs Product Depth",
-      copy: "SaaS success depends on more than features. We align onboarding, roles, workflows, data, and long-term product operations from the start.",
+      title: "Why SaaS Requires More Than Features",
+      copy: "Successful SaaS products are not defined by feature count. They succeed through clear workflows, intuitive onboarding, scalable architecture, reliable operations, and a product experience users return to every day. <br /><br /> We help teams move beyond feature delivery by designing complete product systems aligning user experience, business logic, infrastructure, data, and operational workflows into platforms built for sustainable growth.",
     },
     offerings: [
       {
@@ -349,7 +393,7 @@ export const solutions: Solution[] = [
           "Architecture and interfaces built for organizations, users, and permissions.",
       },
       {
-        title: "Product Dashboards",
+        title: "Product Operations Dashboards",
         description:
           "Workspaces that make customer activity, metrics, and actions easy to manage.",
       },
@@ -365,68 +409,72 @@ export const solutions: Solution[] = [
       },
     ],
     serviceModules: [
-            {
-        title: "Cloud-Native AI Platforms",
+      {
+        eyebrow: "AI-Native SaaS Platforms",
+        title: "Software Built Around Intelligence",
         description:
-          "Robust SaaS platforms built for high availability, performance, and AI-driven optimization.",
+          "We build modern SaaS platforms that combine cloud-native architecture with AI capabilities, enabling organizations to automate workflows, uncover insights, and create intelligent product experiences.",
         image: "/media/services/saas-products/image-1.webp"
       },
       {
-        title: "Smart Customer Experience SaaS",
+        eyebrow: "Customer Experience Platforms",
+        title: "Products People Actually Use",
         description:
-          "We combine experience and efficiency to turn your ideas into scalable MVPs, delivering results faster without compromising quality.",
+          "Adoption is as important as functionality. We design customer-facing SaaS experiences that simplify complexity, reduce friction, and create clear paths from onboarding to long-term engagement.",
         image: "/media/services/saas-products/image-2.webp"
       },
       {
-        title: "Custom AI SaaS Applications",
+        eyebrow: "Custom SaaS Applications",
+        title: "Built Around Your Business Model",
         description:
-          "We help you build AI-powered SaaS solutions, thoughtfully designed to adapt to your unique business needs.",
+          "Every SaaS product operates within a unique market and workflow. We engineer custom platforms tailored to business requirements, operational needs, and long-term product vision.",
         image: "/media/services/saas-products/image-3.webp"
       },
     ],
+    principleTitle: "Product Principles",
+    principlesDescription: "The strongest SaaS products combine usability, scalability, and operational discipline. These principles guide every platform we build.",
     priorities: [
       {
-        title: "AI-Enhanced Design",
+        title: "Experience-Led Design",
         description:
-          "We blend human-centered UX with AI-driven personalization to ensure intuitive interfaces that adapt to user behavior, boosting adoption and satisfaction.",
+          "Powerful software should remain intuitive. We design workflows, interfaces, and interactions that reduce complexity and accelerate user adoption.",
       },
       {
-        title: "Product Scalability",
+        title: "Architecture for Growth",
         description:
-          "Plan for more customers, features, data, and operational complexity.",
+          "Products evolve. Our platforms are designed to support expanding customer bases, growing datasets, new capabilities, and increasing operational complexity.",
       },
       {
-        title: "Future-Proof Scalability",
+        title: "Intelligence Where It Matters",
         description:
-          "Built on cloud-native foundations, our SaaS grows effortlessly with your business. AI predicts demand, auto-optimizes resources, and ensures peak performance at every stage.",
+          "AI is integrated where it creates measurable value—from automation and recommendations to decision support and operational insights.",
       },
       {
-        title: "Seamless AI Integration",
+        title: "Security & Reliability",
         description:
-          "Our platforms connect easily with your existing systems through APIs and embedded AI models, enabling smarter workflows without disrupting your current ecosystem.",
+          "Security, compliance, performance, and availability are considered from the beginning, ensuring products remain trusted as they scale.",
       },
-      {
-        title: "Security & Trust by AI",
-        description: "Security is woven into every layer. From compliance and encryption to AI-driven threat detection, we safeguard your SaaS so you can innovate with confidence."
-      }
     ],
+    teamWorkTitle: "Why Teams Build With Sketchmonk",
+    teamWorkDescription: "Building a successful SaaS product requires more than engineering capacity. It requires product thinking, technical depth, and the ability to create experiences users adopt.",
     whyChoose: [
       {
-        title: "First Movers in AI",
+        title: "Product-First Thinking",
         description:
-          "We are among the earliest tech companies to adopt AI, leveraging it to deliver smarter, faster, and more innovative solutions.",
+          "We approach every engagement as a product challenge, aligning business goals, user needs, and technical execution into a coherent system.",
       },
       {
-        title: "Custom Builds, Not Templates",
+        title: "Built for Your Business",
         description:
-          "Every business idea and solution is unique. We approach everything with attention to detail and never cut corners to create a one-size-fits-all approach.",
+          "No templates. No generic frameworks. Every platform is designed around the workflows, constraints, and opportunities unique to your organization.",
       },
       {
         title: "Designed to Evolve",
         description:
-          "The products we build are well-architected and designed to return as scalable microservices, ensuring flexibility, reusability, and long-term efficiency.",
+          "The systems we build are structured for long-term growth, supporting new features, integrations, services, and operational requirements as products mature.",
       },
     ],
+    featuredWorkDescription: "SaaS platforms, operational systems, and product ecosystems built across industries and growth stages.",
     featuredWorks: [
       {
         title: "Garagzy",
@@ -452,12 +500,32 @@ export const solutions: Solution[] = [
       {
         question: "Does Sketchmonk build SaaS products from scratch?",
         answer:
-          "Yes. Sketchmonk can support SaaS discovery, design, architecture, engineering, dashboards, integrations, and launch workflows.",
+          "Yes. We support the entire product lifecycle—from discovery and product strategy to design, architecture, engineering, integrations, launch, and ongoing evolution.",
       },
       {
         question: "Can Sketchmonk improve an existing SaaS platform?",
         answer:
-          "Yes. Sketchmonk can redesign workflows, improve onboarding, modernize interfaces, and extend product architecture for existing SaaS products.",
+          "Yes. We help organizations modernize product experiences, improve onboarding, streamline workflows, extend architecture, and introduce new capabilities without disrupting existing operations.",
+      },
+      {
+        question: "Can Sketchmonk build AI-enabled SaaS products?",
+        answer:
+          "Yes. We design and engineer AI-native SaaS platforms that incorporate automation, analytics, intelligent workflows, recommendation systems, and operational intelligence.",
+      },
+      {
+        question: "What types of SaaS products do you build?",
+        answer:
+          "Our experience spans enterprise software, operational platforms, analytics products, workflow systems, industry-specific SaaS applications, customer portals, and AI-powered platforms.",
+      },
+            {
+        question: "How does Sketchmonk approach scalability?",
+        answer:
+          "We design platforms with growth in mind from the beginning, ensuring infrastructure, architecture, data models, and product workflows can support increasing users, data volumes, and business complexity.",
+      },
+            {
+        question: "What makes Sketchmonk different from traditional SaaS development firms?",
+        answer:
+          "We combine product strategy, operational design, engineering execution, and deep experience creating software that is not only scalable, but genuinely usable. Our focus is building products that organizations can operate, grow, and depend on over time.",
       },
     ],
     relatedProjects: ["dex", "quickdok", "eventus"],
@@ -466,10 +534,10 @@ export const solutions: Solution[] = [
     slug: "business-solutions",
     aliases: ["enterprise-platforms"],
     sourceUrl: "https://sketchmonk.tech/services/business-solution",
-    title: "Solutions Tailored for Visionaries",
+    title: "Systems That Run the Enterprise",
     eyebrow: "Business solutions",
     description:
-      "We build scalable business platforms, dashboards, portals, and workflow systems for teams turning ambitious ideas into operational products.",
+      "We build operational software, enterprise platforms, portals, and workflow systems that transform complex processes into scalable operations.",
     metadataTitle: "Business Solutions and Enterprise Platforms | Sketchmonk",
     metadataDescription:
       "Sketchmonk builds tailored business solutions, enterprise platforms, SaaS workflows, admin systems, dashboards, portals, and integrations.",
@@ -487,7 +555,7 @@ export const solutions: Solution[] = [
           "Secure web and mobile systems for teams, customers, and operations.",
       },
       {
-        title: "Admin Systems",
+        title: "Operational Workflows",
         description:
           "Internal tools that make approvals, reporting, and management faster.",
       },
@@ -592,10 +660,10 @@ export const solutions: Solution[] = [
   {
     slug: "ed-tech",
     sourceUrl: "https://sketchmonk.tech/services/ed-tech",
-    title: "AI-Powered Learning For a Smarter Future",
+    title: "Learning Systems for the Next Generation",
     eyebrow: "EdTech",
     description:
-      "We build learning platforms, AI-assisted education products, dashboards, and content workflows that support learners, educators, and operators.",
+      "We build modern learning platforms, AI-assisted education products, and operational tools that support learners, educators, and institutions.",
     metadataTitle: "AI EdTech Product Development | Sketchmonk",
     metadataDescription:
       "Sketchmonk builds AI-powered EdTech platforms, learning dashboards, student portals, educator tools, content workflows, and education product systems.",
@@ -613,7 +681,7 @@ export const solutions: Solution[] = [
           "Student and educator experiences for courses, cohorts, and progress.",
       },
       {
-        title: "AI Study Tools",
+        title: "AI Learning Experiences",
         description:
           "Assisted learning experiences for practice, review, and personalization.",
       },
@@ -850,10 +918,10 @@ export const solutions: Solution[] = [
   {
     slug: "ecommerce-solutions",
     sourceUrl: "https://sketchmonk.tech/services/ecommerce-solution",
-    title: "From Idea to Checkout, We Build It All",
-    eyebrow: "Ecommerce",
+    title: "Commerce Beyond the Storefront",
+    eyebrow: "Commerce & Retail",
     description:
-      "We build ecommerce experiences, storefronts, checkout flows, product catalogs, campaign sites, and operational tools that help brands sell online.",
+      "We build ecommerce ecosystems, operational tooling, and customer experiences that connect discovery, conversion, and fulfillment",
     metadataTitle: "Ecommerce Solution Development | Sketchmonk",
     metadataDescription:
       "Sketchmonk builds ecommerce storefronts, checkout flows, product catalogs, campaign websites, customer experiences, and commerce operations tools.",
@@ -866,12 +934,12 @@ export const solutions: Solution[] = [
     },
     offerings: [
       {
-        title: "Storefront Experiences",
+        title: "Commerce Platforms",
         description:
-          "Product-led shopping interfaces that make browsing and buying easier.",
+          "End-to-end platforms that power brand storytelling, discovery, conversion, and retention.",
       },
       {
-        title: "Checkout Flows",
+        title: "Checkout & Conversion Systems",
         description:
           "Conversion-focused flows for cart, payment, confirmation, and recovery.",
       },
@@ -1098,12 +1166,12 @@ export const solutions: Solution[] = [
   //   relatedProjects: ["cultsport-campaign-website", "cultfit", "eventus"],
   // },
   {
-    slug: "manufacturing-tech",
-    sourceUrl: "https://sketchmonk.tech/services/manufacturing-tech",
-    title: "Building the Future of Manufacturing",
-    eyebrow: "Manufacturing",
+    slug: "health-tech",
+    sourceUrl: "https://sketchmonk.tech/services/health-tech",
+    title: "Technology for Better Care Delivery",
+    eyebrow: "Healthcare",
     description:
-      "We build healthcare platforms, patient and provider workflows, appointment systems, dashboards, and secure product experiences for modern care.",
+      "We build healthcare platforms, clinical workflows, patient experiences, and secure systems designed for providers, operators, and modern care teams",
     metadataTitle: "Manufacturing Product Development | Sketchmonk",
     metadataDescription:
       "Sketchmonk builds healthcare platforms, patient portals, provider dashboards, appointment workflows, secure health product systems, and care experiences.",
@@ -1116,12 +1184,12 @@ export const solutions: Solution[] = [
     },
     offerings: [
       {
-        title: "Patient Portals",
+        title: "Patient Experience Platforms",
         description:
           "Simple interfaces for appointments, updates, records, and care access.",
       },
       {
-        title: "Provider Dashboards",
+        title: "Clinical Operations Dashboards",
         description:
           "Clinical and operational views that help teams manage activity.",
       },
