@@ -10,7 +10,7 @@ import {
   SectionIntro,
 } from "../components/page-sections";
 import { industries, industries2 } from "../content/industries";
-import { priorityDomains, secondaryDomains, siteUrl } from "../content/site";
+import { industriesPriority as priorityDomains, industriesSecondary as secondaryDomains, siteUrl } from "../content/site";
 
 const industryVisuals: Record<string, string> = {
   defence: "/media/project-defence-operations.png",

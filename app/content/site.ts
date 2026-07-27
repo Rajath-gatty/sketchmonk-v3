@@ -77,6 +77,22 @@ export const footerLinkGroups = [
 ] as const;
 
 export const priorityDomains = [
+  "Defence",
+  "Cyber security",
+  "AI automation",
+  "Manufacturing & Industrial automation",
+] as const;
+
+export const secondaryDomains = [
+  // "Manufacturing",
+  "Retail and commerce",
+  "FinTech",
+  "Healthcare",
+  "Fitness and wellness",
+  "SaaS",
+] as const;
+
+export const industriesPriority = [
   "Defence & National Security",
   "Cybersecurity & Threat Defense",
   "Critical Infrastructure & Smart Manufacturing",
@@ -84,7 +100,7 @@ export const priorityDomains = [
   "GovTech & Public Safety"
 ] as const;
 
-export const secondaryDomains = [
+export const industriesSecondary = [
   "MedTech & Healthcare Engineering",
   "Education & Corporate Training",
   "Health & Wellness",

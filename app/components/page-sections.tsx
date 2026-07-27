@@ -69,8 +69,11 @@ export function CardGrid({ cards }: { cards: Card[] }) {
   return (
     <div className="grid border-y border-[#20202c]/16 md:grid-cols-2 xl:grid-cols-3">
       {cards.map((card) => {
+        const itemClassName =
+          "interactive-card premium-sheen motion-press group relative block h-full min-h-72 overflow-hidden border-b border-[#20202c]/16 bg-[#f0f0ef] p-6 transition duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] hover:bg-[#f7f7f4] md:border-r md:border-[#20202c]/16 md:[&:nth-child(2n)]:border-r-0 xl:[&:nth-child(2n)]:border-r xl:[&:nth-child(3n)]:border-r-0";
+
         const content = (
-          <article className="interactive-card premium-sheen motion-press group relative h-full min-h-72 overflow-hidden border-b border-[#20202c]/16 bg-[#f0f0ef] p-6 transition duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] hover:bg-[#f7f7f4] md:border-r md:border-[#20202c]/16 md:[&:nth-child(2n)]:border-r-0 xl:[&:nth-child(2n)]:border-r xl:[&:nth-child(3n)]:border-r-0">
+          <>
             {card.eyebrow ? (
               <p className="text-xs font-semibold uppercase tracking-[0.22em] text-[var(--signal-contrast)]">
                 {card.eyebrow}
@@ -85,15 +88,17 @@ export function CardGrid({ cards }: { cards: Card[] }) {
                 -&gt;
               </span>
             ) : null}
-          </article>
+          </>
         );
 
         return card.href ? (
-          <Link key={card.href} href={card.href}>
+          <Link key={card.href} href={card.href} className={itemClassName}>
             {content}
           </Link>
         ) : (
-          <div key={card.title}>{content}</div>
+          <article key={card.title} className={itemClassName}>
+            {content}
+          </article>
         );
       })}
     </div>
@@ -153,7 +158,7 @@ export function FaqBlock({
       {faqs.map((faq) => (
         <article
           key={faq.question}
-          className="signal-tile min-h-56 border-b border-[#20202c]/16 bg-[#f0f0ef] p-6 md:border-r md:border-[#20202c]/16 md:[&:nth-child(2n)]:border-r-0"
+          className="signal-tile min-h-56 border-b border-[#20202c]/16 bg-[#f0f0ef] p-6 md:border-r md:border-[#20202c]/16 md:[&:nth-child(3n)]:border-r-0"
         >
           <h3 className="text-xl font-normal leading-tight text-[#20202c]">
             {faq.question}
