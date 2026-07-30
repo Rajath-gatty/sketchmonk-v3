@@ -534,100 +534,120 @@ export const solutions: Solution[] = [
     slug: "business-solutions",
     aliases: ["enterprise-platforms"],
     sourceUrl: "https://sketchmonk.tech/services/business-solution",
-    title: "Systems That Run the Enterprise",
-    eyebrow: "Business solutions",
+    title: "Operating Systems Layer Of An Organization",
+    innerPageTitle: "Systems That Run the Enterprise",
+    eyebrow: "Operational Software",
     description:
-      "We build operational software, enterprise platforms, portals, and workflow systems that transform complex processes into scalable operations.",
+      "We build the systems organizations use to operate, coordinate, monitor, and make decisions.",
     metadataTitle: "Business Solutions and Enterprise Platforms | Sketchmonk",
     metadataDescription:
       "Sketchmonk builds tailored business solutions, enterprise platforms, SaaS workflows, admin systems, dashboards, portals, and integrations.",
     summary:
-      "Sketchmonk turns business vision into reliable product systems that support teams, customers, and day-to-day operations.",
+      "Sketchmonk designs and engineers operational platforms that connect people, processes, and data into systems organizations can scale and rely on.",
     heroImage: "/media/services/business-solutions/business-chart.png",
     rationale: {
-      title: "Why Tailored Platforms",
-      copy: "Generic tools rarely match how a growing organization actually works. We shape platforms around workflows, roles, reporting, and scale.",
+      title: "Why Organizations Need Tailored Systems",
+      copy: "As organizations grow, operations become fragmented across spreadsheets, disconnected tools, manual processes, and legacy software. Information becomes harder to access, decisions become slower, and execution becomes less predictable. </br></br> We build operational platforms that bring workflows, data, reporting, and decision-making into a unified system. Designed around how teams actually work, these platforms improve visibility, reduce complexity, and support growth without increasing operational friction.",
     },
+    buildDescription: "We build operational software that helps organizations coordinate work, manage information, automate processes, and maintain visibility across the business.",
     offerings: [
       {
-        title: "Enterprise Platforms",
+        eyebrow: "Enterprise Operating Platforms",
+        title: "A Single Source of Operational Truth",
         description:
-          "Secure web and mobile systems for teams, customers, and operations.",
+          "We design platforms that unify business processes, operational data, reporting, and decision-making into a connected ecosystem. Built to improve visibility, accountability, and execution across teams.",
       },
       {
-        title: "Operational Workflows",
+        eyebrow: "Workflow & Process Systems",
+        title: "Operations Without Bottlenecks",
         description:
-          "Internal tools that make approvals, reporting, and management faster.",
+          "We engineer workflow systems that standardize processes, automate approvals, reduce manual effort, and improve consistency across departments and business functions.",
       },
       {
-        title: "Workflow Products",
+        eyebrow: "Customer & Partner Portals",
+        title: "Connected Experiences Beyond the Organization",
         description:
-          "Digital systems that connect process logic, data, and follow-through.",
+          "We build secure portals that enable customers, vendors, partners, and stakeholders to access information, complete workflows, and collaborate through a unified experience.",
       },
       {
-        title: "Business Dashboards",
+        eyebrow: "Custom Business Applications",
+        title: "Built Around How Your Organization Operates",
         description:
-          "Decision surfaces that keep performance, status, and activity visible.",
+          "When off-the-shelf software becomes a constraint, we develop custom platforms tailored to unique workflows, operational requirements, and long-term business objectives.",
       },
     ],
+    principleTitle: "System Principles",
+    principlesDescription: "Every platform is designed to support the realities of day-to-day operations while remaining adaptable as organizations evolve.",
     serviceModules: [
       {
-        title: "Enterprise Platforms",
+        title: "Operationally Aligned",
         description:
-          "We build scalable platforms that unify operations, data, and workflows. Our solutions enable smarter decision-making and seamless business integration.",
+          "The best systems reflect how organizations actually work. We design around existing workflows, responsibilities, and decision-making processes rather than forcing teams to adapt to software limitations.",
         image: "/media/services/business-solutions/image-1.webp",
       },
       {
-        title: "Workflow Automation",
+        title: "Built for Growth",
         description:
-          "Automate repetitive tasks and streamline processes across departments. Reduce manual effort, minimize errors, and improve overall efficiency.",
+          "Organizations change. Teams expand, processes mature, and operational complexity increases. Our platforms are designed to support growth without requiring constant reinvention.",
         image: "/media/services/business-solutions/image-2.webp",
       },
       {
-        title: "Customer Engagement Tools",
+        title: "Connected by Design",
         description:
-          "Boost customer interactions with AI-driven tools that personalize experiences. From chatbots to analytics, we help businesses strengthen relationships.",
+          "Modern businesses rely on multiple systems. We build platforms that integrate seamlessly with existing tools, services, and data sources to create a unified operational environment.",
         image: "/media/services/business-solutions/image-3.webp",
       },
       {
-        title: "Custom Business Applications",
+        title: "Visibility & Control",
         description:
-          "We design and develop applications tailored to unique business needs. Flexible and future-ready, they adapt as your organization grows.",
+          "Effective operations require clarity. We design systems that provide leaders and teams with the information, oversight, and control necessary to make confident decisions.",
         image: "/media/services/business-solutions/image-4.webp",
       },
     ],
+    teamWorkTitle: "Why Organizations Partner With Sketchmonk",
+    teamWorkDescription: "Operational software succeeds when technology, workflows, and user experience work together. We bring product thinking, systems design, and engineering expertise to environments where execution matters.",
     priorities: [
       {
-        title: "Business-Centric Design",
+        title: "We Think Beyond Features",
         description:
-          "We build solutions tailored to your workflows, KPIs, and long-term goals. Every product is designed to fit your business context and drive measurable outcomes.",
+          "We focus on how organizations operate, identifying bottlenecks, inefficiencies, and opportunities before translating them into software systems.",
       },
       {
-        title: "Scalability",
+        title: "Experience Across Complex Operations",
         description:
-          "We engineer solutions that grow with your team, processes, and customers. Our builds are designed to handle increasing demand while ensuring consistent performance.",
+          "From enterprise platforms and workflow systems to operational dashboards and industry-specific products, we have experience designing software for organizations with evolving operational demands.",
       },
       {
-        title: "Integration Ready",
+        title: "Design That Drives Adoption",
         description:
-          "We create platforms that connect seamlessly with your existing tools and systems. This reduces friction, speeds up adoption, and boosts efficiency across workflows.",
+          "Even the most powerful platform fails if people avoid using it. Our design roots help ensure systems remain intuitive, efficient, and aligned with everyday work.",
+      },
+       {
+        title: "Built as Long-Term Infrastructure",
+        description:
+          "We create systems designed to become part of the organization's operational foundation, supporting future growth, integrations, and new capabilities over time.",
       },
     ],
     whyChoose: [
-      {
-        title: "Proven Expertise",
+       {
+        title: "We Think Beyond Features",
         description:
-          "15+ Years of experience delivering workflow, automation, and enterprise-grade solutions.",
+          "We focus on how organizations operate, identifying bottlenecks, inefficiencies, and opportunities before translating them into software systems.",
       },
       {
-        title: "Results You Can Measure",
+        title: "Experience Across Complex Operations",
         description:
-          "Crafting result-driven solutions that deliver measurable impact.",
+          "From enterprise platforms and workflow systems to operational dashboards and industry-specific products, we have experience designing software for organizations with evolving operational demands.",
       },
       {
-        title: "Collaborative Approach",
+        title: "Design That Drives Adoption",
         description:
-          "We build alongside you, ensuring solutions that truly fit your needs.",
+          "Even the most powerful platform fails if people avoid using it. Our design roots help ensure systems remain intuitive, efficient, and aligned with everyday work.",
+      },
+       {
+        title: "Built as Long-Term Infrastructure",
+        description:
+          "We create systems designed to become part of the organization's operational foundation, supporting future growth, integrations, and new capabilities over time.",
       },
     ],
     featuredWorks: [
@@ -642,17 +662,32 @@ export const solutions: Solution[] = [
           "Public proof for scalable portals, dashboards, and internal systems.",
       },
     ],
-    proof: ["Greatone", "IOPEX Technologies", "Superfone", "Damensch"],
+    // proof: ["Greatone", "IOPEX Technologies", "Superfone", "Damensch"],
     faqs: [
       {
         question: "Does Sketchmonk build enterprise business platforms?",
         answer:
-          "Yes. Sketchmonk builds business platforms, admin systems, dashboards, portals, workflow tools, and integrations for growing teams.",
+          "Yes. We design and engineer enterprise platforms, operational dashboards, workflow systems, portals, and custom business applications that support day-to-day operations and long-term growth.",
       },
       {
-        question: "Can existing enterprise links still resolve?",
+        question: "Can Sketchmonk replace disconnected internal tools and spreadsheets?",
         answer:
-          "Yes. The enterprise-platforms alias resolves to this business solutions content.",
+          "Yes. We frequently build centralized operational platforms that consolidate fragmented processes, reporting, approvals, and business workflows into a unified system.",
+      },
+           {
+        question: "Can Sketchmonk integrate with our existing software stack?",
+        answer:
+          "Yes. Our platforms are designed to integrate with existing business systems, third-party services, databases, ERPs, CRMs, and internal tools while maintaining operational continuity.",
+      },
+           {
+        question: "Do you build industry-specific operational software?",
+        answer:
+          "Yes. We create custom systems tailored to the workflows, requirements, and operational challenges unique to each industry and organization.",
+      },
+           {
+        question: "How do you ensure teams actually adopt the software?",
+        answer:
+          "Adoption begins with understanding how people work. We combine product strategy, operational design, and user experience principles to create systems that are intuitive, efficient, and aligned with real-world workflows.",
       },
     ],
     relatedProjects: ["financial-management-solution", "eventus", "quickdok"],
