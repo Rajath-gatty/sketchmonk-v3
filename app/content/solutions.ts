@@ -696,18 +696,18 @@ export const solutions: Solution[] = [
     slug: "ed-tech",
     sourceUrl: "https://sketchmonk.tech/services/ed-tech",
     title: "Learning Systems for the Next Generation",
-    eyebrow: "EdTech",
+    eyebrow: "Learning Platforms",
     description:
       "We build modern learning platforms, AI-assisted education products, and operational tools that support learners, educators, and institutions.",
     metadataTitle: "AI EdTech Product Development | Sketchmonk",
     metadataDescription:
       "Sketchmonk builds AI-powered EdTech platforms, learning dashboards, student portals, educator tools, content workflows, and education product systems.",
     summary:
-      "Sketchmonk creates education products that make learning experiences clearer, smarter, and easier to manage.",
+      "Sketchmonk designs and engineers education platforms that help learners progress, educators operate effectively, and institutions deliver better learning outcomes at scale.",
     heroImage: "/media/services/ed-tech/ed-tech.png",
     rationale: {
-      title: "Why Smarter Learning Products",
-      copy: "Education products need to support motivation, progress, content quality, and operational control. We shape platforms around those everyday needs.",
+      title: "Why Modern Learning Requires Better Systems",
+      copy: "Education is no longer limited to classrooms and content libraries. Learners expect personalized experiences, educators need better tools, and institutions require visibility across performance, engagement, and operations. <br /><br /> We build learning systems that connect content, assessment, collaboration, analytics, and administration into a unified platform. Designed for learners, educators, and operators alike, these products create more engaging experiences while improving educational outcomes.",
     },
     offerings: [
       {
@@ -731,63 +731,83 @@ export const solutions: Solution[] = [
           "Systems for publishing, organizing, and managing learning material.",
       },
     ],
+    buildDescription: "We build learning platforms, educational products, and operational systems that support teaching, learning, engagement, and institutional growth.",
     serviceModules: [
       {
-        title: "Intelligent Learning Systems",
+        eyebrow: "Adaptive Learning Platforms",
+        title: "Learning Experiences That Adapt",
         description:
-          "Sketchmonk builds AI-driven platforms that personalize lessons in real time, tailoring content to each learner’s pace and style. This ensures deeper engagement and better learning outcomes.",
+          "We design AI-enhanced learning systems that personalize content, recommendations, and learning paths based on learner behavior, progress, and performance.",
         image: "/media/services/ed-tech/image-1.webp",
       },
       {
-        title: "Virtual and Hybrid Classrooms",
+        eyebrow: "Virtual and Hybrid Classrooms",
+        title: "Connected Learning Anywhere",
         description:
-          "Seamless virtual and hybrid classrooms built to help educators and students connect anywhere, with interactive tools enabling real-time collaboration.",
+          "We build platforms that support virtual, hybrid, and blended learning experiences with tools for collaboration, communication, assessment, and classroom management.",
         image: "/media/services/ed-tech/image-2.webp",
       },
       {
-        title: "Gamified and Immersive Learning",
+        eyebrow: "Engagement & Gamified Learning",
+        title: "Designed to Increase Participation",
         description:
-          "Engaging platforms with gamification and interactivity designed to transform learning into a fun and memorable journey.",
+          "We create interactive learning experiences that use gamification, challenges, rewards, and engagement mechanics to improve motivation, retention, and long-term participation.",
+        image: "/media/services/ed-tech/image-3.webp",
+      },
+      {
+        eyebrow: "Education Operations Platforms",
+        title: "Beyond the Classroom",
+        description:
+          "We build systems that help institutions manage learners, educators, content, reporting, scheduling, and academic operations through a unified experience.",
         image: "/media/services/ed-tech/image-3.webp",
       },
     ],
+    principleTitle: "What Makes Learning Products Successful",
+    principlesDescription: "Technology alone does not improve learning outcomes. Effective education platforms balance engagement, accessibility, operational efficiency, and long-term adaptability.",
     priorities: [
       {
-        title: "Scalable Architecture",
+        title: "Built for Every Learning Journey",
         description:
-          "Our approach ensures platforms are built for future growth. Every build is engineered to handle more users, more data, and evolving needs - without compromising speed or performance.",
+          "Learning paths differ across age groups, skill levels, and environments. We design flexible systems that support diverse educational needs while maintaining clarity and consistency.",
       },
       {
-        title: "Seamless User Experience",
+        title: "Engagement Through Experience",
         description:
-          "We craft intuitive interfaces that simplify complex learning journeys. By focusing on engagement, learners stay motivated while educators can manage platforms with ease.",
+          "Motivated learners achieve better outcomes. Our platforms prioritize intuitive interactions, meaningful feedback, and experiences that encourage continued participation.",
       },
       {
-        title: "Data Security & Privacy",
+        title: "Trust, Privacy & Compliance",
         description:
-          "Strong safeguards are implemented to protect learner information and institutional data. Each build follows global compliance standards, ensuring trust and confidentiality.",
+          "Educational platforms handle sensitive information. We build systems that prioritize security, privacy, compliance, and responsible data management from the start.",
       },
       {
-        title: "Continuous Innovation",
+        title: "Ready for the Future of Learning",
         description:
-          "Our solutions evolve with industry trends by adopting emerging technologies like AI, AR, and automation - ensuring long-term relevance and impact.",
+          "The education landscape continues to evolve through AI, automation, immersive technologies, and new learning models. Our platforms are designed to adapt alongside those changes.",
       },
     ],
+    teamWorkTitle: "Why Education Teams Partner With Sketchmonk",
+    teamWorkDescription: "Building effective education technology requires understanding both learning experiences and the systems that support them. We combine product strategy, design expertise, and engineering execution to create platforms people actually use.",
     whyChoose: [
       {
-        title: "Future-Ready Solutions",
+        title: "Learning-Centered Product Design",
         description:
-          "Platforms built for scalability, innovation, and adaptability.",
+          "Every platform is shaped around how learners engage, how educators teach, and how institutions operate.",
       },
       {
-        title: "Proven Expertise",
+        title: "Technology That Scales",
         description:
-          "Experience across multiple industries, applying best practices in design and security.",
+          "Whether supporting hundreds or hundreds of thousands of users, our systems are designed to maintain performance, reliability, and usability as demand grows.",
       },
       {
-        title: "Trusted Partnership",
+        title: "Experience Beyond the Classroom",
         description:
-          "From concept to deployment, we act as your technology partner, ensuring continuous innovation.",
+          "Our work extends beyond content delivery to include operational platforms, reporting systems, administrative workflows, and AI-enhanced learning experiences.",
+      },
+      {
+        title: "Long-Term Product Thinking",
+        description:
+          "We design systems that can evolve with new educational models, technologies, and institutional requirements over time.",
       },
     ],
     featuredWorks: [
@@ -804,23 +824,39 @@ export const solutions: Solution[] = [
         image: '/media/projects/garagzy.jpeg',
       },
       {
-        title: "Iskool",
+        title: "DRDO: Defence-sector product engineering",
         description:
-          "Public proof for managing content, cohorts, and learning activity.",
-        image: '/media/projects/garagzy.jpeg',
+          "Designed and deployed tactical support tool for combat units and training. Classified.",
+        image: '/media/projects/drdo.png',
       },
     ],
-    proof: ["Learning product platforms", "AI-assisted workflows"],
+    featuredWorkDescription: "Examples of how technology can improve learning experiences, educational operations, and learner outcomes.",
+    // proof: ["Learning product platforms", "AI-assisted workflows"],
     faqs: [
       {
         question: "Does Sketchmonk build EdTech platforms?",
         answer:
-          "Yes. Sketchmonk builds learning platforms, student portals, educator dashboards, AI study tools, and content management workflows.",
+          "Yes. We design and engineer learning platforms, student portals, educator dashboards, content management systems, administrative tools, and AI-powered education products.",
       },
       {
-        question: "Can AI be included in the learning experience?",
+        question: "Can AI be integrated into the learning experience?",
         answer:
-          "Yes. Sketchmonk can design AI-assisted learning features for personalization, practice, review, recommendations, and operational support.",
+          "Yes. We build AI-assisted features that support personalization, recommendations, assessments, content discovery, learning pathways, tutoring experiences, and operational workflows.",
+      }, 
+      {
+        question: "Do you build products for educational institutions?",
+        answer:
+          "Yes. We work with educational organizations, training providers, learning businesses, and institutions that need platforms for teaching, administration, reporting, and learner engagement.",
+      },      
+      {
+        question: "Can Sketchmonk modernize an existing learning platform?",
+        answer:
+          "Yes. We help organizations improve user experience, introduce new capabilities, modernize architecture, enhance reporting, and integrate AI-driven functionality into existing products.",
+      },      
+      {
+        question: "What types of education products do you build?",
+        answer:
+          "Our experience includes learning management systems, virtual classrooms, adaptive learning platforms, student information systems, educator tools, assessment platforms, and AI-powered learning products.",
       },
     ],
     relatedProjects: ["dex", "quickdok"],
