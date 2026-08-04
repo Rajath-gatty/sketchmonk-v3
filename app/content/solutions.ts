@@ -986,131 +986,131 @@ export const solutions: Solution[] = [
   //   ],
   //   relatedProjects: ["quickdok"],
   // },
-  {
-    slug: "ecommerce-solutions",
-    sourceUrl: "https://sketchmonk.tech/services/ecommerce-solution",
-    title: "Commerce Beyond the Storefront",
-    eyebrow: "Commerce & Retail",
-    description:
-      "We build ecommerce ecosystems, operational tooling, and customer experiences that connect discovery, conversion, and fulfillment",
-    metadataTitle: "Ecommerce Solution Development | Sketchmonk",
-    metadataDescription:
-      "Sketchmonk builds ecommerce storefronts, checkout flows, product catalogs, campaign websites, customer experiences, and commerce operations tools.",
-    summary:
-      "Sketchmonk helps brands move from ecommerce idea to polished buying experience with the systems behind it.",
-    heroImage: "/media/services/ecommerce-solutions/e-commerce.png",
-    rationale: {
-      title: "Why Commerce Needs Flow",
-      copy: "Every ecommerce detail affects trust and conversion. We design the path from discovery to checkout so customers can move with confidence.",
-    },
-    offerings: [
-      {
-        title: "Commerce Platforms",
-        description:
-          "End-to-end platforms that power brand storytelling, discovery, conversion, and retention.",
-      },
-      {
-        title: "Checkout & Conversion Systems",
-        description:
-          "Conversion-focused flows for cart, payment, confirmation, and recovery.",
-      },
-      {
-        title: "Campaign Websites",
-        description:
-          "Launch-ready pages that support offers, product drops, and brand moments.",
-      },
-      {
-        title: "Commerce Operations",
-        description:
-          "Admin tools and integrations for catalogs, orders, customers, and reporting.",
-      },
-    ],
-    serviceModules: [
-      {
-        title: "Custom Online Stores",
-        description:
-          "We build custom online stores that match your brand, streamline shopping, and boost conversions with intuitive design.",
-        image: "/media/services/ecommerce-solutions/image-1.webp",
-      },
-      {
-        title: "AI-Powered Shopping Journeys",
-        description:
-          "We build smart shopping experiences with AI-driven search and recommendations that increase engagement and sales.",
-        image: "/media/services/ecommerce-solutions/image-2.webp",
-      },
-      {
-        title: "Smart Inventory and Orders",
-        description:
-          "We build automated stock and order systems that track in real time, streamline fulfillment, and cut errors.",
-        image: "/media/services/ecommerce-solutions/image-3.webp",
-      },
-    ],
-    priorities: [
-      {
-        title: "Engaging Shopping Experiences",
-        description:
-          "We build customer journeys that make browsing simple and enjoyable, while turning visits into repeat sales through intuitive design and personalization.",
-      },
-      {
-        title: "Sales-Driven Performance",
-        description:
-          "Fast load times, smooth navigation, and frictionless checkouts - we prioritize performance that directly drives higher conversions and customer loyalty.",
-      },
-      {
-        title: "Efficient Operations",
-        description:
-          "From inventory tracking to order fulfillment, we design smart systems that reduce errors and keep your business running seamlessly.",
-      },
-      {
-        title: "Global Trust & Security",
-        description:
-          "We build with multi-currency support, global scalability, and enterprise-grade security to help you expand confidently while protecting your customers.",
-      },
-    ],
-    whyChoose: [
-      {
-        title: "Trusted Expertise",
-        description:
-          "Proven track record in crafting custom e-commerce platforms tailored to every business.",
-      },
-      {
-        title: "Results That Scale",
-        description:
-          "From launch to enterprise growth, we deliver solutions that grow with you.",
-      },
-      {
-        title: "Innovation Built-In",
-        description:
-          "AI, automation, and smart workflows power every store we build.",
-      },
-    ],
-    featuredWorks: [
-      {
-        title: "Cultsport Campaign Website",
-        description:
-          "A campaign commerce signal for branded product experiences.",
-      },
-      {
-        title: "Product Discovery and Checkout",
-        description:
-          "Public proof for shopping flows from browsing through purchase.",
-      },
-    ],
-    proof: ["Cultsport", "Damensch", "Brand campaign platforms"],
-    faqs: [
-      {
-        question: "Does Sketchmonk build ecommerce websites?",
-        answer:
-          "Yes. Sketchmonk builds ecommerce storefronts, campaign websites, product catalogs, checkout flows, and commerce operations tools.",
-      },
-      {
-        question: "Can Sketchmonk improve checkout conversion?",
-        answer:
-          "Yes. Sketchmonk can redesign browsing, cart, checkout, and recovery flows to reduce friction and improve customer confidence.",
-      },
-    ],
-    relatedProjects: ["cultsport-campaign-website", "cultfit"],
-  },
+  // {
+  //   slug: "ecommerce-solutions",
+  //   sourceUrl: "https://sketchmonk.tech/services/ecommerce-solution",
+  //   title: "Commerce Beyond the Storefront",
+  //   eyebrow: "Commerce & Retail",
+  //   description:
+  //     "We build ecommerce ecosystems, operational tooling, and customer experiences that connect discovery, conversion, and fulfillment",
+  //   metadataTitle: "Ecommerce Solution Development | Sketchmonk",
+  //   metadataDescription:
+  //     "Sketchmonk builds ecommerce storefronts, checkout flows, product catalogs, campaign websites, customer experiences, and commerce operations tools.",
+  //   summary:
+  //     "Sketchmonk helps brands move from ecommerce idea to polished buying experience with the systems behind it.",
+  //   heroImage: "/media/services/ecommerce-solutions/e-commerce.png",
+  //   rationale: {
+  //     title: "Why Commerce Needs Flow",
+  //     copy: "Every ecommerce detail affects trust and conversion. We design the path from discovery to checkout so customers can move with confidence.",
+  //   },
+  //   offerings: [
+  //     {
+  //       title: "Commerce Platforms",
+  //       description:
+  //         "End-to-end platforms that power brand storytelling, discovery, conversion, and retention.",
+  //     },
+  //     {
+  //       title: "Checkout & Conversion Systems",
+  //       description:
+  //         "Conversion-focused flows for cart, payment, confirmation, and recovery.",
+  //     },
+  //     {
+  //       title: "Campaign Websites",
+  //       description:
+  //         "Launch-ready pages that support offers, product drops, and brand moments.",
+  //     },
+  //     {
+  //       title: "Commerce Operations",
+  //       description:
+  //         "Admin tools and integrations for catalogs, orders, customers, and reporting.",
+  //     },
+  //   ],
+  //   serviceModules: [
+  //     {
+  //       title: "Custom Online Stores",
+  //       description:
+  //         "We build custom online stores that match your brand, streamline shopping, and boost conversions with intuitive design.",
+  //       image: "/media/services/ecommerce-solutions/image-1.webp",
+  //     },
+  //     {
+  //       title: "AI-Powered Shopping Journeys",
+  //       description:
+  //         "We build smart shopping experiences with AI-driven search and recommendations that increase engagement and sales.",
+  //       image: "/media/services/ecommerce-solutions/image-2.webp",
+  //     },
+  //     {
+  //       title: "Smart Inventory and Orders",
+  //       description:
+  //         "We build automated stock and order systems that track in real time, streamline fulfillment, and cut errors.",
+  //       image: "/media/services/ecommerce-solutions/image-3.webp",
+  //     },
+  //   ],
+  //   priorities: [
+  //     {
+  //       title: "Engaging Shopping Experiences",
+  //       description:
+  //         "We build customer journeys that make browsing simple and enjoyable, while turning visits into repeat sales through intuitive design and personalization.",
+  //     },
+  //     {
+  //       title: "Sales-Driven Performance",
+  //       description:
+  //         "Fast load times, smooth navigation, and frictionless checkouts - we prioritize performance that directly drives higher conversions and customer loyalty.",
+  //     },
+  //     {
+  //       title: "Efficient Operations",
+  //       description:
+  //         "From inventory tracking to order fulfillment, we design smart systems that reduce errors and keep your business running seamlessly.",
+  //     },
+  //     {
+  //       title: "Global Trust & Security",
+  //       description:
+  //         "We build with multi-currency support, global scalability, and enterprise-grade security to help you expand confidently while protecting your customers.",
+  //     },
+  //   ],
+  //   whyChoose: [
+  //     {
+  //       title: "Trusted Expertise",
+  //       description:
+  //         "Proven track record in crafting custom e-commerce platforms tailored to every business.",
+  //     },
+  //     {
+  //       title: "Results That Scale",
+  //       description:
+  //         "From launch to enterprise growth, we deliver solutions that grow with you.",
+  //     },
+  //     {
+  //       title: "Innovation Built-In",
+  //       description:
+  //         "AI, automation, and smart workflows power every store we build.",
+  //     },
+  //   ],
+  //   featuredWorks: [
+  //     {
+  //       title: "Cultsport Campaign Website",
+  //       description:
+  //         "A campaign commerce signal for branded product experiences.",
+  //     },
+  //     {
+  //       title: "Product Discovery and Checkout",
+  //       description:
+  //         "Public proof for shopping flows from browsing through purchase.",
+  //     },
+  //   ],
+  //   proof: ["Cultsport", "Damensch", "Brand campaign platforms"],
+  //   faqs: [
+  //     {
+  //       question: "Does Sketchmonk build ecommerce websites?",
+  //       answer:
+  //         "Yes. Sketchmonk builds ecommerce storefronts, campaign websites, product catalogs, checkout flows, and commerce operations tools.",
+  //     },
+  //     {
+  //       question: "Can Sketchmonk improve checkout conversion?",
+  //       answer:
+  //         "Yes. Sketchmonk can redesign browsing, cart, checkout, and recovery flows to reduce friction and improve customer confidence.",
+  //     },
+  //   ],
+  //   relatedProjects: ["cultsport-campaign-website", "cultfit"],
+  // },
   // {
   //   slug: "bespoke-websites",
   //   sourceUrl: "https://sketchmonk.tech/services/bespoke-website",
@@ -1236,131 +1236,131 @@ export const solutions: Solution[] = [
   //   ],
   //   relatedProjects: ["cultsport-campaign-website", "cultfit", "eventus"],
   // },
-  {
-    slug: "health-tech",
-    sourceUrl: "https://sketchmonk.tech/services/health-tech",
-    title: "Technology for Better Care Delivery",
-    eyebrow: "Healthcare",
-    description:
-      "We build healthcare platforms, clinical workflows, patient experiences, and secure systems designed for providers, operators, and modern care teams",
-    metadataTitle: "Manufacturing Product Development | Sketchmonk",
-    metadataDescription:
-      "Sketchmonk builds healthcare platforms, patient portals, provider dashboards, appointment workflows, secure health product systems, and care experiences.",
-    summary:
-      "Sketchmonk helps healthcare teams create secure, usable product systems for care delivery, coordination, and operations.",
-    heroImage: "/media/services/health-tech/doctor.png",
-    rationale: {
-      title: "Why Healthcare Products Need Care",
-      copy: "Healthcare software must balance clarity, trust, privacy, and operational detail. We design systems that support patients, providers, and care teams.",
-    },
-    offerings: [
-      {
-        title: "Patient Experience Platforms",
-        description:
-          "Simple interfaces for appointments, updates, records, and care access.",
-      },
-      {
-        title: "Clinical Operations Dashboards",
-        description:
-          "Clinical and operational views that help teams manage activity.",
-      },
-      {
-        title: "Care Workflows",
-        description:
-          "Digital flows for scheduling, intake, follow-up, and coordination.",
-      },
-      {
-        title: "Secure Health Platforms",
-        description:
-          "Product systems designed around privacy, roles, and reliability.",
-      },
-    ],
-    serviceModules: [
-      {
-        title: "Smart Health Care Solutions",
-        description:
-          "AI-powered platforms for virtual consultations, remote monitoring, patient engagement, and digital care journeys.",
-        image: "/media/services/health-tech/image-1.webp",
-      },
-      {
-        title: "Predictive Health Insights",
-        description:
-          "AI-driven models that analyze patient data to forecast risks and recommend treatments. Built to support proactive care and improve health outcomes.",
-        image: "/media/services/health-tech/image-2.webp",
-      },
-      {
-        title: "Automated Healthcare Solutions",
-        description:
-          "Automated workflows for scheduling, billing, and reporting. Built to cut errors, save time, and let providers focus on delivering better patient care.",
-        image: "/media/services/health-tech/image-3.webp",
-      },
-    ],
-    priorities: [
-      {
-        title: "User-Centric Design",
-        description:
-          "We build solutions around user journeys, making them accessible, intuitive, and engaging. Our platforms empower users to actively manage their healthcare",
-      },
-      {
-        title: "Clinical Accuracy",
-        description:
-          "Every build ensures data precision and compliance with medical standards. We reduce errors and improve trust through reliable outcomes.",
-      },
-      {
-        title: "Secure Interoperability",
-        description:
-          "Our systems connect seamlessly while protecting sensitive patient data. Built-in safeguards keep care delivery secure and compliant.",
-      },
-      {
-        title: "Scalable Innovation",
-        description:
-          "We future-proof solutions to grow with evolving healthcare needs. Every build adapts to new technologies and innovations.",
-      },
-    ],
-    whyChoose: [
-      {
-        title: "Healthcare Precision",
-        description:
-          "Proven expertise in crafting solutions tailored to clinical workflows and patient needs.",
-      },
-      {
-        title: "Data-Driven Outcomes",
-        description:
-          "AI-powered insights that improve decision-making and drive better health results.",
-      },
-      {
-        title: "Secure & Scalable",
-        description:
-          "Compliant, future-ready platforms designed to grow with evolving healthcare demands.",
-      },
-    ],
-    featuredWorks: [
-      {
-        title: "Quickdok",
-        description:
-          "A healthcare product signal for appointments and care workflows.",
-      },
-      {
-        title: "Provider Workflow Systems",
-        description:
-          "Proof for dashboards, portals, and operational healthcare experiences.",
-      },
-    ],
-    proof: ["Quickdok", "Healthcare workflow systems"],
-    faqs: [
-      {
-        question: "Does Sketchmonk build healthcare software?",
-        answer:
-          "Yes. Sketchmonk builds healthcare platforms, patient portals, provider dashboards, appointment systems, and care workflow products.",
-      },
-      {
-        question: "Can Sketchmonk design secure health product workflows?",
-        answer:
-          "Yes. Sketchmonk designs role-aware, privacy-conscious product experiences for sensitive healthcare workflows.",
-      },
-    ],
-    relatedProjects: ["quickdok"],
-  },
+  // {
+  //   slug: "health-tech",
+  //   sourceUrl: "https://sketchmonk.tech/services/health-tech",
+  //   title: "Technology for Better Care Delivery",
+  //   eyebrow: "Healthcare",
+  //   description:
+  //     "We build healthcare platforms, clinical workflows, patient experiences, and secure systems designed for providers, operators, and modern care teams",
+  //   metadataTitle: "Manufacturing Product Development | Sketchmonk",
+  //   metadataDescription:
+  //     "Sketchmonk builds healthcare platforms, patient portals, provider dashboards, appointment workflows, secure health product systems, and care experiences.",
+  //   summary:
+  //     "Sketchmonk helps healthcare teams create secure, usable product systems for care delivery, coordination, and operations.",
+  //   heroImage: "/media/services/health-tech/doctor.png",
+  //   rationale: {
+  //     title: "Why Healthcare Products Need Care",
+  //     copy: "Healthcare software must balance clarity, trust, privacy, and operational detail. We design systems that support patients, providers, and care teams.",
+  //   },
+  //   offerings: [
+  //     {
+  //       title: "Patient Experience Platforms",
+  //       description:
+  //         "Simple interfaces for appointments, updates, records, and care access.",
+  //     },
+  //     {
+  //       title: "Clinical Operations Dashboards",
+  //       description:
+  //         "Clinical and operational views that help teams manage activity.",
+  //     },
+  //     {
+  //       title: "Care Workflows",
+  //       description:
+  //         "Digital flows for scheduling, intake, follow-up, and coordination.",
+  //     },
+  //     {
+  //       title: "Secure Health Platforms",
+  //       description:
+  //         "Product systems designed around privacy, roles, and reliability.",
+  //     },
+  //   ],
+  //   serviceModules: [
+  //     {
+  //       title: "Smart Health Care Solutions",
+  //       description:
+  //         "AI-powered platforms for virtual consultations, remote monitoring, patient engagement, and digital care journeys.",
+  //       image: "/media/services/health-tech/image-1.webp",
+  //     },
+  //     {
+  //       title: "Predictive Health Insights",
+  //       description:
+  //         "AI-driven models that analyze patient data to forecast risks and recommend treatments. Built to support proactive care and improve health outcomes.",
+  //       image: "/media/services/health-tech/image-2.webp",
+  //     },
+  //     {
+  //       title: "Automated Healthcare Solutions",
+  //       description:
+  //         "Automated workflows for scheduling, billing, and reporting. Built to cut errors, save time, and let providers focus on delivering better patient care.",
+  //       image: "/media/services/health-tech/image-3.webp",
+  //     },
+  //   ],
+  //   priorities: [
+  //     {
+  //       title: "User-Centric Design",
+  //       description:
+  //         "We build solutions around user journeys, making them accessible, intuitive, and engaging. Our platforms empower users to actively manage their healthcare",
+  //     },
+  //     {
+  //       title: "Clinical Accuracy",
+  //       description:
+  //         "Every build ensures data precision and compliance with medical standards. We reduce errors and improve trust through reliable outcomes.",
+  //     },
+  //     {
+  //       title: "Secure Interoperability",
+  //       description:
+  //         "Our systems connect seamlessly while protecting sensitive patient data. Built-in safeguards keep care delivery secure and compliant.",
+  //     },
+  //     {
+  //       title: "Scalable Innovation",
+  //       description:
+  //         "We future-proof solutions to grow with evolving healthcare needs. Every build adapts to new technologies and innovations.",
+  //     },
+  //   ],
+  //   whyChoose: [
+  //     {
+  //       title: "Healthcare Precision",
+  //       description:
+  //         "Proven expertise in crafting solutions tailored to clinical workflows and patient needs.",
+  //     },
+  //     {
+  //       title: "Data-Driven Outcomes",
+  //       description:
+  //         "AI-powered insights that improve decision-making and drive better health results.",
+  //     },
+  //     {
+  //       title: "Secure & Scalable",
+  //       description:
+  //         "Compliant, future-ready platforms designed to grow with evolving healthcare demands.",
+  //     },
+  //   ],
+  //   featuredWorks: [
+  //     {
+  //       title: "Quickdok",
+  //       description:
+  //         "A healthcare product signal for appointments and care workflows.",
+  //     },
+  //     {
+  //       title: "Provider Workflow Systems",
+  //       description:
+  //         "Proof for dashboards, portals, and operational healthcare experiences.",
+  //     },
+  //   ],
+  //   proof: ["Quickdok", "Healthcare workflow systems"],
+  //   faqs: [
+  //     {
+  //       question: "Does Sketchmonk build healthcare software?",
+  //       answer:
+  //         "Yes. Sketchmonk builds healthcare platforms, patient portals, provider dashboards, appointment systems, and care workflow products.",
+  //     },
+  //     {
+  //       question: "Can Sketchmonk design secure health product workflows?",
+  //       answer:
+  //         "Yes. Sketchmonk designs role-aware, privacy-conscious product experiences for sensitive healthcare workflows.",
+  //     },
+  //   ],
+  //   relatedProjects: ["quickdok"],
+  // },
 ];
 
 export function getSolution(slug: string) {
