@@ -693,174 +693,511 @@ export const solutions: Solution[] = [
     relatedProjects: ["financial-management-solution", "eventus", "quickdok"],
   },
   {
-    slug: "ed-tech",
-    sourceUrl: "https://sketchmonk.tech/services/ed-tech",
-    title: "Learning Systems for the Next Generation",
-    eyebrow: "Learning Platforms",
+    slug: "trainning-and-learning",
+    aliases: ["training-and-learning"],
+    sourceUrl: "https://sketchmonk.tech/services/trainning-and-learning",
+    title: "Systems That Turn Knowledge Into Capability",
+    innerPageTitle: "Systems That Turn Knowledge Into Capability",
+    eyebrow: "Training & Learning Systems",
     description:
-      "We build modern learning platforms, AI-assisted education products, and operational tools that support learners, educators, and institutions.",
-    metadataTitle: "AI EdTech Product Development | Sketchmonk",
+      "Sketchmonk designs and engineers learning platforms, training ecosystems, simulation technologies, and AI-assisted knowledge systems that help organizations develop skills, improve readiness, and scale expertise.",
+    metadataTitle: "Systems That Turn Knowledge Into Capability | Sketchmonk",
     metadataDescription:
-      "Sketchmonk builds AI-powered EdTech platforms, learning dashboards, student portals, educator tools, content workflows, and education product systems.",
+      "Sketchmonk builds tailored business solutions, enterprise platforms, SaaS workflows, admin systems, dashboards, portals, and integrations.",
     summary:
-      "Sketchmonk designs and engineers education platforms that help learners progress, educators operate effectively, and institutions deliver better learning outcomes at scale.",
-    heroImage: "/media/services/ed-tech/ed-tech.png",
+      "Sketchmonk designs and engineers operational platforms that connect people, processes, and data into systems organizations can scale and rely on.",
+    heroImage: "/media/services/business-solutions/business-chart.png",
     rationale: {
       title: "Why Modern Learning Requires Better Systems",
-      copy: "Education is no longer limited to classrooms and content libraries. Learners expect personalized experiences, educators need better tools, and institutions require visibility across performance, engagement, and operations. <br /><br /> We build learning systems that connect content, assessment, collaboration, analytics, and administration into a unified platform. Designed for learners, educators, and operators alike, these products create more engaging experiences while improving educational outcomes.",
+      copy: "Learning today extends far beyond classrooms and course libraries. Organizations need systems that support training, knowledge transfer, assessment, engagement, and operational readiness across diverse environments. </br></br> We build learning and training platforms that connect content, simulation, collaboration, analytics, and administration into unified experiences. Whether supporting students, employees, operators, or specialized training programs, our systems are designed to improve outcomes while remaining intuitive to use and easy to manage.",
     },
+    buildDescription: "We build learning platforms, training systems, simulation experiences, and operational tools that help organizations develop skills, transfer knowledge, and improve performance.",
     offerings: [
       {
-        title: "Learning Platforms",
+        eyebrow: "Learning & Knowledge Platforms",
+        title: "Learning Designed Around the Individual",
         description:
-          "Student and educator experiences for courses, cohorts, and progress.",
+          "We build modern learning systems that personalize content, track progress, and adapt experiences around learner needs. From structured courses to AI-assisted knowledge delivery, our platforms help organizations scale learning effectively.",
       },
       {
-        title: "AI Learning Experiences",
+        eyebrow: "Training & Collaboration Platforms",
+        title: "Connected Learning Beyond the Classroom",
         description:
-          "Assisted learning experiences for practice, review, and personalization.",
+          "We design virtual and hybrid training environments that enable collaboration, instruction, assessments, and knowledge sharing across distributed teams and learning communities.",
       },
       {
-        title: "Educator Dashboards",
+        eyebrow: "Simulation & Readiness Systems",
+        title: "Learning Through Experience",
         description:
-          "Visibility into activity, outcomes, content, and learner support.",
+          "We build simulation-driven training environments that help users develop practical skills, improve preparedness, and gain experience through immersive and interactive scenarios.",
       },
       {
-        title: "Content Workflows",
+        eyebrow: "Engagement & Performance Systems",
+        title: "Designed to Improve Participation",
         description:
-          "Systems for publishing, organizing, and managing learning material.",
+          "We create interactive learning experiences that increase engagement through gamification, progress tracking, rewards, and performance-driven feedback loops.",
       },
     ],
-    buildDescription: "We build learning platforms, educational products, and operational systems that support teaching, learning, engagement, and institutional growth.",
+    principleTitle: "What Makes Learning Systems Effective",
+    principlesDescription: "Successful learning platforms balance engagement, usability, operational efficiency, and adaptability. These principles guide every training and education system we build.",
     serviceModules: [
       {
-        eyebrow: "Adaptive Learning Platforms",
-        title: "Learning Experiences That Adapt",
+        eyebrow: "Learning & Knowledge Platforms",
+        title: "Learning Designed Around the Individual",
         description:
-          "We design AI-enhanced learning systems that personalize content, recommendations, and learning paths based on learner behavior, progress, and performance.",
-        image: "/media/services/ed-tech/image-1.webp",
+          "We build modern learning systems that personalize content, track progress, and adapt experiences around learner needs. From structured courses to AI-assisted knowledge delivery, our platforms help organizations scale learning effectively.",
+        image: "/media/services/business-solutions/image-1.webp",
       },
       {
-        eyebrow: "Virtual and Hybrid Classrooms",
-        title: "Connected Learning Anywhere",
+        eyebrow: "Training & Collaboration Platforms",
+        title: "Connected Learning Beyond the Classroom",
         description:
-          "We build platforms that support virtual, hybrid, and blended learning experiences with tools for collaboration, communication, assessment, and classroom management.",
-        image: "/media/services/ed-tech/image-2.webp",
+          "We design virtual and hybrid training environments that enable collaboration, instruction, assessments, and knowledge sharing across distributed teams and learning communities.",
+        image: "/media/services/business-solutions/image-2.webp",
       },
       {
-        eyebrow: "Engagement & Gamified Learning",
-        title: "Designed to Increase Participation",
+        eyebrow: "Simulation & Readiness Systems",
+        title: "Learning Through Experience",
         description:
-          "We create interactive learning experiences that use gamification, challenges, rewards, and engagement mechanics to improve motivation, retention, and long-term participation.",
-        image: "/media/services/ed-tech/image-3.webp",
+          "We build simulation-driven training environments that help users develop practical skills, improve preparedness, and gain experience through immersive and interactive scenarios.",
+        image: "/media/services/business-solutions/image-3.webp",
       },
       {
-        eyebrow: "Education Operations Platforms",
-        title: "Beyond the Classroom",
+        eyebrow: "Engagement & Performance Systems",
+        title: "Designed to Improve Participation",
         description:
-          "We build systems that help institutions manage learners, educators, content, reporting, scheduling, and academic operations through a unified experience.",
-        image: "/media/services/ed-tech/image-3.webp",
+          "We create interactive learning experiences that increase engagement through gamification, progress tracking, rewards, and performance-driven feedback loops.",
+        image: "/media/services/business-solutions/image-4.webp",
       },
     ],
-    principleTitle: "What Makes Learning Products Successful",
-    principlesDescription: "Technology alone does not improve learning outcomes. Effective education platforms balance engagement, accessibility, operational efficiency, and long-term adaptability.",
+
+    teamWorkTitle: "Why Organizations Partner With Sketchmonk",
+    teamWorkDescription: "Training systems succeed when technology, experience design, and operational goals work together. We combine product thinking, engineering expertise, and design excellence to create platforms that deliver measurable learning outcomes.",
     priorities: [
       {
-        title: "Built for Every Learning Journey",
+        title: "Built for Long-Term Growth",
         description:
-          "Learning paths differ across age groups, skill levels, and environments. We design flexible systems that support diverse educational needs while maintaining clarity and consistency.",
+          "Learning programs evolve. Our platforms are designed to support growing user bases, expanding content libraries, new training requirements, and changing organizational needs.",
       },
       {
-        title: "Engagement Through Experience",
+        title: "Designed for Adoption",
         description:
-          "Motivated learners achieve better outcomes. Our platforms prioritize intuitive interactions, meaningful feedback, and experiences that encourage continued participation.",
+          "The most valuable platform is the one people actually use. We create intuitive experiences that reduce complexity and encourage consistent participation across learners, instructors, and administrators.",
       },
       {
-        title: "Trust, Privacy & Compliance",
+        title: "Privacy, Security & Trust",
         description:
-          "Educational platforms handle sensitive information. We build systems that prioritize security, privacy, compliance, and responsible data management from the start.",
+          "Training and education systems often manage sensitive information. We engineer secure platforms that protect user data while supporting compliance and operational reliability.",
       },
-      {
-        title: "Ready for the Future of Learning",
+       {
+        title: "Ready for Emerging Learning Models",
         description:
-          "The education landscape continues to evolve through AI, automation, immersive technologies, and new learning models. Our platforms are designed to adapt alongside those changes.",
+          "AI, simulation technologies, immersive environments, and automation are changing how organizations develop skills. We build systems prepared to evolve alongside these shifts.",
       },
     ],
-    teamWorkTitle: "Why Education Teams Partner With Sketchmonk",
-    teamWorkDescription: "Building effective education technology requires understanding both learning experiences and the systems that support them. We combine product strategy, design expertise, and engineering execution to create platforms people actually use.",
     whyChoose: [
-      {
-        title: "Learning-Centered Product Design",
+       {
+        title: "Experience Across Learning Environments",
         description:
-          "Every platform is shaped around how learners engage, how educators teach, and how institutions operate.",
+          "From learning management systems and training platforms to simulation experiences and knowledge systems, we understand the technology behind modern learning.",
       },
       {
-        title: "Technology That Scales",
+        title: "Designed for Real Users",
         description:
-          "Whether supporting hundreds or hundreds of thousands of users, our systems are designed to maintain performance, reliability, and usability as demand grows.",
+          "Our design heritage helps ensure learners, instructors, and administrators can navigate complex systems with clarity and confidence.",
       },
       {
-        title: "Experience Beyond the Classroom",
+        title: "Built for Evolution",
         description:
-          "Our work extends beyond content delivery to include operational platforms, reporting systems, administrative workflows, and AI-enhanced learning experiences.",
+          "Training needs change over time. We create flexible platforms that can expand with new content, technologies, user groups, and operational requirements.",
+      }
+    ],
+    featuredWorks: [
+      {
+        title: "Financial Management Solution",
+        description:
+          "A business platform signal for structured workflows and reporting.",
       },
       {
+        title: "Quality Analysis Tool",
+        description:
+          "Public proof for scalable portals, dashboards, and internal systems.",
+      },
+    ],
+    // proof: ["Greatone", "IOPEX Technologies", "Superfone", "Damensch"],
+    faqs: [
+      {
+        question: "Does Sketchmonk build learning and training platforms?",
+        answer:
+          "Yes. We design and engineer learning management systems, training platforms, simulation environments, knowledge portals, educator tools, and operational systems that support learning at scale.",
+      },
+      {
+        question: "Can AI be integrated into learning experiences?",
+        answer:
+          "Yes. We build AI-assisted features that support personalization, recommendations, assessments, tutoring experiences, knowledge discovery, and learner support workflows.",
+      },
+           {
+        question: "Does Sketchmonk build simulation-based training systems?",
+        answer:
+          "Yes. We have experience designing training and simulation experiences that help users develop skills, improve preparedness, and gain practical experience through interactive environments.",
+      },
+      {
+        question: "Can you modernize an existing learning platform?",
+        answer:
+          "Yes. We help organizations improve user experience, modernize technology stacks, introduce AI capabilities, streamline administration, and expand learning functionality.",
+      },
+      {
+        question: "Who are these systems built for?",
+        answer:
+          "Our platforms support educational institutions, enterprises, training organizations, specialized workforce programs, and environments where knowledge transfer, skill development, and operational readiness are critical.",
+      },
+    ],
+    relatedProjects: ["financial-management-solution", "eventus", "quickdok"],
+  },
+  {
+    slug: "healthcare-and-wellness",
+    aliases: ["healthcare", "wellness"],
+    sourceUrl: "https://sketchmonk.tech/services/healthcare-and-wellness",
+    title: "Systems for Health, Performance, and Well-Being",
+    innerPageTitle: "Systems for Health, Performance, and Well-Being",
+    eyebrow: "Healthcare & Wellness",
+    description:
+      "Sketchmonk designs and engineers healthcare, wellness, and performance platforms that improve experiences, support training, and help organizations deliver better outcomes through technology.",
+    metadataTitle: "Health and Wellness | Sketchmonk",
+    metadataDescription:
+      "Sketchmonk designs and engineers healthcare, wellness, and performance platforms that improve experiences, support training, and help organizations deliver better outcomes through technology.",
+    summary:
+      "Sketchmonk designs and engineers operational platforms that connect people, processes, and data into systems organizations can scale and rely on.",
+    heroImage: "/media/services/business-solutions/business-chart.png",
+    rationale: {
+      title: "Why Health & Wellness Systems Need Better Design",
+      copy: "Healthcare and wellness organizations operate at the intersection of people, processes, and outcomes. Whether supporting patients, practitioners, trainers, or athletes, the systems behind these experiences must be intuitive, reliable, and easy to adopt. </br></br> We build platforms that simplify complex journeys, improve engagement, support training, and create meaningful interactions between organizations and the people they serve. From healthcare experiences to wellness ecosystems and performance-focused solutions, our products are designed around real-world usage.",
+    },
+    buildDescription: "We build healthcare, wellness, training, and performance platforms that improve engagement, streamline operations, and create better user experiences.",
+    offerings: [
+      {
+        eyebrow: "Healthcare Experience Platforms",
+        title: "Designed Around People",
+        description:
+          "We create patient-facing applications, healthcare portals, and digital experiences that improve accessibility, communication, engagement, and service delivery across healthcare environments.",
+      },
+      {
+        eyebrow: "Wellness & Performance Platforms",
+        title: "Supporting Health Beyond Treatment",
+        description:
+          "We build wellness ecosystems, coaching platforms, fitness applications, and performance-focused products that help organizations deliver personalized experiences and measurable outcomes.",
+      },
+      {
+        eyebrow: "Training & Simulation Systems",
+        title: "Learning Through Experience",
+        description:
+          "We design training platforms and simulation-driven experiences that help users develop skills, improve preparedness, and interact with complex environments through intuitive digital systems.",
+      },
+      {
+        eyebrow: "Specialized Interfaces & Digital Products",
+        title: "Built for Complex Environments",
+        description:
+          "From medical technologies to specialized equipment and operational tools, we design interfaces that simplify complexity and improve usability in high-stakes environments.",
+      },
+    ],
+    principleTitle: "What Makes Health Products Successful",
+    principlesDescription: "Effective healthcare and wellness platforms balance usability, trust, engagement, and operational efficiency. These principles guide every system we build.",
+    serviceModules: [
+       {
+        eyebrow: "Healthcare Experience Platforms",
+        title: "Designed Around People",
+        description:
+          "We create patient-facing applications, healthcare portals, and digital experiences that improve accessibility, communication, engagement, and service delivery across healthcare environments.",
+        image: "/media/services/business-solutions/image-1.webp",
+      },
+      {
+        eyebrow: "Wellness & Performance Platforms",
+        title: "Supporting Health Beyond Treatment",
+        description:
+          "We build wellness ecosystems, coaching platforms, fitness applications, and performance-focused products that help organizations deliver personalized experiences and measurable outcomes.",
+        image: "/media/services/business-solutions/image-2.webp",
+      },
+      {
+        eyebrow: "Training & Simulation Systems",
+        title: "Learning Through Experience",
+        description:
+          "We design training platforms and simulation-driven experiences that help users develop skills, improve preparedness, and interact with complex environments through intuitive digital systems.",
+        image: "/media/services/business-solutions/image-3.webp",
+      },
+      {
+        eyebrow: "Specialized Interfaces & Digital Products",
+        title: "Built for Complex Environments",
+        description:
+          "From medical technologies to specialized equipment and operational tools, we design interfaces that simplify complexity and improve usability in high-stakes environments.",
+        image: "/media/services/business-solutions/image-4.webp",
+      },
+    ],
+    teamWorkTitle: "Why Organizations Partner With Sketchmonk",
+    teamWorkDescription: "Healthcare and wellness products succeed when technology, user experience, and operational goals work together. We bring product thinking, design expertise, and engineering execution to create systems people trust and enjoy using.",
+    priorities: [
+      {
+        title: "Human-Centered Experiences",
+        description:
+          "People interact with health systems during important moments. We prioritize clarity, accessibility, and intuitive workflows that reduce friction and increase confidence.",
+      },
+      {
+        title: "Engagement That Lasts",
+        description:
+          "Whether supporting patients, learners, athletes, or wellness communities, sustained engagement is critical. We design experiences that encourage participation and long-term use.",
+      },
+      {
+        title: "Privacy, Trust & Reliability",
+        description:
+          "Health-related systems require strong security, privacy controls, and dependable performance. We build platforms that protect information while maintaining ease of use.",
+      },
+       {
+        title: "Designed for Evolving Needs",
+        description:
+          "Healthcare, wellness, and performance industries continue to evolve. Our platforms are built to accommodate new technologies, changing requirements, and growing user expectations.",
+      },
+    ],
+    whyChoose: [
+       {
+        title: "Experience Beyond Traditional Healthcare",
+        description:
+          "Our work spans healthcare experiences, wellness ecosystems, training platforms, performance-focused products, and specialized digital interfaces.",
+      },
+      {
+        title: "Design That Improves Adoption",
+        description:
+          "Complex systems become valuable only when people use them. Our design-led approach helps ensure products remain intuitive, engaging, and effective.",
+      },
+      {
+        title: "Engineering Built for Scale",
+        description:
+          "Whether serving patients, practitioners, coaches, or large communities, our systems are engineered to support growth without compromising reliability.",
+      },
+       {
         title: "Long-Term Product Thinking",
         description:
-          "We design systems that can evolve with new educational models, technologies, and institutional requirements over time.",
+          "We build platforms that can evolve alongside organizations, supporting future capabilities, integrations, and changing operational requirements.",
       },
     ],
     featuredWorks: [
       {
-        title: "Fuski",
+        title: "Financial Management Solution",
         description:
-          "Product signals for personalized education and learner progress.",
-        image: '/media/projects/garagzy.jpeg',
+          "A business platform signal for structured workflows and reporting.",
       },
       {
-        title: "Sleepscoring",
+        title: "Quality Analysis Tool",
         description:
-          "Public proof for managing content, cohorts, and learning activity.",
-        image: '/media/projects/garagzy.jpeg',
-      },
-      {
-        title: "DRDO: Defence-sector product engineering",
-        description:
-          "Designed and deployed tactical support tool for combat units and training. Classified.",
-        image: '/media/projects/drdo.png',
+          "Public proof for scalable portals, dashboards, and internal systems.",
       },
     ],
-    featuredWorkDescription: "Examples of how technology can improve learning experiences, educational operations, and learner outcomes.",
-    // proof: ["Learning product platforms", "AI-assisted workflows"],
+    // proof: ["Greatone", "IOPEX Technologies", "Superfone", "Damensch"],
     faqs: [
       {
-        question: "Does Sketchmonk build EdTech platforms?",
+        question: "Does Sketchmonk build healthcare and wellness platforms?",
         answer:
-          "Yes. We design and engineer learning platforms, student portals, educator dashboards, content management systems, administrative tools, and AI-powered education products.",
+          "Yes. We design and engineer healthcare products, wellness platforms, patient experiences, training systems, and performance-focused digital solutions.",
       },
       {
-        question: "Can AI be integrated into the learning experience?",
+        question: "Can Sketchmonk improve healthcare customer experiences?",
         answer:
-          "Yes. We build AI-assisted features that support personalization, recommendations, assessments, content discovery, learning pathways, tutoring experiences, and operational workflows.",
-      }, 
+          "Yes. We create digital experiences that improve engagement, simplify journeys, and make healthcare services easier to access and manage.",
+      },
+           {
+        question: "Do you build products for wellness and sports organizations?",
+        answer:
+          "Yes. We build platforms for wellness businesses, training organizations, fitness programs, sports academies, and performance-focused environments.",
+      },
       {
-        question: "Do you build products for educational institutions?",
+        question: "Can Sketchmonk design specialized healthcare interfaces?",
         answer:
-          "Yes. We work with educational organizations, training providers, learning businesses, and institutions that need platforms for teaching, administration, reporting, and learner engagement.",
-      },      
+          "Yes. We have experience designing specialized interfaces and training systems that simplify complex workflows and improve usability in technical environments.",
+      },
       {
-        question: "Can Sketchmonk modernize an existing learning platform?",
+        question: "How do you approach privacy and security?",
         answer:
-          "Yes. We help organizations improve user experience, introduce new capabilities, modernize architecture, enhance reporting, and integrate AI-driven functionality into existing products.",
-      },      
+          "We build systems with strong privacy controls, secure architectures, and responsible data practices while maintaining a seamless user experience.",
+      },
       {
-        question: "What types of education products do you build?",
+        question: "Can these platforms integrate with existing systems?",
         answer:
-          "Our experience includes learning management systems, virtual classrooms, adaptive learning platforms, student information systems, educator tools, assessment platforms, and AI-powered learning products.",
+          "Yes. Our products are designed to integrate with existing tools, data sources, and operational workflows to create connected experiences without disrupting current operations.",
       },
     ],
-    relatedProjects: ["dex", "quickdok"],
+    relatedProjects: ["financial-management-solution", "eventus", "quickdok"],
   },
+  {
+    slug: "business-solutions",
+    aliases: ["enterprise-platforms"],
+    sourceUrl: "https://sketchmonk.tech/services/business-solution",
+    title: "Technology That Powers Modern Commerce",
+    innerPageTitle: "Systems That Move Commerce Forward",
+    eyebrow: "Commerce Systems",
+    description:
+      "We build commerce platforms, retail ecosystems, operational tools, and AI-enabled systems that connect inventory, fulfillment, logistics, customer experiences, and business operations.",
+    metadataTitle: "Technology That Powers Modern Commerce | Sketchmonk",
+    metadataDescription:
+      "We build commerce platforms, retail ecosystems, operational tools, and AI-enabled systems that connect inventory, fulfillment, logistics, customer experiences, and business operations.",
+    summary:
+      "Sketchmonk designs and engineers commerce platforms, marketplace ecosystems, supply chain solutions, and AI-powered operational systems that help organizations manage products, orders, logistics, and customer experiences at scale.",
+    heroImage: "/media/services/business-solutions/business-chart.png",
+    rationale: {
+      title: "Why Modern Commerce Needs Better Systems",
+      copy: "Commerce today extends far beyond online storefronts. Organizations must coordinate inventory, suppliers, fulfillment, logistics, customer journeys, and operational decisions across multiple channels and markets. </br></br> We build commerce systems that connect these moving parts into a unified platform. From customer-facing experiences to operational infrastructure, our products improve visibility, reduce friction, and help businesses scale efficiently.",
+    },
+    buildDescription: "We build commerce platforms, operational systems, and intelligent workflows that support the complete journey from product discovery to fulfillment and customer retention.",
+    offerings: [
+      {
+        eyebrow: "Enterprise Operating Platforms",
+        title: "Commerce Platforms",
+        description:
+          "We design platforms that unify business processes, operational data, reporting, and decision-making into a connected ecosystem. Built to improve visibility, accountability, and execution across teams.",
+      },
+      {
+        eyebrow: "Workflow & Process Systems",
+        title: "Supply Chain & Logistics Systems",
+        description:
+          "We engineer workflow systems that standardize processes, automate approvals, reduce manual effort, and improve consistency across departments and business functions.",
+      },
+      {
+        eyebrow: "Customer & Partner Portals",
+        title: "Connected Experiences Beyond the Organization",
+        description:
+          "We build secure portals that enable customers, vendors, partners, and stakeholders to access information, complete workflows, and collaborate through a unified experience.",
+      },
+      {
+        eyebrow: "Custom Business Applications",
+        title: "Built Around How Your Organization Operates",
+        description:
+          "When off-the-shelf software becomes a constraint, we develop custom platforms tailored to unique workflows, operational requirements, and long-term business objectives.",
+      },
+    ],
+    principleTitle: "What Makes Commerce Systems Successful",
+    principlesDescription: "Commerce platforms succeed when customer experiences, operations, and business intelligence work together. These principles guide every commerce system we build.",
+    serviceModules: [
+      {
+        eyebrow: "Commerce & Marketplace Platforms",
+        title: "Built for Buying, Selling, and Growth",
+        description:
+          "We design and engineer ecommerce platforms, B2B commerce systems, retail marketplaces, and digital ecosystems that support transactions, product management, and customer engagement.",
+        image: "/media/services/business-solutions/image-1.webp",
+      },
+      {
+        eyebrow: "Supply Chain & Logistics Systems",
+        title: "Visibility Across the Value Chain",
+        description:
+          "We build software that helps organizations manage inventory, suppliers, warehousing, logistics, fulfillment, and operational workflows through connected systems and real-time insights.",
+        image: "/media/services/business-solutions/image-2.webp",
+      },
+      {
+        eyebrow: "AI-Powered Commerce Operations",
+        title: "Intelligence Where Decisions Happen",
+        description:
+          "We develop AI-enabled systems that help businesses forecast demand, optimize inventory, automate workflows, identify trends, and improve operational efficiency across commerce environments.",
+        image: "/media/services/business-solutions/image-3.webp",
+      },
+      {
+        eyebrow: "Customer Experience & Retail Systems",
+        title: "Designed Around the Customer Journey",
+        description:
+          "We create customer-facing experiences, retail platforms, loyalty systems, and engagement tools that improve conversion, retention, and overall customer satisfaction.",
+        image: "/media/services/business-solutions/image-4.webp",
+      },
+    ],
+    teamWorkTitle: "Why Organizations Partner With Sketchmonk",
+    teamWorkDescription: "Commerce technology succeeds when operations, customer experience, and software engineering come together. We help organizations build systems that support growth while remaining efficient and easy to use.",
+    priorities: [
+      {
+        title: "Built Around Operations",
+        description:
+          "The strongest commerce platforms support the realities of inventory, fulfillment, logistics, and day-to-day business operations—not just transactions",
+      },
+      {
+        title: "Designed for Growth",
+        description:
+          "As businesses expand into new products, markets, and channels, platforms must scale without increasing complexity. Our systems are designed to support long-term growth.",
+      },
+      {
+        title: "Connected by Design",
+        description:
+          "Commerce depends on data flowing across multiple systems. We build platforms that integrate seamlessly with existing tools, partners, and operational infrastructure.",
+      },
+       {
+        title: "Intelligence Through Visibility",
+        description:
+          "Better decisions require better information. We design systems that surface meaningful insights across inventory, orders, customers, logistics, and performance metrics.",
+      },
+    ],
+    whyChoose: [
+       {
+        title: "Experience Across Commerce Ecosystems",
+        description:
+          "From ecommerce platforms and marketplaces to supply chain systems and operational software, we understand the complexity behind modern commerce.",
+      },
+      {
+        title: "Beyond the Storefront",
+        description:
+          "We don't just build customer-facing experiences. We design the operational systems that support inventory, fulfillment, logistics, reporting, and business performance.",
+      },
+      {
+        title: "Design That Drives Adoption",
+        description:
+          "Whether used by customers, operators, vendors, or administrators, our systems are designed to remain intuitive even as complexity grows.",
+      },
+       {
+        title: "Built for Long-Term Evolution",
+        description:
+          "Commerce changes constantly. We create flexible platforms that can adapt to new business models, technologies, integrations, and operational requirements.",
+      },
+    ],
+    featuredWorks: [
+      {
+        title: "Financial Management Solution",
+        description:
+          "A business platform signal for structured workflows and reporting.",
+      },
+      {
+        title: "Quality Analysis Tool",
+        description:
+          "Public proof for scalable portals, dashboards, and internal systems.",
+      },
+    ],
+    // proof: ["Greatone", "IOPEX Technologies", "Superfone", "Damensch"],
+    faqs: [
+      {
+        question: "Does Sketchmonk build ecommerce and marketplace platforms?",
+        answer:
+          "Yes. We design and engineer ecommerce systems, B2B commerce platforms, retail marketplaces, and customer-facing digital experiences that support buying and selling at scale.",
+      },
+      {
+        question: "Can Sketchmonk build supply chain and logistics software?",
+        answer:
+          "Yes. We develop platforms that help organizations manage inventory, suppliers, fulfillment, warehousing, logistics, and operational workflows through connected systems.",
+      },
+           {
+        question: "Can AI be integrated into commerce operations?",
+        answer:
+          "Yes. We build AI-powered features for demand forecasting, inventory optimization, operational automation, customer insights, recommendations, and decision support.",
+      },
+           {
+        question: "Can Sketchmonk modernize an existing commerce platform?",
+        answer:
+          "Yes. We help organizations improve user experience, modernize technology, streamline operations, introduce AI capabilities, and extend platform functionality.",
+      },
+           {
+        question: "Do you build systems beyond customer-facing storefronts?",
+        answer:
+          "Yes. Much of our work focuses on the operational side of commerce, including inventory management, logistics workflows, supplier coordination, reporting systems, and business intelligence platforms.",
+      },
+      {
+        question: "Can these systems integrate with existing business tools?",
+        answer:
+          "Yes. Our platforms are designed to integrate with ERPs, CRMs, payment systems, logistics providers, inventory tools, and other business-critical systems to create a unified commerce ecosystem.",
+      },
+    ],
+    relatedProjects: ["financial-management-solution", "eventus", "quickdok"],
+  },
+  // 
+  // -----------------------------------------------------------------------------------------------------------------------------------------------
   // {
   //   slug: "health-tech",
   //   sourceUrl: "https://sketchmonk.tech/services/health-tech",

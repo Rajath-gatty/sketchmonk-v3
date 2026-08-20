@@ -6,7 +6,7 @@ import { testimonials } from "../content";
 
 const partnerQuotes = [
   {
-    name: "DRDO",
+    name: "Kaushik B, Scientist DRDO- DYSL",
     quote:
       "High-stakes product engineering with public details kept intentionally focused and careful.",
     person: "Defence-sector work",
@@ -103,11 +103,10 @@ export function PartnersSection() {
               key={quote.name}
               aria-label={`Show ${quote.name} testimonial`}
               onClick={() => setActiveIndex(index)}
-              className={`h-1.5 transition-all duration-300 hover:-translate-y-0.5 active:translate-y-0 ${
-                activeIndex === index
+              className={`h-1.5 transition-all duration-300 hover:-translate-y-0.5 active:translate-y-0 ${activeIndex === index
                   ? "w-12 bg-[#20202c]"
                   : "w-6 bg-[#20202c]/24 hover:bg-[#20202c]/50"
-              }`}
+                }`}
             />
           ))}
         </div>
@@ -127,11 +126,10 @@ function PartnerSlide({
 }) {
   return (
     <article
-      className={`interactive-card premium-sheen motion-press relative flex min-h-[25rem] w-[18rem] shrink-0 flex-col justify-between overflow-hidden bg-[#f0f0ef] p-5 transition duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] sm:min-h-[25.25rem] sm:w-[18.25rem] sm:p-6 ${
-        active
+      className={`interactive-card premium-sheen motion-press relative flex min-h-[25rem] w-[18rem] shrink-0 flex-col justify-between overflow-hidden bg-[#f0f0ef] p-5 transition duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] sm:min-h-[25.25rem] sm:w-[18.25rem] sm:p-6 ${active
           ? "opacity-100"
           : "opacity-65 grayscale-[0.15] hover:opacity-100 hover:grayscale-0"
-      }`}
+        }`}
       style={{
         clipPath:
           "polygon(0 0, calc(100% - 3rem) 0, 100% 3rem, 100% 100%, 0 100%)",
