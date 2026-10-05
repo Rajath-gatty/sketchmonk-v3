@@ -8,12 +8,20 @@ export const company = {
   email: "sales@sketchmonk.com",
   phone: "+91-888-411-5206",
   address: "Salarpuria Tower, Hosur Road, Koramangala, Bangalore 560034, India",
-  logo: "/logo-icon.avif",
+  logo: "/favicon.ico",
   logoWordmark: "/logo-text.avif",
   logoIcon: "/logo-icon.avif",
   logo3d: "/logo-3d.avif",
   description:
     "Sketchmonk is a mission-critical product engineering company building AI automation, defence-sector software interfaces, cyber security products, robotics dashboards, and secure enterprise platforms.",
+};
+
+export const shareImage = {
+  url: `${siteUrl}${company.logo}`,
+  width: 48,
+  height: 48,
+  type: "image/x-icon",
+  alt: "Sketchmonk Logo",
 };
 
 export const metrics = [
