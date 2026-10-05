@@ -34,7 +34,7 @@ export const metadata: Metadata = {
     title: "Sketchmonk | Mission-Critical Product Engineering & AI Automation",
     description:
       "Serious technology products for high-stakes operations across defence, cyber security, AI automation, robotics, and enterprise systems.",
-    url: "https://sketchmonk.com",
+    url: siteUrl,
     siteName: "Sketchmonk",
     images: [shareImage],
     type: "website",

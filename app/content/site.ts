@@ -1,4 +1,4 @@
-export const siteUrl = "https://sketchmonk.com";
+export const siteUrl = "https://sketchmonk.tech";
 
 export const company = {
   name: "Sketchmonk",
@@ -8,7 +8,7 @@ export const company = {
   email: "sales@sketchmonk.com",
   phone: "+91-888-411-5206",
   address: "Salarpuria Tower, Hosur Road, Koramangala, Bangalore 560034, India",
-  logo: "/favicon.ico",
+  logo: "/favicon.png",
   logoWordmark: "/logo-text.avif",
   logoIcon: "/logo-icon.avif",
   logo3d: "/logo-3d.avif",
@@ -18,9 +18,9 @@ export const company = {
 
 export const shareImage = {
   url: `${siteUrl}${company.logo}`,
-  width: 48,
-  height: 48,
-  type: "image/x-icon",
+  width: 512,
+  height: 512,
+  type: "image/png",
   alt: "Sketchmonk Logo",
 };
 
