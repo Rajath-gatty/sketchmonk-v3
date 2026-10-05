@@ -302,11 +302,11 @@ export const projectVisuals: Record<string, string> = Object.fromEntries(
 export const supportingProjectVisuals: Record<string, string> = {
   "Threat X": "/media/projects/threatx.jpg",
   "Lear corporation x dechen": "/media/products/lear.jpeg",
-  "Anscer Robotics": "/media/project-fintech-console-photo.png",
+  "Anscer Robotics": "/media/projects/anscer-robotics.jpg",
   "Panda Terminal": "/media/project-fintech-console-photo.png",
   "Ezkart": "/media/project-fintech-console-photo.png",
   "DEX": "/media/project-fintech-console-photo.png",
-  "Cultsport": "/media/project-fintech-console-photo.png",
+  "Cultsport": "/media/projects/cultsport.jpg",
   "Financial Management Solution": "/media/project-fintech-console-photo.png",
   "Analyzers": "/media/products/analyze.jpeg",
   "Confidential": "/media/project-fintech-console-photo.png",

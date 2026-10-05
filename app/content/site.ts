@@ -8,7 +8,7 @@ export const company = {
   email: "sales@sketchmonk.com",
   phone: "+91-888-411-5206",
   address: "Salarpuria Tower, Hosur Road, Koramangala, Bangalore 560034, India",
-  logo: "/logo-icon.avif",
+  logo: "/favicon.ico",
   logoWordmark: "/logo-text.avif",
   logoIcon: "/logo-icon.avif",
   logo3d: "/logo-3d.avif",
@@ -16,12 +16,20 @@ export const company = {
     "Sketchmonk is a mission-critical product engineering company building AI automation, defence-sector software interfaces, cyber security products, robotics dashboards, and secure enterprise platforms.",
 };
 
+export const shareImage = {
+  url: `${siteUrl}${company.logo}`,
+  width: 48,
+  height: 48,
+  type: "image/x-icon",
+  alt: "Sketchmonk Logo",
+};
+
 export const metrics = [
-  { value: "16+", label: "years building digital products" },
-  { value: "300+", label: "clients served globally" },
-  { value: "25+", label: "product, design, and engineering specialists" },
-  { value: "4.8/5", label: "average client satisfaction" },
-  { value: "60%", label: "repeat business" },
+  { value: "16+", label: "Years building software systems" },
+  { value: "300+", label: "Organizations served globally" },
+  { value: "25+", label: "Product, design, and engineering specialists" },
+  { value: "50+", label: "Platforms deployed across industries" },
+  { value: "10+ Years", label: "Average long-term client partnership" },
 ] as const;
 
 export const primaryNav = [
@@ -123,7 +131,7 @@ export const testimonials = [
   {
     quote: "Joined them as a client, ended up as a friend.",
     person: "Mohit Ahuja",
-    role: "Marketing Director, Cultsport",
+    role: "Ex Head of marketing Cult",
     label: "Long-term trust",
   },
   {

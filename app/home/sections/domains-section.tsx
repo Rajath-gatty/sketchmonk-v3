@@ -132,15 +132,15 @@ export function DomainsSection() {
             className="
             interactive-card motion-press
             group relative min-h-56 overflow-hidden 
-            border-b border-[#20202c]/16 bg-[#24242F]
+            border-b border-[#20202c]/16 bg-[#E4DCFF]
              p-5 outline-none transition duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] 
-             hover:bg-[#6D49E6] focus-visible:ring-2 focus-visible:ring-[var(--signal-contrast)] 
+             hover:bg-[#24242F] focus-visible:ring-2 focus-visible:ring-[var(--signal-contrast)] 
              focus-visible:ring-offset-2 focus-visible:ring-offset-[#e8e8e5] 
              sm:border-r sm:border-[#20202c]/16 lg:[&:nth-child(5n)]:border-r-0 
              lg:[&:nth-last-child(-n+5)]:border-b-0
              "
           >
-            <div className="absolute inset-0 bg-[#24242F] transition duration-500 group-hover:bg-[#6D49E6] group-focus-visible:bg-[#6D49E6]" />
+            <div className="absolute inset-0 bg-[#E4DCFF] transition duration-500 group-hover:bg-[#24242F] group-focus-visible:bg-[#24242F]" />
             <div className="absolute inset-0 opacity-0 transition duration-500 group-hover:opacity-100 group-focus-visible:opacity-100">
               {/* <div className="absolute inset-0 bg-gradient-to-t from-black/88 via-black/38 to-black/16" /> */}
             </div>
@@ -148,7 +148,7 @@ export function DomainsSection() {
             <div className="absolute inset-0 transition duration-500">
               <MoveUpRight
                 size={40}
-                className="absolute right-1 top-1 text-white"
+                className="absolute right-1 top-1 text-[#20202c] transition duration-500 group-hover:text-white group-focus-visible:text-white"
               />
             </div>
 
@@ -157,8 +157,8 @@ export function DomainsSection() {
                 {String(10).padStart(2, "0")}
               </p> */}
               <div className="mt-auto">
-                <p className="flex items-start justify-between gap-4 text-3xl font-light leading-tight text-white transition duration-500 group-hover:-translate-y-2 group-hover:text-white group-focus-visible:-translate-y-2 group-focus-visible:text-white">
-                  Work <br /> with us
+                <p className="flex items-start justify-between gap-4 text-3xl font-light leading-tight text-[#20202c] transition duration-500 group-hover:-translate-y-2 group-hover:text-white group-focus-visible:-translate-y-2 group-focus-visible:text-white">
+                  work <br /> with us
                 </p>
                 <p className="mt-4 translate-y-3 text-sm leading-6 text-white/76 opacity-0 transition duration-500 group-hover:translate-y-0 group-hover:opacity-100 group-focus-visible:translate-y-0 group-focus-visible:opacity-100">
                   {/* {domain.note} */}

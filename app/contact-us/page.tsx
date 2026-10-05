@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { PageShell, JsonLd } from "../components/page-sections";
-import { siteUrl } from "../content/site";
+import { shareImage, siteUrl } from "../content/site";
 import ContactFormClient from "./contact-form-client";
 
 export const metadata: Metadata = {
@@ -15,6 +15,7 @@ export const metadata: Metadata = {
     description:
       "Have a project in mind? Contact Sketchmonk's friendly team in UAE and India to discuss custom software and AI systems.",
     url: `${siteUrl}/contact-us`,
+    images: [shareImage],
   },
 };
 
