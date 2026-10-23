@@ -1,3 +1,5 @@
+import type { ContactService } from "../components/contact-form-fields";
+
 export type SolutionItem = {
   title: string;
   description: string;
@@ -12,6 +14,8 @@ export type SolutionModule = SolutionItem & {
 
 export type Solution = {
   slug: string;
+  // Pre-selected in the contact form when arriving from this solution's CTA
+  contactService?: ContactService;
   aliases?: string[];
   sourceUrl?: string;
   title: string;
@@ -47,6 +51,7 @@ export type Solution = {
 export const solutions: Solution[] = [
   {
     slug: "ai-automation",
+    contactService: "AI and Automation",
     sourceUrl: "https://sketchmonk.tech/services/ai-and-automation",
     title: "Intelligence That Executes",
     eyebrow: "AI and automation",
@@ -211,6 +216,7 @@ export const solutions: Solution[] = [
   },
   {
     slug: "cyber-security",
+    contactService: "Cybersecurity Products",
     sourceUrl:
       "https://sketchmonk.tech/services/cybersecurity-product-development",
     title: "Security Built Into Operations",
@@ -369,6 +375,7 @@ export const solutions: Solution[] = [
   },
   {
     slug: "saas-products",
+    contactService: "Building SaaS Products",
     sourceUrl: "https://sketchmonk.tech/services/building-saas-products",
     title: "Software Built to Scale",
     innerPageTitle: "SaaS Products Built to Scale",
@@ -532,6 +539,7 @@ export const solutions: Solution[] = [
   },
    {
     slug: "business-solutions",
+    contactService: "Business Solutions",
     aliases: ["enterprise-platforms"],
     sourceUrl: "https://sketchmonk.tech/services/business-solution",
     title: "Operating Systems Layer Of An Organization",
@@ -694,6 +702,7 @@ export const solutions: Solution[] = [
   },
   {
     slug: "trainning-and-learning",
+    contactService: "Ed Tech",
     aliases: ["training-and-learning"],
     sourceUrl: "https://sketchmonk.tech/services/trainning-and-learning",
     title: "Systems That Turn Knowledge Into Capability",
@@ -856,6 +865,7 @@ export const solutions: Solution[] = [
   },
   {
     slug: "healthcare-and-wellness",
+    contactService: "Health Tech",
     aliases: ["healthcare", "wellness"],
     sourceUrl: "https://sketchmonk.tech/services/healthcare-and-wellness",
     title: "Systems for Health, Performance, and Well-Being",
@@ -1027,6 +1037,7 @@ export const solutions: Solution[] = [
   },
   {
     slug: "business-solutions",
+    contactService: "Ecommerce Solution",
     aliases: ["enterprise-platforms"],
     sourceUrl: "https://sketchmonk.tech/services/business-solution",
     title: "Technology That Powers Modern Commerce",

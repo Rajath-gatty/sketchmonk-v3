@@ -4,15 +4,17 @@ import Link from "next/link";
 import { SectionIntro } from "../../components/page-sections";
 import { projects } from "../../content/projects";
 
-export function FeaturedProjectsSection() {
+export function FeaturedProjectsSection({
+  title = "Project Proof Technology In The Field",
+  copy = "Detail pages are careful where project details are sensitive and specific where public portfolio material is available",
+}: {
+  title?: string;
+  copy?: string;
+} = {}) {
   return (
     <section className="bg-[#e8e8e5] py-24">
       <div className="site-container">
-        <SectionIntro
-          eyebrow=""
-          title="Project Proof Technology In The Field"
-          copy="Detail pages are careful where project details are sensitive and specific where public portfolio material is available"
-        />
+        <SectionIntro eyebrow="" title={title} copy={copy} />
         <div className="premium-stagger mt-12 grid border-y border-[#20202c]/16 md:grid-cols-2 xl:grid-cols-3">
           {projects.map((project) => (
             <Link

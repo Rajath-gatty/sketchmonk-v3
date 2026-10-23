@@ -33,12 +33,12 @@ export function SiteNav() {
             })}
           </div>
           <div className="flex items-center gap-3">
-            <a
-              href={`mailto:${company.email}?subject=Strategic%20consultation`}
+            <Link
+              href="/contact-us"
               className="theme-button interactive-lift hidden px-5 py-3 text-xs font-semibold uppercase tracking-[0.16em] transition duration-300 sm:inline-flex"
             >
               Get Started
-            </a>
+            </Link>
             <SiteMenu pathname={pathname} />
           </div>
         </nav>
@@ -170,12 +170,12 @@ function SiteMenu({ pathname }: { pathname: string }) {
             <p className="theme-muted mt-5 text-sm leading-6">
               Bring the product, workflow, or operating system that has to work.
             </p>
-            <a
-              href={`mailto:${company.email}?subject=Strategic%20consultation`}
+            <Link
+              href="/contact-us"
               className="theme-solid-button interactive-lift mt-5 block px-4 py-3 text-center text-xs font-semibold uppercase tracking-[0.18em] transition"
             >
               Get Started
-            </a>
+            </Link>
           </div>
         </div>
       </div>

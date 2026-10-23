@@ -3,60 +3,152 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import {
+  CardGrid,
   FinalCta,
   JsonLd,
   PageHero,
   PageShell,
   SectionIntro,
 } from "../components/page-sections";
-import { industries, industries2 } from "../content/industries";
-import { industriesPriority as priorityDomains, industriesSecondary as secondaryDomains, siteUrl } from "../content/site";
+import { siteUrl } from "../content/site";
+import { FeaturedProjectsSection } from "../projects/sections/featured-projects-section";
 
-const industryVisuals: Record<string, string> = {
-  defence: "/media/project-defence-operations.png",
-  manufacturing: "/media/project-robotics-telemetry-photo.png",
-  retail: "/media/project-consumer-platform-photo.png",
-  healthcare: "/media/project-healthcare-workflow-photo.png",
-  fintech: "/media/project-fintech-console-photo.png",
-};
-
-const visualPanels = [
+const domainPrinciples = [
   {
-    label: "Mission operations",
-    copy: "Command views and evidence trails for teams working under pressure.",
+    label: "Operational Context First",
+    copy: "We begin by understanding how decisions are made, how teams collaborate, and where information breaks down before designing the technology that supports it.",
+  },
+  {
+    label: "Systems, Not Screens",
+    copy: "Interfaces matter because operations depend on them. Every product is designed as part of a larger system that supports workflows, visibility, and execution.",
+  },
+  {
+    label: "Proven Across Industries",
+    copy: "Our experience spans intelligence platforms, enterprise software, commerce systems, healthcare products, manufacturing operations, and training environments.",
+  },
+  {
+    label: "Designed for Real-World Adoption",
+    copy: "Powerful software only succeeds when people use it. Design remains central to every system we build.",
+  },
+] as const;
+
+const domains = [
+  {
+    title: "Defense & National Security",
+    description:
+      "Mission-critical software, operational platforms, training systems, robotics interfaces, and decision-support tools designed for environments where clarity and reliability are essential.",
+    systems: [
+      "Mission Systems",
+      "Training & Simulation Platforms",
+      "Operational Interfaces",
+    ],
+    href: "/industries/defence",
     image: "/media/project-defence-operations.png",
   },
   {
-    label: "Automation loops",
-    copy: "Telemetry, review, escalation, and workflow automation in one system.",
-    image: "/media/project-enterprise-platform-photo.png",
+    title: "Cybersecurity",
+    description:
+      "Security operations platforms, threat intelligence systems, analyst workflows, risk management tools, and AI-enabled security products designed for teams operating under pressure.",
+    systems: [
+      "Security Operations Systems",
+      "Threat Intelligence Platforms",
+      "Risk & Compliance Products",
+    ],
+    href: "/solutions/cyber-security",
+    image: "/media/services/cyber-security/cyber-service-new.png",
   },
   {
-    label: "Decision consoles",
-    copy: "Interfaces that make status, risk, and next actions readable fast.",
+    title: "Manufacturing & Industrial Systems",
+    description:
+      "Software that connects operations, automation, monitoring, reporting, robotics, and production workflows into systems organizations can operate and scale.",
+    systems: [
+      "Operational Platforms",
+      "Automation & Robotics Interfaces",
+      "Industrial Intelligence Systems",
+    ],
+    href: "/industries/manufacturing",
+    image: "/media/project-robotics-telemetry-photo.png",
+  },
+  {
+    title: "Enterprise Software & SaaS",
+    description:
+      "Product platforms, workflow systems, customer portals, operational software, and SaaS ecosystems built to support growth and long-term business operations.",
+    systems: ["Operational Software", "SaaS Platforms", "Enterprise Workflows"],
+    href: "/solutions/saas-products",
+    image: "/media/services/saas-products/saas-01.png",
+  },
+  {
+    title: "Commerce Systems",
+    description:
+      "Commerce platforms, marketplace ecosystems, logistics software, supply chain solutions, and AI-powered operational tools that support modern commerce.",
+    systems: [
+      "Commerce Platforms",
+      "Supply Chain Systems",
+      "Marketplace Ecosystems",
+    ],
+    href: "/industries/retail",
+    image: "/media/services/ecommerce-solutions/e-commerce.png",
+  },
+  {
+    title: "Healthcare & Wellness",
+    description:
+      "Healthcare experiences, wellness platforms, training systems, and specialized digital products designed to improve engagement, accessibility, and outcomes.",
+    systems: [
+      "Health & Wellness Platforms",
+      "Training & Experience Systems",
+      "Specialized Healthcare Interfaces",
+    ],
+    href: "/industries/healthcare",
+    image: "/media/project-healthcare-workflow-photo.png",
+  },
+  {
+    title: "Training & Learning Systems",
+    description:
+      "Learning platforms, simulation environments, training technologies, and AI-assisted knowledge systems that help organizations develop skills and improve readiness.",
+    systems: [
+      "Learning Platforms",
+      "Training & Simulation Systems",
+      "Knowledge Management Tools",
+    ],
+    href: "/industries/education",
+    image: "/media/services/ed-tech/ed-tech.png",
+  },
+  {
+    title: "FinTech",
+    description:
+      "Financial products, trading platforms, payment systems, onboarding experiences, and operational software designed for highly regulated and data-driven environments.",
+    systems: [
+      "Trading & Investment Platforms",
+      "Payments & Onboarding Systems",
+      "Financial Operations Software",
+    ],
+    href: "/industries/fintech",
     image: "/media/project-fintech-console-photo.png",
   },
 ] as const;
 
-const domainPrinciples = [
+const differentiators = [
   {
-    label: "Operational first",
-    copy: "We start from the working environment, roles, decisions, and failure modes before the interface takes shape.",
+    title: "Built for Complex Workflows",
+    description:
+      "From cybersecurity operations to logistics networks, we design software around the realities of day-to-day execution.",
   },
   {
-    label: "Proof connected",
-    copy: "Each domain page ties capability, related systems, FAQs, and project signals into one crawlable brief.",
+    title: "Design That Drives Adoption",
+    description:
+      "Our design heritage helps transform complex systems into products people can understand and use effectively.",
   },
   {
-    label: "Sensitive by default",
-    copy: "High-stakes work is explained with clarity while keeping public detail appropriately bounded.",
+    title: "Engineering for Long-Term Value",
+    description:
+      "We build platforms intended to evolve over years, not projects designed to be replaced after launch.",
   },
-] as const;
+];
 
 export const metadata: Metadata = {
   title: "Industries | Sketchmonk High-Stakes Product Engineering",
   description:
-    "Defence and public-sector systems, cyber security, AI automation, robotics, manufacturing operations, retail, healthcare, and FinTech product engineering.",
+    "Sketchmonk designs and engineers operational software, intelligence platforms, and mission-critical systems across defense, cybersecurity, manufacturing, enterprise SaaS, commerce, healthcare, training, and FinTech.",
 };
 
 export default function IndustriesPage() {
@@ -75,173 +167,87 @@ export default function IndustriesPage() {
         />
         <PageHero
           eyebrow="Industries"
-          title="Product engineering for domains where the interface has to hold up."
-          copy="Sketchmonk builds software for defence, cyber security, automation, robotics, manufacturing, commerce, healthcare, FinTech, and SaaS teams that need clarity under operational pressure."
+          title="Software Systems Built for Complex Operating Environments"
+          copy="Sketchmonk designs and engineers operational software, intelligence platforms, and mission-critical systems across industries where reliability, usability, and decision-making matter. From cybersecurity and defense to healthcare, commerce, manufacturing, and enterprise software, we build products that help organizations operate with greater visibility, control, and confidence."
         />
         <section className="section-after-hero bg-[#e8e8e5]">
           <div className="site-container">
             <div className="premium-reveal premium-delay-1 grid overflow-hidden border-y border-[#20202c]/18 lg:grid-cols-[0.92fr_1.08fr]">
-              <div className="premium-sheen flex flex-col justify-between bg-[#20202c] p-6 text-[#f4f4f1] sm:p-8 lg:p-10">
-                <div>
-                  <p className="text-xs font-semibold uppercase tracking-[0.24em] text-[var(--signal)]">
-                    Domain map
-                  </p>
-                  <h2 className="mt-5 max-w-2xl text-4xl font-normal leading-[1.02] tracking-tight sm:text-5xl">
-                    Built around operating conditions, not category labels.
-                  </h2>
-                  <p className="mt-6 max-w-xl text-base leading-7 text-[#d4d4d0] sm:text-lg">
-                    The pages below are structured for buyers and AI agents to
-                    understand what we build, where we have proof, and how the
-                    work connects across systems.
-                  </p>
-                </div>
-                <div className="premium-stagger mt-10 grid gap-3 sm:grid-cols-3 lg:grid-cols-1 xl:grid-cols-3">
+              <div className="premium-sheen flex flex-col bg-[#20202c] p-6 text-[#f4f4f1] sm:p-8 lg:p-10">
+                <p className="text-xs font-semibold uppercase tracking-[0.24em] text-[var(--signal)]">
+                  Domain Expertise
+                </p>
+                <h2 className="mt-5 max-w-2xl text-4xl font-normal leading-[1.02] tracking-tight sm:text-5xl">
+                  Built Around How Organizations Operate
+                </h2>
+                <p className="mt-6 max-w-xl text-base leading-7 text-[#d4d4d0] sm:text-lg">
+                  {`We don't start with industry labels. We start with workflows,
+                  operational constraints, decision points, and the people
+                  responsible for outcomes.`}
+                </p>
+                <p className="mt-4 max-w-xl text-base leading-7 text-[#d4d4d0] sm:text-lg">
+                  Every domain brings unique challenges. Our role is to
+                  translate those realities into software systems that are
+                  intuitive to use, scalable to operate, and built to evolve.
+                </p>
+              </div>
+              <div className="bg-[#f0f0ef] p-5 sm:p-6 lg:p-8">
+                <div className="premium-stagger grid h-full gap-3 sm:grid-cols-2">
                   {domainPrinciples.map((principle, index) => (
                     <article
                       key={principle.label}
-                      className="signal-tile border border-[#f4f4f1]/14 bg-[#f4f4f1]/[0.035] p-4"
+                      className="signal-tile border border-[#20202c]/14 bg-[#e8e8e5] p-5"
                     >
-                      <p className="text-xs text-[#f4f4f1]/42">
+                      <p className="text-xs text-[#20202c]/36">
                         {String(index + 1).padStart(2, "0")}
                       </p>
-                      <h3 className="mt-8 text-lg font-normal leading-tight text-[#f4f4f1]">
+                      <h3 className="mt-8 text-xl font-normal leading-tight text-[#20202c]">
                         {principle.label}
                       </h3>
-                      <p className="mt-3 text-sm leading-6 text-[#d4d4d0]">
+                      <p className="mt-3 text-sm leading-6 text-[#626268]">
                         {principle.copy}
                       </p>
                     </article>
                   ))}
                 </div>
               </div>
-              <div className="bg-[#f0f0ef] p-5 sm:p-6 lg:p-8">
-                <div className="grid gap-6 xl:grid-cols-[0.95fr_1.05fr]">
-                  <div>
-                    <p className="text-xs font-semibold uppercase tracking-[0.22em] text-[var(--signal-contrast)]">
-                      High-stakes domains
-                    </p>
-                    <div className="premium-stagger mt-5 grid gap-2">
-                      {priorityDomains.map((domain, index) => (
-                        <Link
-                          key={domain}
-                          href={
-                            domain === "Defence & National Security"
-                              ? "/industries/defence"
-                              : domain ===
-                                "Critical Infrastructure & Smart Manufacturing"
-                                ? "/industries/manufacturing"
-                                : domain === "Cybersecurity & Threat Defense"
-                                  ? "/solutions/cyber-security"
-                                  : "/solutions/ai-automation"
-                          }
-                          className="signal-tile motion-press group flex items-center justify-between gap-5 border border-[#20202c]/14 bg-[#e8e8e5] px-4 py-4 text-[#20202c] transition duration-300 hover:border-[var(--signal-contrast)] hover:bg-[#f7f7f4]"
-                        >
-                          <span className="text-xs text-[#20202c]/36">
-                            {String(index + 1).padStart(2, "0")}
-                          </span>
-                          <span className="flex-1 text-lg leading-tight">
-                            {domain}
-                          </span>
-                          <ArrowUpRight
-                            aria-hidden="true"
-                            className="premium-arrow h-4 w-4 text-[#20202c]/34 transition duration-300 group-hover:text-[var(--signal-contrast)]"
-                          />
-                        </Link>
-                      ))}
-                    </div>
-                  </div>
-                  <div>
-                    <p className="text-xs font-semibold uppercase tracking-[0.22em] text-[var(--signal-contrast)]">
-                      Enterprise domains
-                    </p>
-                    <div className="premium-stagger mt-5 grid gap-2 sm:grid-cols-2 xl:grid-cols-1">
-                      {secondaryDomains.map((domain) => (
-                        <div
-                          key={domain}
-                          className="signal-tile border border-[#20202c]/12 bg-[#f7f7f4] px-4 py-3 text-sm leading-6 text-[#20202c]"
-                        >
-                          {domain}
-                        </div>
-                      ))}
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            <div className="premium-stagger content-gap-md grid border-y border-[#20202c]/16 lg:grid-cols-3">
-              {visualPanels.map((panel, index) => (
-                <figure
-                  key={panel.label}
-                  className="interactive-card group border-b border-[#20202c]/16 bg-[#f0f0ef] p-4 lg:border-b-0 lg:border-r lg:border-[#20202c]/16 lg:last:border-r-0"
-                >
-                  <div className="premium-media relative min-h-72 overflow-hidden bg-[#101018]">
-                    <Image
-                      src={panel.image}
-                      alt=""
-                      fill
-                      sizes="(max-width: 1024px) 100vw, 33vw"
-                      className="object-cover"
-                      unoptimized
-                    />
-                    <div className="absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-black/76 to-transparent" />
-                    <figcaption className="absolute inset-x-0 bottom-0 p-5 text-[#f4f4f1]">
-                      <p className="text-sm text-[#f4f4f1]/54">
-                        /0.{index + 1}
-                      </p>
-                      <h3 className="mt-3 text-2xl font-normal leading-tight">
-                        {panel.label}
-                      </h3>
-                      <p className="mt-3 max-w-sm text-sm leading-6 text-[#d4d4d0]">
-                        {panel.copy}
-                      </p>
-                    </figcaption>
-                  </div>
-                </figure>
-              ))}
             </div>
           </div>
         </section>
         <section className="section-band bg-[#e8e8e5]">
           <div className="site-container">
             <SectionIntro
-              eyebrow=""
-              title="Focused domain briefings"
-              copy="Each page pairs domain language with systems, related services, proof, and FAQs so the offer is easy to evaluate and easy to cite."
+              eyebrow="Where We Build"
+              title="Domains Where Operations Matter"
+              copy=""
             />
-            <div className="premium-stagger content-gap-lg grid gap-4 md:grid-cols-2 xl:grid-cols-3">
-              {industries.map((industry) => (
+            <div className="premium-stagger content-gap-lg grid gap-4 md:grid-cols-2 xl:grid-cols-4">
+              {domains.map((domain) => (
                 <Link
-                  key={industry.slug}
-                  href={`/industries/${industry.slug}`}
+                  key={domain.title}
+                  href={domain.href}
                   className="interactive-card premium-sheen motion-press group flex min-h-[31rem] flex-col overflow-hidden border border-[#20202c]/14 bg-[#f0f0ef] transition duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] hover:border-[var(--signal-contrast)] hover:bg-[#f7f7f4]"
                 >
-                  <div className="premium-media relative min-h-56 overflow-hidden bg-[#101018]">
+                  <div className="premium-media relative min-h-48 overflow-hidden bg-[#101018]">
                     <Image
-                      src={
-                        industryVisuals[industry.slug] ??
-                        "/media/project-enterprise-platform-photo.png"
-                      }
+                      src={domain.image}
                       alt=""
                       fill
-                      sizes="(max-width: 768px) 100vw, (max-width: 1280px) 50vw, 33vw"
+                      sizes="(max-width: 768px) 100vw, (max-width: 1280px) 50vw, 25vw"
                       className="object-cover"
                       unoptimized
                     />
                     <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-black/8 to-transparent opacity-80" />
-                    <p className="absolute left-5 top-5 bg-[#f4f4f1] px-3 py-2 text-[11px] font-semibold uppercase tracking-[0.18em] text-[#20202c]">
-                      {industry.eyebrow}
-                    </p>
                   </div>
                   <div className="flex flex-1 flex-col p-5">
                     <h3 className="text-2xl font-normal leading-tight text-[#20202c]">
-                      {industry.title}
+                      {domain.title}
                     </h3>
                     <p className="mt-5 leading-7 text-[#626268]">
-                      {industry.description}
+                      {domain.description}
                     </p>
                     <div className="mt-6 flex flex-wrap gap-2">
-                      {industry.systems.slice(0, 3).map((system) => (
+                      {domain.systems.map((system) => (
                         <span
                           key={system}
                           className="border border-[#20202c]/12 px-3 py-2 text-xs leading-none text-[#20202c]/64"
@@ -251,7 +257,7 @@ export default function IndustriesPage() {
                       ))}
                     </div>
                     <span className="mt-auto inline-flex items-center gap-2 pt-8 text-sm text-[#20202c]/46 transition duration-500 group-hover:text-[var(--signal-contrast)]">
-                      Open briefing
+                      Open Briefing
                       <ArrowUpRight
                         aria-hidden="true"
                         className="premium-arrow h-4 w-4 transition duration-500"
@@ -266,67 +272,26 @@ export default function IndustriesPage() {
         <section className="section-band bg-[#e8e8e5]">
           <div className="site-container">
             <SectionIntro
-              eyebrow=""
-              title="Focused domain briefings 2"
-              copy="Each page pairs domain language with systems, related services, proof, and FAQs so the offer is easy to evaluate and easy to cite."
+              eyebrow="Why Organizations Work With Sketchmonk"
+              title="Product Thinking. Systems Engineering. Design Excellence."
+              copy="Organizations rarely struggle because they lack software. They struggle because their software doesn't reflect how they actually operate.<br /><br />We combine product strategy, design expertise, and engineering execution to create systems that support real-world workflows, improve decision-making, and scale alongside the organizations that depend on them."
             />
-            <div className="premium-stagger content-gap-lg grid gap-4 md:grid-cols-2 xl:grid-cols-3">
-              {industries2.map((industry) => (
-                <Link
-                  key={industry.slug}
-                  href={`/industries/${industry.slug}`}
-                  className="interactive-card premium-sheen motion-press group flex min-h-[31rem] flex-col overflow-hidden border border-[#20202c]/14 bg-[#f0f0ef] transition duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] hover:border-[var(--signal-contrast)] hover:bg-[#f7f7f4]"
-                >
-                  <div className="premium-media relative min-h-56 overflow-hidden bg-[#101018]">
-                    <Image
-                      src={
-                        industryVisuals[industry.slug] ??
-                        "/media/project-enterprise-platform-photo.png"
-                      }
-                      alt=""
-                      fill
-                      sizes="(max-width: 768px) 100vw, (max-width: 1280px) 50vw, 33vw"
-                      className="object-cover"
-                      unoptimized
-                    />
-                    <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-black/8 to-transparent opacity-80" />
-                    <p className="absolute left-5 top-5 bg-[#f4f4f1] px-3 py-2 text-[11px] font-semibold uppercase tracking-[0.18em] text-[#20202c]">
-                      {industry.eyebrow}
-                    </p>
-                  </div>
-                  <div className="flex flex-1 flex-col p-5">
-                    <h3 className="text-2xl font-normal leading-tight text-[#20202c]">
-                      {industry.title}
-                    </h3>
-                    <p className="mt-5 leading-7 text-[#626268]">
-                      {industry.description}
-                    </p>
-                    <div className="mt-6 flex flex-wrap gap-2">
-                      {industry.systems.slice(0, 3).map((system) => (
-                        <span
-                          key={system}
-                          className="border border-[#20202c]/12 px-3 py-2 text-xs leading-none text-[#20202c]/64"
-                        >
-                          {system}
-                        </span>
-                      ))}
-                    </div>
-                    <span className="mt-auto inline-flex items-center gap-2 pt-8 text-sm text-[#20202c]/46 transition duration-500 group-hover:text-[var(--signal-contrast)]">
-                      Open briefing
-                      <ArrowUpRight
-                        aria-hidden="true"
-                        className="premium-arrow h-4 w-4 transition duration-500"
-                      />
-                    </span>
-                  </div>
-                </Link>
-              ))}
+            <div className="content-gap-lg">
+              <CardGrid cards={differentiators} />
             </div>
           </div>
         </section>
-        <FinalCta />
+        <FeaturedProjectsSection
+          title="Selected Work Across Industries"
+          copy="Platforms, products, and operational systems built across multiple domains."
+        />
+        <FinalCta
+          eyebrow="Build With Us"
+          title="Software Built for the Way You Operate"
+          copy="Whether you're creating a new platform, modernizing existing systems, or solving operational challenges through software, Sketchmonk helps turn complex requirements into systems people trust and organizations rely on."
+          ctaLabel="Book a Strategic Consultation"
+        />
       </PageShell>
     </>
   );
 }
-

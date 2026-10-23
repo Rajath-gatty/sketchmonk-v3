@@ -128,7 +128,7 @@ export function DomainsSection() {
 
           <Link
             key={"contact"}
-            href={"/contact"}
+            href={"/contact-us"}
             className="
             interactive-card motion-press
             group relative min-h-56 overflow-hidden 

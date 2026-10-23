@@ -199,7 +199,20 @@ export function RelatedLinks({
   );
 }
 
-export function FinalCta() {
+export function FinalCta({
+  eyebrow,
+  title = "Build with us. Deploy with us. Win with us",
+  copy = "We don't deliver projects and walk away. We build with you, inside your mission.",
+  ctaLabel = "Book a strategic consultation",
+  service,
+}: {
+  eyebrow?: string;
+  title?: string;
+  copy?: string;
+  ctaLabel?: string;
+  // Pre-selects this service in the contact form
+  service?: string;
+} = {}) {
   return (
     <section
       id="contact"
@@ -208,20 +221,28 @@ export function FinalCta() {
       <div className="site-container border-t border-[#20202c]/28 pt-7">
         <div className="premium-sheen premium-reveal mt-6 grid gap-10 bg-[#20202c] p-7 text-[#f4f4f1] sm:p-10 lg:grid-cols-[1fr_auto] lg:items-end lg:p-14">
           <div>
+            {eyebrow ? (
+              <p className="mb-6 text-xs font-semibold uppercase tracking-[0.24em] text-[var(--signal)]">
+                {eyebrow}
+              </p>
+            ) : null}
             <h2 className="max-w-4xl text-4xl font-normal leading-tight tracking-tight sm:text-6xl">
-              Build with us. Deploy with us. Win with us
+              {title}
             </h2>
             <p className="mt-6 max-w-2xl text-lg leading-8 text-[#d4d4d0]">
-              {` We don't deliver projects and walk away. We build with you, inside
-              your mission.`}
+              {copy}
             </p>
           </div>
-          <a
-            href="mailto:hello@sketchmonk.com?subject=Strategic%20consultation"
+          <Link
+            href={
+              service
+                ? `/contact-us?service=${encodeURIComponent(service)}`
+                : "/contact-us"
+            }
             className="interactive-lift motion-press border border-[#f4f4f1]/70 bg-[#f4f4f1] px-6 py-4 text-center text-sm font-semibold uppercase tracking-[0.18em] text-[#20202c] transition duration-300 hover:bg-transparent hover:text-[#f4f4f1]"
           >
-            Book a strategic consultation
-          </a>
+            {ctaLabel}
+          </Link>
         </div>
       </div>
     </section>

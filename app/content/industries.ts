@@ -21,7 +21,7 @@ export type Industry = {
   projects: string[];
   relatedSolutions: string[];
   faqs: { question: string; answer: string }[];
-  resultsBanner: ResultsBanner;
+  resultsBanner?: ResultsBanner;
 };
 
 export const industries: Industry[] = [

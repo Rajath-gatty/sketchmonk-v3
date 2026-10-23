@@ -1,4 +1,5 @@
 import Image from "next/image";
+import Link from "next/link";
 
 export function HeroSection() {
   return (
@@ -27,12 +28,12 @@ export function HeroSection() {
             Intelligence, Engineered for Consequence
           </p>
           <div className="premium-reveal premium-delay-2 flex flex-col justify-center gap-3 sm:flex-row">
-            <a
-              href="#contact"
+            <Link
+              href="/contact-us"
               className="interactive-lift motion-press border border-white bg-white px-6 py-4 text-center text-sm font-semibold uppercase tracking-[0.18em] text-black transition hover:bg-transparent hover:text-white"
             >
               Get Started
-            </a>
+            </Link>
             <a
               href="#work"
               className="interactive-lift motion-press border border-white/25 px-6 py-4 text-center text-sm font-semibold uppercase tracking-[0.18em] text-white transition hover:border-white hover:bg-white hover:text-black"

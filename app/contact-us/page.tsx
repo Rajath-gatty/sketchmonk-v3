@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { PageShell, JsonLd } from "../components/page-sections";
 import { shareImage, siteUrl } from "../content/site";
+import { isContactService } from "../components/contact-form-fields";
 import ContactFormClient from "./contact-form-client";
 
 export const metadata: Metadata = {
@@ -19,7 +20,14 @@ export const metadata: Metadata = {
   },
 };
 
-export default function ContactUsPage() {
+export default async function ContactUsPage({
+  searchParams,
+}: {
+  searchParams: Promise<{ [key: string]: string | string[] | undefined }>;
+}) {
+  const { service } = await searchParams;
+  const initialServices = isContactService(service) ? [service] : [];
+
   return (
     <PageShell>
       <JsonLd
@@ -32,7 +40,7 @@ export default function ContactUsPage() {
           description: metadata.description,
         }}
       />
-      <ContactFormClient />
+      <ContactFormClient initialServices={initialServices} />
     </PageShell>
   );
 }
