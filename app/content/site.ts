@@ -54,6 +54,7 @@ export const footerLinkGroups = [
       { label: "Solutions Overview", href: "/solutions" },
       { label: "AI Automation", href: "/solutions/ai-automation" },
       { label: "Cyber Security", href: "/solutions/cyber-security" },
+      { label: "PHP2Shell", href: "/php2shell" },
       {
         label: "Business Solutions",
         href: "/solutions/business-solutions",
@@ -187,6 +188,7 @@ export const publicRoutes = [
   "/industries/healthcare",
   "/industries/fintech",
   "/about",
+  "/php2shell",
   "/ai-content-index",
   "/llms.txt",
   "/static-content.md",
