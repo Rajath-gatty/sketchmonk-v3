@@ -6,6 +6,26 @@ export type SolutionItem = {
   eyebrow?: string;
   image?: string;
   slug?: string;
+  // Small tag chips rendered under the card description.
+  tags?: string[];
+};
+
+// Long-form case section (e.g. a recent security advisory) shown before the FAQs.
+export type SolutionAdvisory = {
+  title: string;
+  copy: string;
+  label: string;
+  headline: string;
+  meta: string;
+  summary: string;
+  lessonTitle: string;
+  lesson: string;
+  approachTitle: string;
+  approach: string[];
+  cta?: { label: string; href: string };
+  reference?: { label: string; href: string };
+  closing?: string;
+  disclaimer?: string;
 };
 
 export type SolutionModule = SolutionItem & {
@@ -22,6 +42,7 @@ export type Solution = {
   innerPageTitle?: string;
   eyebrow: string;
   description: string;
+  buildTitle?: string;
   buildDescription?: string;
   metadataTitle: string;
   metadataDescription: string;
@@ -41,9 +62,12 @@ export type Solution = {
   whyChoose: SolutionItem[];
   featuredWorkDescription?:string;
   featuredWorks: SolutionItem[];
+  // Hides the "Related Proof" carousel on the solution's detail page.
+  hideRelatedProof?: boolean;
   proofTitle?:string;
   proofSubtitle?:string;
   proof?: string[];
+  advisory?: SolutionAdvisory;
   faqs: { question: string; answer: string }[];
   // Slug strings link to /projects/{slug}; objects allow custom labels/links.
   relatedProjects: (string | { label: string; href: string })[];
@@ -546,6 +570,7 @@ export const solutions: Solution[] = [
    {
     slug: "business-solutions",
     contactService: "Business Solutions",
+    hideRelatedProof: true,
     aliases: ["enterprise-platforms"],
     sourceUrl: "https://sketchmonk.tech/services/business-solution",
     title: "Operating Systems Layer Of An Organization",
@@ -707,8 +732,181 @@ export const solutions: Solution[] = [
     relatedProjects: ["financial-management-solution", "eventus", "quickdok"],
   },
   {
+    slug: "defensive-modernization",
+    contactService: "Cybersecurity Products",
+    hideRelatedProof: true,
+    title: "Transforming Legacy Debt into Secure Architecture",
+    innerPageTitle:
+      "Defensive Modernization: Transforming Legacy Debt into Secure Architecture",
+    eyebrow: "Defensive Modernization",
+    description:
+      "We help organizations modernize aging software, reduce architectural risk, and build secure, maintainable systems.",
+    metadataTitle: "Defensive Modernization | Sketchmonk",
+    metadataDescription:
+      "Sketchmonk modernizes legacy software, remediates vulnerable dependencies and runtimes, and builds secure, maintainable architecture without disrupting operations.",
+    summary:
+      "We help organizations modernize aging software, reduce architectural risk, and build secure, maintainable systems without losing sight of the operations that depend on them.",
+    heroImage: "/media/solutions/defensive-modernization.png",
+    rationale: {
+      title: "Security Starts With the Systems You Already Run",
+      copy: "Legacy software can carry years of accumulated technical debt, unsupported dependencies, outdated frameworks, and architectural decisions that make security harder to maintain. As threats evolve, these weaknesses can become operational liabilities.<br /><br />Modernization is more than replacing old code. It means understanding the existing system, identifying exposure, strengthening its foundations, and evolving the architecture to support secure, reliable operations.<br /><br />Sketchmonk combines software engineering, security-minded architecture, and product design to help organizations move from fragile legacy systems toward maintainable, resilient software—through targeted remediation, incremental upgrades, or deeper architectural transformation.",
+    },
+    buildTitle: "Modernization Systems Built for Security and Continuity",
+    buildDescription:
+      "We help organizations assess, strengthen, and modernize software systems to reduce technical debt, address security exposure, and establish a more resilient foundation for future development.",
+    offerings: [
+      {
+        eyebrow: "Legacy Application Modernization",
+        title: "Modernize Without Losing What Works",
+        description:
+          "We assess aging applications, outdated frameworks, and tightly coupled architectures to identify risk and prioritize improvements. From targeted refactoring to platform migration, we help preserve essential business logic while improving maintainability and security.",
+        tags: ["Application Refactoring", "Legacy Platform Migration"],
+      },
+      {
+        eyebrow: "Secure Architecture & Dependency Remediation",
+        title: "Reduce Exposure at the Foundation",
+        description:
+          "We help teams identify vulnerable dependencies, unsupported components, insecure configurations, and architectural weaknesses. We prioritize remediation based on risk and build more maintainable foundations for ongoing security updates.",
+        tags: ["Dependency & Framework Modernization", "Secure Architecture Reviews"],
+      },
+      {
+        eyebrow: "Cloud & Infrastructure Modernization",
+        title: "Built for Resilience and Control",
+        description:
+          "We modernize deployment environments, application infrastructure, and software delivery workflows to improve isolation, observability, reliability, and operational control.",
+        tags: ["Infrastructure Modernization", "Secure Deployment Pipelines"],
+      },
+      {
+        eyebrow: "Security-Driven Engineering & Hardening",
+        title: "Security Embedded in the Engineering Lifecycle",
+        description:
+          "We strengthen applications through secure coding practices, access-control improvements, configuration hardening, validation, and security testing—integrating defensive measures into how software is built and maintained.",
+        tags: ["Application Hardening", "Secure Development Workflows"],
+      },
+    ],
+    principleTitle: "Modernization Without Compromising What Matters",
+    principlesDescription:
+      "Modernization must reduce risk without introducing unnecessary disruption. Every engagement is guided by the technical, security, and operational requirements of the system being transformed.",
+    priorities: [
+      {
+        title: "Security by Architecture",
+        description:
+          "We address weaknesses at the architectural level, strengthening trust boundaries, access controls, dependency management, and application security rather than relying on isolated fixes.",
+      },
+      {
+        title: "Incremental Transformation",
+        description:
+          "Not every system needs a complete rewrite. We prioritize high-impact improvements, modernize components in stages, and preserve essential business functionality wherever practical.",
+      },
+      {
+        title: "Maintainability by Design",
+        description:
+          "We build on supported technologies, clear architectural patterns, automated testing, and maintainable codebases that make future updates safer and more predictable.",
+      },
+      {
+        title: "Continuity Through Change",
+        description:
+          "Modernization should support the business, not interrupt it. We plan migrations, validation, integration, and deployment around operational dependencies and acceptable downtime.",
+      },
+    ],
+    teamWorkTitle: "Engineering for What Comes Next",
+    teamWorkDescription:
+      "Modernizing software requires more than replacing outdated technology. It requires understanding the system, its users, its risks, and the consequences of getting the transformation wrong.<br /><br />Sketchmonk brings product design, software engineering, and security-minded thinking together to help organizations make informed modernization decisions.",
+    whyChoose: [
+      {
+        title: "Product and Architecture Thinking",
+        description:
+          "We consider the complete system—from business logic and integrations to interfaces and infrastructure—before deciding what needs to change.",
+      },
+      {
+        title: "Design That Preserves Usability",
+        description:
+          "Modernization should improve the experience, not simply change the technology underneath it. Our design expertise helps preserve familiar workflows while making systems clearer and more effective.",
+      },
+      {
+        title: "Engineering With Security in Mind",
+        description:
+          "We integrate secure development practices, dependency awareness, validation, and risk-based remediation into the modernization lifecycle.",
+      },
+      {
+        title: "A Partner Beyond Migration",
+        description:
+          "We help teams build a foundation for continued improvement, with software designed to be maintained, extended, and secured as requirements evolve.",
+      },
+    ],
+    featuredWorks: [],
+    // PHP2Shell case section: only rendered on this solution's page.
+    advisory: {
+      title: "When a Security Advisory Becomes an Architecture Question",
+      copy: "Security incidents and vulnerability disclosures expose a recurring challenge: organizations can only respond effectively when they understand what their systems run, which components they depend on, and how quickly they can remediate weaknesses.",
+      label: "Recent security advisory",
+      headline: "PHP2Shell: When the Runtime Becomes the Risk",
+      meta: "October 2026 · CVE-2026-109618 and CVE-2026-109619",
+      summary:
+        "The recently disclosed PHP2Shell vulnerabilities affect PHP's runtime itself. The flaws can enable unauthenticated remote code execution on vulnerable systems, prompting security agencies to urge organizations to identify exposed installations and apply the relevant security updates.",
+      lessonTitle: "The modernization lesson",
+      lesson:
+        "Updating application code alone may not address vulnerabilities in the underlying runtime, operating environment, or dependencies. Organizations need visibility into their software estate, a reliable patching process, and a plan for migrating unsupported components.",
+      approachTitle: "How Sketchmonk approaches the challenge",
+      approach: [
+        "Identify legacy runtimes, unsupported components, and exposed dependencies.",
+        "Prioritize remediation based on exposure, severity, and operational impact.",
+        "Upgrade or replace vulnerable components and validate system behavior.",
+        "Strengthen architecture and maintenance workflows to reduce future risk.",
+      ],
+      cta: { label: "Know more", href: "/php2shell" },
+      reference: {
+        label: "Singapore Cyber Security Agency — PHP2Shell advisory",
+        href: "https://www.csa.gov.sg/alerts-and-advisories/alerts/al-2026-151/",
+      },
+      closing:
+        "This is one example of why defensive modernization matters. The broader challenge extends to outdated frameworks, vulnerable dependencies, insecure configurations, end-of-life operating systems, and architectural weaknesses that make remediation increasingly difficult.",
+      disclaimer:
+        "PHP2Shell is an example of the current threat landscape, not a claim that Sketchmonk discovered or remediated these vulnerabilities for a client.",
+    },
+    faqs: [
+      {
+        question: "What is defensive modernization?",
+        answer:
+          "Defensive modernization is the process of improving existing software architecture, dependencies, infrastructure, and development practices to reduce security exposure, technical debt, and operational risk while preserving essential business functionality.",
+      },
+      {
+        question: "Can Sketchmonk modernize legacy software without rebuilding everything?",
+        answer:
+          "Yes. Depending on the system's condition and requirements, we can recommend targeted remediation, incremental refactoring, framework upgrades, component replacement, or a broader architectural transformation. A complete rewrite is not always necessary.",
+      },
+      {
+        question: "Can you help address newly disclosed vulnerabilities such as PHP2Shell?",
+        answer:
+          "We can support technical assessments, dependency and runtime reviews, remediation planning, application upgrades, and modernization work. The immediate response depends on the affected environment and should follow the relevant vendor's security guidance. Where compromise is suspected, incident response and forensic investigation may also be required.",
+      },
+      {
+        question: "How do you modernize systems that cannot afford downtime?",
+        answer:
+          "We assess dependencies, operational constraints, and migration risks before selecting an approach. Where feasible, staged deployments, parallel environments, compatibility testing, and rollback planning can reduce disruption. The appropriate strategy depends on the architecture and service requirements.",
+      },
+      {
+        question: "Do you replace unsupported technologies?",
+        answer:
+          "Where necessary, yes. We evaluate whether an unsupported component can be safely upgraded, migrated, isolated temporarily, or replaced. The goal is to reduce risk while maintaining a practical path toward a supportable architecture.",
+      },
+      {
+        question: "How does Sketchmonk approach security during modernization?",
+        answer:
+          "We consider security throughout the process—from architecture and dependency assessment to implementation, testing, deployment, and ongoing maintenance. Specific controls and validation activities are tailored to the system's risks and requirements.",
+      },
+      {
+        question: "Can you work with our existing engineering and security teams?",
+        answer:
+          "Yes. We can collaborate with internal engineering, IT, and security teams to assess the current environment, prioritize work, modernize selected components, and establish a sustainable path for future improvements.",
+      },
+    ],
+    relatedProjects: [],
+  },
+  {
     slug: "trainning-and-learning",
     contactService: "Ed Tech",
+    hideRelatedProof: true,
     aliases: ["training-and-learning"],
     sourceUrl: "https://sketchmonk.tech/services/trainning-and-learning",
     title: "Systems That Turn Knowledge Into Capability",
@@ -872,6 +1070,7 @@ export const solutions: Solution[] = [
   {
     slug: "healthcare-and-wellness",
     contactService: "Health Tech",
+    hideRelatedProof: true,
     aliases: ["healthcare", "wellness"],
     sourceUrl: "https://sketchmonk.tech/services/healthcare-and-wellness",
     title: "Systems for Health, Performance, and Well-Being",
@@ -1044,6 +1243,7 @@ export const solutions: Solution[] = [
   {
     slug: "business-solutions",
     contactService: "Ecommerce Solution",
+    hideRelatedProof: true,
     aliases: ["enterprise-platforms"],
     sourceUrl: "https://sketchmonk.tech/services/business-solution",
     title: "Technology That Powers Modern Commerce",

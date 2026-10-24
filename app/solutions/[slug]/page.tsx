@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Image from "next/image";
+import Link from "next/link";
 import { notFound } from "next/navigation";
 import { FeaturedWorkCarousel } from "../../components/featured-work-carousel";
 import {
@@ -138,7 +139,7 @@ export default async function SolutionPage({ params }: Props) {
           <div className="site-container">
             <SectionIntro
               eyebrow=""
-              title={"What We Build"}
+              title={solution?.buildTitle ?? "What We Build"}
               copy={solution?.buildDescription ?? solution.description}
             />
             {serviceModules.length ? (
@@ -215,7 +216,7 @@ export default async function SolutionPage({ params }: Props) {
             </div>
           </div>
         </section>
-        <section className="bg-[#e8e8e5] py-24">
+        {!solution.hideRelatedProof && <section className="bg-[#e8e8e5] py-24">
           <div className="site-container">
             <SectionIntro
               eyebrow=""
@@ -224,7 +225,7 @@ export default async function SolutionPage({ params }: Props) {
             />
           </div>
           <FeaturedWorkCarousel slides={solution.featuredWorks} />
-        </section>
+        </section>}
         {solution.proof && solution.proof.length > 0 && <section className="bg-[#e8e8e5] py-24">
           <div className="site-container grid gap-12 border-t border-[#20202c]/28 pt-7 lg:grid-cols-[0.75fr_1.25fr]">
             <SectionIntro
@@ -249,19 +250,107 @@ export default async function SolutionPage({ params }: Props) {
             </div>
           </div>
         </section>}
+        {solution.advisory && (
+          <section className="bg-[#e8e8e5] py-24">
+            <div className="site-container">
+              <SectionIntro
+                eyebrow=""
+                title={solution.advisory.title}
+                copy={solution.advisory.copy}
+              />
+              <div className="premium-stagger mt-12 grid border-y border-[#20202c]/16 lg:grid-cols-2">
+                <article className="signal-tile border-b border-[#20202c]/16 bg-[#f0f0ef] p-6 sm:p-8 lg:border-b-0 lg:border-r">
+                  <p className="text-xs font-semibold uppercase tracking-[0.22em] text-[var(--signal-contrast)]">
+                    {solution.advisory.label}
+                  </p>
+                  <h3 className="mt-10 text-2xl font-normal leading-tight text-[#20202c] sm:text-3xl">
+                    {solution.advisory.headline}
+                  </h3>
+                  <p className="mt-4 text-sm text-[#626268]">
+                    {solution.advisory.meta}
+                  </p>
+                  <p className="mt-6 leading-7 text-[#626268]">
+                    {solution.advisory.summary}
+                  </p>
+                  {solution.advisory.cta && (
+                    <Link
+                      href={solution.advisory.cta.href}
+                      className="interactive-lift motion-press mt-8 inline-block border border-[#20202c] bg-[#20202c] px-6 py-4 text-center text-sm font-semibold uppercase tracking-[0.18em] text-[#f4f4f1] transition duration-300 hover:bg-transparent hover:text-[#20202c]"
+                    >
+                      {solution.advisory.cta.label}
+                    </Link>
+                  )}
+                  {solution.advisory.reference && (
+                    <p className="mt-8 text-sm text-[#626268]">
+                      Reference:{" "}
+                      <a
+                        href={solution.advisory.reference.href}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="text-[var(--signal-contrast)] underline underline-offset-4 hover:no-underline"
+                      >
+                        {solution.advisory.reference.label}
+                        <span className="sr-only"> (opens in a new tab)</span>
+                      </a>
+                    </p>
+                  )}
+                </article>
+                <div className="grid">
+                  <article className="signal-tile border-b border-[#20202c]/16 bg-[#f0f0ef] p-6 sm:p-8">
+                    <h3 className="text-lg font-normal text-[#20202c]">
+                      {solution.advisory.lessonTitle}
+                    </h3>
+                    <p className="mt-4 leading-7 text-[#626268]">
+                      {solution.advisory.lesson}
+                    </p>
+                  </article>
+                  <article className="signal-tile bg-[#f0f0ef] p-6 sm:p-8">
+                    <h3 className="text-lg font-normal text-[#20202c]">
+                      {solution.advisory.approachTitle}
+                    </h3>
+                    <ul className="mt-4 space-y-3 leading-7 text-[#626268]">
+                      {solution.advisory.approach.map((step) => (
+                        <li key={step} className="flex gap-3">
+                          <span
+                            aria-hidden="true"
+                            className="mt-[0.7rem] h-1.5 w-1.5 shrink-0 bg-[var(--signal-contrast)]"
+                          />
+                          <span>{step}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </article>
+                </div>
+              </div>
+              {solution.advisory.closing && (
+                <p className="mt-10 max-w-3xl text-lg leading-8 text-[#55555b]">
+                  {solution.advisory.closing}
+                </p>
+              )}
+              {solution.advisory.disclaimer && (
+                <p className="mt-6 max-w-3xl text-sm leading-6 text-[#626268]">
+                  <span className="font-semibold text-[#20202c]">Important:</span>{" "}
+                  {solution.advisory.disclaimer}
+                </p>
+              )}
+            </div>
+          </section>
+        )}
         <section className="bg-[#e8e8e5] pb-24">
           <div className="site-container">
             <FaqBlock faqs={solution.faqs} />
           </div>
         </section>
-        <RelatedLinks
-          title="Related projects"
-          links={solution.relatedProjects.map((project) =>
-            typeof project === "string"
-              ? { label: project, href: `/projects/${project}` }
-              : project,
-          )}
-        />
+        {solution.relatedProjects.length > 0 && (
+          <RelatedLinks
+            title="Related projects"
+            links={solution.relatedProjects.map((project) =>
+              typeof project === "string"
+                ? { label: project, href: `/projects/${project}` }
+                : project,
+            )}
+          />
+        )}
         {/* <section className="site-container">
           <SectionIntro
             eyebrow=""

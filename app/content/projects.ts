@@ -35,7 +35,12 @@ export const projects: Project[] = [
       "Secure interfaces",
       "Operational dashboards",
     ],
-    relatedSolutions: ["cyber-security"],
+    relatedSolutions: [
+      "cyber-security",
+      { label: "AI Automation", href: "/solutions/ai-automation" },
+      { label: "Operational Software", href: "/solutions/business-solutions" },
+      { label: "SaaS", href: "/solutions/saas-products" },
+    ],
     heroImage: "/media/projects/drdo.png",
     featured: true,
   },

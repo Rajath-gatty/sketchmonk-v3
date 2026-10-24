@@ -723,3 +723,155 @@ details[open] .theme-panel {
     @apply font-sans;
   }
 }
+
+/* Blog article body (Strapi rich text) */
+.blog-prose {
+  color: #44444c;
+  font-size: 1.0625rem;
+  line-height: 1.85;
+  overflow-wrap: anywhere;
+}
+
+.blog-prose > .blog-section + .blog-section {
+  margin-top: 3.5rem;
+}
+
+.blog-prose :where(h2, h3, h4, h5, h6) {
+  color: #20202c;
+  font-weight: 400;
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+  margin-top: 2.5rem;
+}
+
+.blog-prose :where(h2) {
+  font-size: clamp(1.75rem, 3vw, 2.4rem);
+}
+
+.blog-prose :where(h3) {
+  font-size: clamp(1.4rem, 2.2vw, 1.75rem);
+}
+
+.blog-prose :where(h4, h5, h6) {
+  font-size: 1.25rem;
+}
+
+.blog-prose :where(h2, h3, h4, h5, h6) + * {
+  margin-top: 1rem;
+}
+
+.blog-prose > :first-child,
+.blog-prose > .blog-section:first-child > :first-child {
+  margin-top: 0;
+}
+
+.blog-prose :where(p, ul, ol, blockquote, pre, table, figure) {
+  margin-top: 1.25rem;
+}
+
+.blog-prose :where(strong, b) {
+  color: #20202c;
+  font-weight: 600;
+}
+
+.blog-prose :where(a) {
+  color: var(--signal-contrast);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+  transition: color 220ms var(--ease-out-quart);
+}
+
+.blog-prose :where(a):hover {
+  color: #20202c;
+}
+
+.blog-prose :where(ul, ol) {
+  padding-left: 1.4rem;
+}
+
+.blog-prose :where(ul) {
+  list-style: disc;
+}
+
+.blog-prose :where(ol) {
+  list-style: decimal;
+}
+
+.blog-prose :where(li) {
+  margin-top: 0.5rem;
+  padding-left: 0.25rem;
+}
+
+.blog-prose :where(li)::marker {
+  color: var(--signal-contrast);
+}
+
+.blog-prose :where(blockquote) {
+  border-left: 2px solid var(--signal-contrast);
+  color: #20202c;
+  font-size: 1.25rem;
+  line-height: 1.6;
+  padding: 0.25rem 0 0.25rem 1.5rem;
+}
+
+.blog-prose :where(img) {
+  width: 100%;
+  height: auto;
+}
+
+/* Inline images from rich text (figures handle their own spacing) */
+.blog-prose :where(img:not(figure img)) {
+  margin-block: 1.75rem;
+}
+
+.blog-prose :where(figure) {
+  margin-block: 2rem;
+}
+
+.blog-prose :where(code) {
+  background: #f0f0ef;
+  border: 1px solid rgba(32, 32, 44, 0.12);
+  font-family: var(--font-geist-mono), monospace;
+  font-size: 0.9em;
+  padding: 0.1em 0.35em;
+}
+
+.blog-prose :where(pre) {
+  background: #20202c;
+  color: #f4f4f1;
+  overflow-x: auto;
+  padding: 1.25rem;
+}
+
+.blog-prose :where(pre code) {
+  background: transparent;
+  border: 0;
+  color: inherit;
+  padding: 0;
+}
+
+.blog-prose :where(table) {
+  border-collapse: collapse;
+  display: block;
+  overflow-x: auto;
+  width: 100%;
+}
+
+.blog-prose :where(th, td) {
+  border: 1px solid rgba(32, 32, 44, 0.16);
+  padding: 0.6rem 0.8rem;
+  text-align: left;
+}
+
+.blog-prose :where(th) {
+  background: #f0f0ef;
+  color: #20202c;
+  font-weight: 600;
+}
+
+.blog-prose :where(hr) {
+  border: 0;
+  border-top: 1px solid rgba(32, 32, 44, 0.16);
+  margin-block: 2.5rem;
+}

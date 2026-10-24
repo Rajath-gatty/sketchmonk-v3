@@ -45,7 +45,7 @@ export const footerLinkGroups = [
     links: [
       { label: "Home", href: "/" },
       { label: "About", href: "/about" },
-      { label: "Blogs", href: "https://sketchmonk.com/blogs" },
+      { label: "Blogs", href: "/blogs" },
       { label: "Contact Us", href: "/contact-us" },
       { label: "AI Content Index", href: "/ai-content-index" },
     ],
@@ -62,6 +62,10 @@ export const footerLinkGroups = [
         href: "/solutions/business-solutions",
       },
       { label: "SaaS Products", href: "/solutions/saas-products" },
+      {
+        label: "Defensive Modernization",
+        href: "/solutions/defensive-modernization",
+      },
     ],
   },
   {
@@ -180,6 +184,7 @@ export const publicRoutes = [
   "/solutions/cyber-security",
   "/solutions/business-solutions",
   "/solutions/saas-products",
+  "/solutions/defensive-modernization",
   "/solutions/ed-tech",
   "/solutions/health-tech",
   "/solutions/ecommerce-solutions",
@@ -203,6 +208,7 @@ export const publicRoutes = [
   "/industries/healthcare",
   "/industries/fintech",
   "/about",
+  "/blogs",
   "/php2shell",
   "/ai-content-index",
   "/llms.txt",

@@ -6,6 +6,7 @@ type Card = {
   title: string;
   description: string;
   href?: string;
+  tags?: string[];
 };
 
 export function PageShell({ children }: { children: React.ReactNode }) {
@@ -83,6 +84,18 @@ export function CardGrid({ cards }: { cards: Card[] }) {
               {card.title}
             </h3>
             <p className="mt-5 leading-7 text-[#626268]">{card.description}</p>
+            {card.tags?.length ? (
+              <div className="mt-6 flex flex-wrap gap-2">
+                {card.tags.map((tag) => (
+                  <span
+                    key={tag}
+                    className="border border-[#20202c]/12 px-3 py-2 text-xs leading-none text-[#20202c]/64"
+                  >
+                    {tag}
+                  </span>
+                ))}
+              </div>
+            ) : null}
             {card.href ? (
               <span className="premium-arrow mt-8 inline-block text-sm text-[#20202c]/38 transition duration-500 group-hover:text-[var(--signal-contrast)]">
                 -&gt;
