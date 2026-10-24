@@ -102,9 +102,9 @@ export function DomainsSection() {
                 className="absolute inset-0 object-cover opacity-0 scale-105 transition duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-100 group-hover:opacity-100 group-focus-visible:scale-100 group-focus-visible:opacity-100"
                 unoptimized
               />
-              <div className="absolute inset-0 bg-[#f0f0ef] transition duration-500 group-hover:bg-black/60 group-focus-visible:bg-black/60" />
+              <div className="absolute inset-0 bg-[#f0f0ef] transition duration-500 group-hover:bg-black/30 group-focus-visible:bg-black/30" />
               <div className="absolute inset-0 opacity-0 transition duration-500 group-hover:opacity-100 group-focus-visible:opacity-100">
-                <div className="absolute inset-0 bg-gradient-to-t from-black/88 via-black/38 to-black/16" />
+                <div className="absolute inset-0 bg-gradient-to-t from-black/65 via-black/15 to-black/5" />
               </div>
 
               <div className="relative z-10 min-h-48">

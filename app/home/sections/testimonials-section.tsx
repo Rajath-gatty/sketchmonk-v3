@@ -35,7 +35,7 @@ export function TestimonialsSection() {
               />
               <div>
                 <p className="text-xs font-semibold uppercase tracking-[0.22em] text-[var(--signal-contrast)]">
-                  {testimonial.label}
+                  {"label" in testimonial ? testimonial.label : null}
                 </p>
                 <blockquote className="mt-10 max-w-xl text-2xl font-normal leading-tight text-[#20202c]">
                   &ldquo;{testimonial.quote}&rdquo;

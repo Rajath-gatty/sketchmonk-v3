@@ -67,7 +67,7 @@ const domains = [
       "Industrial Intelligence Systems",
     ],
     href: "/industries/manufacturing",
-    image: "/media/project-robotics-telemetry-photo.png",
+    image: "/media/industries/manufacturing.png",
   },
   {
     title: "Enterprise Software & SaaS",

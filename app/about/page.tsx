@@ -306,7 +306,7 @@ export default function AboutPage() {
                   summary: "A look inside how we move from problem understanding to shipped product, and why our process prioritises early field feedback.",
                 },
                 {
-                  image: "/media/projects/dex.png",
+                  image: "/media/projects/dex.webp",
                   tag: "Architecture",
                   title: "Designing Scalable Telemetry Pipelines for Field Robotics",
                   summary: "How we architected a real-time data pipeline that handles millions of sensor events per second without dropping a frame.",

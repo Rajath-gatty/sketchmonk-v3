@@ -7,7 +7,8 @@ export type Project = {
   challenge: string;
   contribution: string[];
   capabilities: string[];
-  relatedSolutions: string[];
+  // Slug strings link to /solutions/{slug}; objects allow custom labels/links.
+  relatedSolutions: (string | { label: string; href: string })[];
   heroImage: string;
   liveTitle?: string;
   featured: boolean;
@@ -129,7 +130,12 @@ export const projects: Project[] = [
       "Secure interfaces",
       "Operational dashboards",
     ],
-    relatedSolutions: ["cyber-security"],
+    relatedSolutions: [
+      "cyber-security",
+      { label: "AI Automation", href: "/solutions/ai-automation" },
+      { label: "Operational Software", href: "/solutions/business-solutions" },
+      { label: "SaaS", href: "/solutions/saas-products" },
+    ],
     heroImage: "/media/projects/drdo2.jpg",
     featured: true,
   },
@@ -161,8 +167,8 @@ export const projects: Project[] = [
 
 export const supportingProjects = [
     {
-      client: "Lear corporation x dechen",
-      title: "Lear corporation x dechen",
+      client: "Dechen x Lear corporation",
+      title: "Dechen x Lear corporation",
       sector: "Manufacturing",
       description:
         "Co-created inventory app for Lear. Zebra and RFID powered. Saved millions",
@@ -301,11 +307,11 @@ export const projectVisuals: Record<string, string> = Object.fromEntries(
 
 export const supportingProjectVisuals: Record<string, string> = {
   "Threat X": "/media/projects/threatx.jpg",
-  "Lear corporation x dechen": "/media/products/lear.jpeg",
+  "Dechen x Lear corporation": "/media/products/lear.jpeg",
   "Anscer Robotics": "/media/projects/anscer-robotics.jpg",
-  "Panda Terminal": "/media/project-fintech-console-photo.png",
-  "Ezkart": "/media/project-fintech-console-photo.png",
-  "DEX": "/media/project-fintech-console-photo.png",
+  "Panda Terminal": "/media/projects/panda-terminal.webp",
+  "Ezkart": "/media/projects/ezkart.webp",
+  "DEX": "/media/projects/dex.webp",
   "Cultsport": "/media/projects/cultsport.jpg",
   "Financial Management Solution": "/media/project-fintech-console-photo.png",
   "Analyzers": "/media/products/analyze.jpeg",

@@ -6,7 +6,10 @@ import { cn } from "@/lib/utils";
 import { sendContactEnquiry } from "@/app/contact-us/actions";
 import {
   COUNTRY_CODES,
+  COUNTRY_OPTIONS,
+  DEFAULT_COUNTRY,
   MAX_LENGTHS,
+  PINNED_COUNTRY_OPTIONS,
   SERVICES,
   validateContactForm,
   type ContactFormErrors,
@@ -21,7 +24,7 @@ export default function ContactForm({
   // Form states
   const [selectedServices, setSelectedServices] = useState<string[]>(initialServices);
   const [fullName, setFullName] = useState("");
-  const [country, setCountry] = useState<CountryKey>("UAE");
+  const [country, setCountry] = useState<CountryKey>(DEFAULT_COUNTRY);
   const [phone, setPhone] = useState("");
   const [email, setEmail] = useState("");
   const [companyName, setCompanyName] = useState("");
@@ -105,7 +108,7 @@ export default function ContactForm({
   const resetForm = () => {
     setSelectedServices(initialServices);
     setFullName("");
-    setCountry("UAE");
+    setCountry(DEFAULT_COUNTRY);
     setPhone("");
     setEmail("");
     setCompanyName("");
@@ -255,21 +258,42 @@ export default function ContactForm({
                     : "border-[#20202c]/16 dark:border-zinc-800 focus-within:ring-[var(--signal-contrast)]/20 focus-within:border-[var(--signal-contrast)]"
                 )}
               >
-                {/* Custom dropdown */}
-                <div className="relative flex items-center pl-3">
-                  <span className="text-sm select-none pr-1">
+                {/* Country code: compact "flag +code" label with the native select
+                    stretched invisibly over it, so the list shows full country names. */}
+                <div className="relative flex shrink-0 items-center gap-1 border-r border-[#20202c]/10 pl-3 pr-6 dark:border-zinc-800">
+                  <span aria-hidden="true" className="select-none text-sm">
                     {COUNTRY_CODES[country].flag}
                   </span>
+                  <span aria-hidden="true" className="select-none text-xs font-medium tabular-nums text-[#20202c] dark:text-[#f4f4f1]">
+                    {COUNTRY_CODES[country].code}
+                  </span>
                   <select
-                    aria-label="Country code"
+                    aria-label={`Country code, ${COUNTRY_CODES[country].name} ${COUNTRY_CODES[country].code}`}
+                    autoComplete="tel-country-code"
                     value={country}
-                    onChange={(e) => setCountry(e.target.value as CountryKey)}
-                    className="bg-transparent pr-5 text-xs font-medium text-[#20202c] dark:text-[#f4f4f1] border-none focus:outline-none cursor-pointer appearance-none"
+                    onChange={(e) => {
+                      setCountry(e.target.value as CountryKey);
+                      clearError("phone");
+                    }}
+                    className="absolute inset-0 h-full w-full cursor-pointer appearance-none opacity-0"
                   >
-                    <option value="UAE">UAE (+971)</option>
-                    <option value="IN">IN (+91)</option>
+                    {PINNED_COUNTRY_OPTIONS.map((option) => (
+                      <option key={`pinned-${option.iso}`} value={option.iso}>
+                        {option.flag} {option.name} ({option.code})
+                      </option>
+                    ))}
+                    <option disabled value="">
+                      ──────────
+                    </option>
+                    {COUNTRY_OPTIONS.filter(
+                      (option) => !PINNED_COUNTRY_OPTIONS.includes(option),
+                    ).map((option) => (
+                      <option key={option.iso} value={option.iso}>
+                        {option.flag} {option.name} ({option.code})
+                      </option>
+                    ))}
                   </select>
-                  <span className="pointer-events-none absolute right-1.5 top-[50%] -translate-y-[50%] text-[8px] text-[#626268]">
+                  <span aria-hidden="true" className="pointer-events-none absolute right-2 top-[50%] -translate-y-[50%] text-[8px] text-[#626268]">
                     ▼
                   </span>
                 </div>

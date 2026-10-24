@@ -19,7 +19,8 @@ export type Industry = {
   systems: string[];
   numbers?: NumberStat[];
   projects: string[];
-  relatedSolutions: string[];
+  // Slug strings link to /solutions/{slug}; objects allow custom labels/links (e.g. projects).
+  relatedSolutions: (string | { label: string; href: string })[];
   faqs: { question: string; answer: string }[];
   resultsBanner?: ResultsBanner;
 };
@@ -52,7 +53,11 @@ export const industries: Industry[] = [
       backgroundColor: "#8b7d6b",
     },
     projects: ["DRDO", "ANSCER Robotics"],
-    relatedSolutions: ["cyber-security"],
+    relatedSolutions: [
+      "cyber-security",
+      { label: "DRDO", href: "/projects/drdo" },
+      { label: "Operational Software", href: "/solutions/business-solutions" },
+    ],
     faqs: [
       {
         question: "Does Sketchmonk work in defence technology?",

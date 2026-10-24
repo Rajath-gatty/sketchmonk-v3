@@ -45,7 +45,8 @@ export type Solution = {
   proofSubtitle?:string;
   proof?: string[];
   faqs: { question: string; answer: string }[];
-  relatedProjects: string[];
+  // Slug strings link to /projects/{slug}; objects allow custom labels/links.
+  relatedProjects: (string | { label: string; href: string })[];
 };
 
 export const solutions: Solution[] = [
@@ -180,7 +181,7 @@ export const solutions: Solution[] = [
         title: "EzKart",
         description:
           "Commerce platform for small retailers",
-        image: '/media/projects/fortai.jpg'
+        image: '/media/projects/ezkart.webp'
       },
     ],
     // proof: ["Eventus", "IOPEX Technologies", "Greatone", "Superfone"],
@@ -371,7 +372,12 @@ export const solutions: Solution[] = [
           "We combine cybersecurity domain understanding, product thinking, user experience design, and engineering execution. The result is software that is not only secure and scalable, but also usable by the teams who depend on it every day.",
       },
     ],
-    relatedProjects: ["security-orchestrations-tool", "pocketbits", "eventus"],
+    relatedProjects: [
+      "security-orchestrations-tool",
+      "pocketbits",
+      "eventus",
+      { label: "SaaS", href: "/solutions/saas-products" },
+    ],
   },
   {
     slug: "saas-products",
@@ -715,7 +721,7 @@ export const solutions: Solution[] = [
       "Sketchmonk builds tailored business solutions, enterprise platforms, SaaS workflows, admin systems, dashboards, portals, and integrations.",
     summary:
       "Sketchmonk designs and engineers operational platforms that connect people, processes, and data into systems organizations can scale and rely on.",
-    heroImage: "/media/services/business-solutions/business-chart.png",
+    heroImage: "/media/solutions/training-and-learning.webp",
     rationale: {
       title: "Why Modern Learning Requires Better Systems",
       copy: "Learning today extends far beyond classrooms and course libraries. Organizations need systems that support training, knowledge transfer, assessment, engagement, and operational readiness across diverse environments. </br></br> We build learning and training platforms that connect content, simulation, collaboration, analytics, and administration into unified experiences. Whether supporting students, employees, operators, or specialized training programs, our systems are designed to improve outcomes while remaining intuitive to use and easy to manage.",
@@ -878,7 +884,7 @@ export const solutions: Solution[] = [
       "Sketchmonk designs and engineers healthcare, wellness, and performance platforms that improve experiences, support training, and help organizations deliver better outcomes through technology.",
     summary:
       "Sketchmonk designs and engineers operational platforms that connect people, processes, and data into systems organizations can scale and rely on.",
-    heroImage: "/media/services/business-solutions/business-chart.png",
+    heroImage: "/media/solutions/healthcare.webp",
     rationale: {
       title: "Why Health & Wellness Systems Need Better Design",
       copy: "Healthcare and wellness organizations operate at the intersection of people, processes, and outcomes. Whether supporting patients, practitioners, trainers, or athletes, the systems behind these experiences must be intuitive, reliable, and easy to adopt. </br></br> We build platforms that simplify complex journeys, improve engagement, support training, and create meaningful interactions between organizations and the people they serve. From healthcare experiences to wellness ecosystems and performance-focused solutions, our products are designed around real-world usage.",
@@ -1050,7 +1056,7 @@ export const solutions: Solution[] = [
       "We build commerce platforms, retail ecosystems, operational tools, and AI-enabled systems that connect inventory, fulfillment, logistics, customer experiences, and business operations.",
     summary:
       "Sketchmonk designs and engineers commerce platforms, marketplace ecosystems, supply chain solutions, and AI-powered operational systems that help organizations manage products, orders, logistics, and customer experiences at scale.",
-    heroImage: "/media/services/business-solutions/business-chart.png",
+    heroImage: "/media/solutions/commerce-system.webp",
     rationale: {
       title: "Why Modern Commerce Needs Better Systems",
       copy: "Commerce today extends far beyond online storefronts. Organizations must coordinate inventory, suppliers, fulfillment, logistics, customer journeys, and operational decisions across multiple channels and markets. </br></br> We build commerce systems that connect these moving parts into a unified platform. From customer-facing experiences to operational infrastructure, our products improve visibility, reduce friction, and help businesses scale efficiently.",

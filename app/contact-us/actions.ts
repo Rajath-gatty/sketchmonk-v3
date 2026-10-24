@@ -2,7 +2,7 @@
 
 import { isRateLimited, sendEnquiryMail } from "../components/enquiry-mail";
 import {
-  COUNTRY_CODES,
+  formatPhone,
   type ContactFormErrors,
   type ContactFormValues,
   validateContactForm,
@@ -56,7 +56,7 @@ export async function sendContactEnquiry(
     };
   }
 
-  const phone = `${COUNTRY_CODES[values.country].code} ${values.phone}`;
+  const phone = formatPhone(values.phone, values.country);
   const rows: [string, string][] = [
     ["Name", values.fullName],
     ["Email", values.email],

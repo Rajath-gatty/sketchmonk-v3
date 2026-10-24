@@ -256,10 +256,11 @@ export default async function SolutionPage({ params }: Props) {
         </section>
         <RelatedLinks
           title="Related projects"
-          links={solution.relatedProjects.map((project) => ({
-            label: project,
-            href: `/projects/${project}`,
-          }))}
+          links={solution.relatedProjects.map((project) =>
+            typeof project === "string"
+              ? { label: project, href: `/projects/${project}` }
+              : project,
+          )}
         />
         {/* <section className="site-container">
           <SectionIntro

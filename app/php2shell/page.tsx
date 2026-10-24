@@ -62,17 +62,17 @@ const risks = [
 const phases = [
   {
     number: "One",
-    icon: ShieldCheck,
-    title: "PHP2Shell Threat Intelligence & Isolation",
-    action:
-      "We deploy rapid web application firewall (WAF) rule sets and microservice proxy shields to immediately block unauthenticated exploit payloads at your network boundary.",
-  },
-  {
-    number: "Two",
     icon: ScanSearch,
     title: "Website Risk Assessment",
     action:
       "A version number alone cannot tell us whether your website is vulnerable. We safely assess your website's configuration and identify exposed systems and potential entry points.",
+  },
+  {
+    number: "Two",
+    icon: ShieldCheck,
+    title: "PHP2Shell Threat Intelligence & Isolation",
+    action:
+      "We deploy rapid web application firewall (WAF) rule sets and microservice proxy shields to immediately block unauthenticated exploit payloads at your network boundary.",
   },
   {
     number: "Three",
@@ -142,7 +142,7 @@ export default function Php2ShellPage() {
       {/* Hero: pulled up under the floating nav so the image runs full-bleed */}
       <section className="relative isolate -mt-24 flex min-h-[100svh] items-end overflow-hidden bg-[#0b0b0d] pb-20 pt-40 text-white sm:pb-24">
         <Image
-          src="/php2shell.png"
+          src="/media/php2shell-new.png"
           alt=""
           fill
           priority

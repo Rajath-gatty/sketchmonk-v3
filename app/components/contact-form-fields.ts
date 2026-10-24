@@ -1,6 +1,14 @@
 // Shared by the contact form (client) and its server action, so both
 // validate submissions with the same rules.
 
+import {
+  getCountryCallingCode,
+  isPossiblePhoneNumber,
+  parsePhoneNumberFromString,
+  type CountryCode,
+} from "libphonenumber-js";
+import { COUNTRY_NAMES } from "./country-names";
+
 export const SERVICES = [
   "AI and Automation",
   "Cybersecurity Products",
@@ -19,12 +27,55 @@ export function isContactService(value: unknown): value is ContactService {
   return typeof value === "string" && (SERVICES as readonly string[]).includes(value);
 }
 
-export type CountryKey = "UAE" | "IN";
+export type CountryKey = CountryCode;
 
-export const COUNTRY_CODES: Record<CountryKey, { name: string; code: string; flag: string }> = {
-  UAE: { name: "UAE", code: "+971", flag: "🇦🇪" },
-  IN: { name: "India", code: "+91", flag: "🇮🇳" },
+export const DEFAULT_COUNTRY: CountryKey = "AE";
+
+// Shown at the top of the dropdown, above the full alphabetical list.
+const PINNED_COUNTRIES: CountryKey[] = ["AE", "IN"];
+
+export type CountryOption = {
+  iso: CountryKey;
+  name: string;
+  code: string;
+  flag: string;
 };
+
+// Builds the emoji flag from the two regional-indicator letters of the ISO code.
+function flagFor(iso: string) {
+  return String.fromCodePoint(
+    ...[...iso.toUpperCase()].map((char) => 0x1f1e6 + char.charCodeAt(0) - 65),
+  );
+}
+
+const toOption = ([iso, name]: readonly [CountryKey, string]): CountryOption => ({
+  iso,
+  name,
+  code: `+${getCountryCallingCode(iso)}`,
+  flag: flagFor(iso),
+});
+
+export const COUNTRY_OPTIONS: CountryOption[] = COUNTRY_NAMES.map(toOption);
+
+export const PINNED_COUNTRY_OPTIONS: CountryOption[] = PINNED_COUNTRIES.map(
+  (iso) => COUNTRY_OPTIONS.find((option) => option.iso === iso)!,
+);
+
+export const COUNTRY_CODES = Object.fromEntries(
+  COUNTRY_OPTIONS.map((option) => [option.iso, option]),
+) as Record<CountryKey, CountryOption>;
+
+export function isCountryKey(value: unknown): value is CountryKey {
+  return typeof value === "string" && value in COUNTRY_CODES;
+}
+
+/** International format for the enquiry email, e.g. "+971 58 546 5206". */
+export function formatPhone(phone: string, country: CountryKey) {
+  return (
+    parsePhoneNumberFromString(phone, country)?.formatInternational() ??
+    `${COUNTRY_CODES[country].code} ${phone}`
+  );
+}
 
 export type ContactFormValues = {
   services: string[];
@@ -63,12 +114,15 @@ export function validateContactForm(values: ContactFormValues): ContactFormError
     errors.fullName = "Full Name is too long";
   }
 
-  if (!(values.country in COUNTRY_CODES)) {
+  if (!isCountryKey(values.country)) {
     errors.phone = "Please select a valid country code";
   } else if (!values.phone.trim()) {
     errors.phone = "Phone Number is required";
-  } else if (!/^\d{7,14}$/.test(values.phone.replace(/\s+/g, ""))) {
-    errors.phone = "Please enter a valid phone number (7-14 digits)";
+  } else if (
+    !/^\+?[\d\s()-]+$/.test(values.phone.trim()) ||
+    !isPossiblePhoneNumber(values.phone, values.country)
+  ) {
+    errors.phone = `Please enter a valid ${COUNTRY_CODES[values.country].name} phone number`;
   }
 
   if (!values.email.trim()) {

@@ -137,10 +137,11 @@ export default async function IndustryPage({ params }: Props) {
         </section>
         <RelatedLinks
           title="Related solutions"
-          links={industry.relatedSolutions.map((solution) => ({
-            label: solution,
-            href: `/solutions/${solution}`,
-          }))}
+          links={industry.relatedSolutions.map((solution) =>
+            typeof solution === "string"
+              ? { label: solution, href: `/solutions/${solution}` }
+              : solution,
+          )}
         />
         {industry.resultsBanner ? (
           <section

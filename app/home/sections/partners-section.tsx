@@ -1,38 +1,85 @@
 "use client";
 
 import { animated, useSpring } from "@react-spring/web";
-import { useState, useSyncExternalStore } from "react";
+import {
+  useEffect,
+  useRef,
+  useState,
+  useSyncExternalStore,
+} from "react";
 import { testimonials } from "../content";
 
 const partnerQuotes = [
-  {
-    name: "Kaushik B, Scientist DRDO- DYSL",
-    quote:
-      "High-stakes product engineering with public details kept intentionally focused and careful.",
-    person: "Defence-sector work",
-  },
+
   ...testimonials.map((testimonial) => ({
     name: testimonial.role,
     quote: testimonial.quote,
     person: testimonial.person,
   })),
-
-  {
-    name: "Eventus",
-    quote:
-      "Enterprise product delivery across scalable workflows and production-ready product systems.",
-    person: "Enterprise platform",
-  },
 ] as const;
 
-const partnerSlideStepRem = 19.75;
+type TrackMetrics = {
+  /** Distance in px between the start of two consecutive cards. */
+  step: number;
+  /** How far (px) the track must move for the last card to be fully visible. */
+  overflow: number;
+};
 
 export function PartnersSection() {
   const [activeIndex, setActiveIndex] = useState(0);
+  const [metrics, setMetrics] = useState<TrackMetrics | null>(null);
+  const viewportRef = useRef<HTMLDivElement>(null);
+  const trackRef = useRef<HTMLDivElement>(null);
   const reducedMotion = usePrefersReducedMotion();
-  const maxIndex = partnerQuotes.length - 1;
+
+  // Measure how many scroll positions are actually needed so the carousel
+  // stops once the last card is in view (no empty space on the right).
+  useEffect(() => {
+    const viewport = viewportRef.current;
+    const track = trackRef.current;
+    if (!viewport || !track) return;
+
+    const measure = () => {
+      const cards = track.children;
+      if (cards.length === 0) return;
+      const first = cards[0] as HTMLElement;
+      const last = cards[cards.length - 1] as HTMLElement;
+      const second = cards[1] as HTMLElement | undefined;
+      const padLeft = parseFloat(getComputedStyle(track).paddingLeft) || 0;
+
+      const step = second ? second.offsetLeft - first.offsetLeft : 0;
+      // Keep the same gutter on the right as the track has on the left.
+      const lastCardRight =
+        padLeft + (last.offsetLeft - first.offsetLeft) + last.offsetWidth;
+      const overflow = Math.max(0, lastCardRight - (viewport.clientWidth - padLeft));
+
+      setMetrics((prev) =>
+        prev && prev.step === step && prev.overflow === overflow
+          ? prev
+          : { step, overflow },
+      );
+    };
+
+    measure();
+    const observer = new ResizeObserver(measure);
+    observer.observe(viewport);
+    observer.observe(track);
+    return () => observer.disconnect();
+  }, []);
+
+  const maxIndex = !metrics
+    ? partnerQuotes.length - 1
+    : metrics.overflow <= 1 || metrics.step <= 0
+      ? 0
+      : Math.ceil((metrics.overflow - 1) / metrics.step);
+  const canScroll = maxIndex > 0;
+  const currentIndex = Math.min(activeIndex, maxIndex);
+  const offset = metrics
+    ? Math.min(currentIndex * metrics.step, metrics.overflow)
+    : 0;
+
   const trackSpring = useSpring({
-    transform: `translate3d(${-activeIndex * partnerSlideStepRem}rem, 0, 0)`,
+    transform: `translate3d(${-offset}px, 0, 0)`,
     immediate: reducedMotion,
     config: {
       mass: 1,
@@ -43,11 +90,13 @@ export function PartnersSection() {
   });
 
   const goToPrevious = () => {
-    setActiveIndex((current) => (current === 0 ? maxIndex : current - 1));
+    if (!canScroll) return;
+    setActiveIndex(currentIndex === 0 ? maxIndex : currentIndex - 1);
   };
 
   const goToNext = () => {
-    setActiveIndex((current) => (current === maxIndex ? 0 : current + 1));
+    if (!canScroll) return;
+    setActiveIndex(currentIndex === maxIndex ? 0 : currentIndex + 1);
   };
 
   return (
@@ -63,24 +112,30 @@ export function PartnersSection() {
             <button
               type="button"
               onClick={goToPrevious}
+              disabled={!canScroll}
               aria-label="Previous partner testimonial"
-              className="interactive-lift motion-press grid h-11 w-11 place-items-center border border-[#20202c]/45 text-xl text-[#20202c] transition duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:bg-[#20202c] hover:text-[#f4f4f1]"
+              className="interactive-lift motion-press grid h-11 w-11 place-items-center border border-[#20202c]/45 text-xl text-[#20202c] transition duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:bg-[#20202c] hover:text-[#f4f4f1] disabled:pointer-events-none disabled:opacity-30"
             >
               {"<"}
             </button>
             <button
               type="button"
               onClick={goToNext}
+              disabled={!canScroll}
               aria-label="Next partner testimonial"
-              className="interactive-lift motion-press grid h-11 w-11 place-items-center border border-[#20202c]/45 text-xl text-[#20202c] transition duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:bg-[#20202c] hover:text-[#f4f4f1]"
+              className="interactive-lift motion-press grid h-11 w-11 place-items-center border border-[#20202c]/45 text-xl text-[#20202c] transition duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:bg-[#20202c] hover:text-[#f4f4f1] disabled:pointer-events-none disabled:opacity-30"
             >
               {">"}
             </button>
           </div>
         </div>
 
-        <div className="relative left-1/2 mt-24 w-screen -translate-x-1/2 overflow-hidden sm:mt-28">
+        <div
+          ref={viewportRef}
+          className="relative left-1/2 w-screen -translate-x-1/2 overflow-hidden mt-10 sm:mt-14"
+        >
           <animated.div
+            ref={trackRef}
             className="bleed-container-start flex gap-5 will-change-transform sm:gap-6"
             style={trackSpring}
             aria-live="polite"
@@ -90,25 +145,10 @@ export function PartnersSection() {
                 key={`${quote.name}-${quote.person}`}
                 quote={quote}
                 index={index}
-                active={activeIndex === index}
+                active={!canScroll || currentIndex === index}
               />
             ))}
           </animated.div>
-        </div>
-
-        <div className="mt-8 flex gap-2">
-          {partnerQuotes.map((quote, index) => (
-            <button
-              type="button"
-              key={quote.name}
-              aria-label={`Show ${quote.name} testimonial`}
-              onClick={() => setActiveIndex(index)}
-              className={`h-1.5 transition-all duration-300 hover:-translate-y-0.5 active:translate-y-0 ${activeIndex === index
-                  ? "w-12 bg-[#20202c]"
-                  : "w-6 bg-[#20202c]/24 hover:bg-[#20202c]/50"
-                }`}
-            />
-          ))}
         </div>
       </div>
     </section>

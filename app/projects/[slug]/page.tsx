@@ -221,10 +221,11 @@ export default async function ProjectPage({ params }: Props) {
         </section>
         <RelatedLinks
           title="Related solutions"
-          links={project.relatedSolutions.map((solution) => ({
-            label: solution,
-            href: `/solutions/${solution}`,
-          }))}
+          links={project.relatedSolutions.map((solution) =>
+            typeof solution === "string"
+              ? { label: solution, href: `/solutions/${solution}` }
+              : solution,
+          )}
         />
         <FinalCta />
       </PageShell>

@@ -45,6 +45,8 @@ export const footerLinkGroups = [
     links: [
       { label: "Home", href: "/" },
       { label: "About", href: "/about" },
+      { label: "Blogs", href: "https://sketchmonk.com/blogs" },
+      { label: "Contact Us", href: "/contact-us" },
       { label: "AI Content Index", href: "/ai-content-index" },
     ],
   },
@@ -129,6 +131,26 @@ export const trustLogos = [
 ] as const;
 
 export const testimonials = [
+    {
+    name: "Kaushik B, Scientist DRDO- DYSL",
+    quote:
+      "High-stakes product engineering with public details kept intentionally focused and careful.",
+    person: "Kaushik B, Scientist DRDO- DYSL",
+    role: null
+  },
+  {
+    quote:
+      "Great team. Had a great experience building tech products with them. Very well recommended.",
+    person: "Sriram Govindan",
+    role: null,
+  },
+  {
+    name: "Eventus",
+    quote:
+      "Enterprise product delivery across scalable workflows and production-ready product systems.",
+    person: "Enterprise platform",
+    role: null
+  },
   {
     quote: "Joined them as a client, ended up as a friend.",
     person: "Mohit Ahuja",
@@ -148,14 +170,7 @@ export const testimonials = [
     person: "Sanu Kurien",
     role: "Plasma",
     label: "Product clarity",
-  },
-  {
-    quote:
-      "It has been 2 years working with Fazil and team. Very professional, easy to work with and very responsive.",
-    person: "Rupal Gupta",
-    role: "Operations Manager, Intellero",
-    label: "Partnership",
-  },
+  }
 ] as const;
 
 export const publicRoutes = [
@@ -239,11 +254,21 @@ export const advisors = [
   {
     name: "Naresh Kurup",
     role: "Brand / Marketing Communications Strategist",
-    image: "/media/team/naresh-kurup.avif",
+    image: "/media/advisors/naresh.png",
   },
   {
     name: "Rajesh Hariharan",
     role: "Dechen Consulting Group Inc.",
-    image: "/media/team/rajesh.avif",
-  }
+    image: "/media/advisors/rajesh.png",
+  },
+  {
+    name: "Sriram Govindan",
+    role: "Ex CEO - Anlyz (acquired by Trend Micro)\nCEO - Stealth Startup",
+    image: "/media/advisors/sriram-govindan.png",
+  },
+  {
+    name: "Bhageshvar Mohan",
+    role: "CEO - Iterative Research\nCo-Founder - Roni Analytics",
+    image: "/media/advisors/bhageshvar-mohan.png",
+  },
 ] as const;
