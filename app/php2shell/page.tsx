@@ -1,65 +1,92 @@
 import type { Metadata } from "next";
 import Image from "next/image";
-import { RefreshCw, ScanSearch, ShieldCheck, Wrench } from "lucide-react";
+import {
+  Radar,
+  RefreshCw,
+  ScanSearch,
+  ShieldCheck,
+  TriangleAlert,
+  Wrench,
+} from "lucide-react";
 import { JsonLd, PageShell } from "../components/page-sections";
-import { company, shareImage, siteUrl } from "../content/site";
+import { company, siteUrl } from "../content/site";
 import AssessmentForm from "./assessment-form";
 
 const url = `${siteUrl}/php2shell`;
 
 const description =
-  "A CVSS 9.2 critical runtime flaw has rendered legacy web architecture unsafe. Sketchmonk isolates, fixes, and migrates vulnerable PHP infrastructure to modern, memory-safe Node.js environments.";
+  "PHP2Shell lets attackers take over PHP websites without logging in. Get a free risk assessment for WordPress, Laravel, Magento and other PHP sites.";
+
+const php2shellImage = {
+  url: `${siteUrl}/php2shell.png`,
+  width: 1376,
+  height: 768,
+  type: "image/png",
+  alt: "PHP2Shell critical vulnerability warning",
+};
 
 export const metadata: Metadata = {
-  title: "PHP2Shell Risk Mitigation & PHP Migration | Sketchmonk",
+  title: "PHP2Shell Vulnerability – Free PHP Risk Assessment | Sketchmonk",
   description,
   alternates: {
     canonical: "/php2shell",
   },
+  // Replaces the layout's openGraph and twitter objects, so siteName and type are repeated here
   openGraph: {
     title: "Neutralize PHP2Shell Risks Before Exploitation | Sketchmonk",
     description,
     url,
-    images: [shareImage],
+    siteName: company.name,
+    type: "website",
+    images: [php2shellImage],
+  },
+  twitter: {
+    card: "summary_large_image",
+    images: [php2shellImage],
   },
 };
 
+const risks = [
+  {
+    icon: TriangleAlert,
+    title: "Impact",
+    body: "Attackers don't need a password or login. A single malicious request to your website can let them run their own code on your server and take control of your site and the data behind it. Most common PHP hosting setups are affected.",
+  },
+  {
+    icon: Radar,
+    title: "Active Exploitation",
+    body: "This is already happening. Security teams at companies like Amazon and Cloudflare have seen attackers scanning for vulnerable websites and trying to break into them since the flaw was made public on October 21, 2026.",
+  },
+] as const;
+
 const phases = [
   {
-    number: "01",
+    number: "One",
     icon: ShieldCheck,
     title: "PHP2Shell Threat Intelligence & Isolation",
-    problem:
-      "The twin vulnerabilities allow unauthenticated attackers to execute arbitrary code (RCE) via manipulated memory-allocation and stale process states.",
     action:
       "We deploy rapid web application firewall (WAF) rule sets and microservice proxy shields to immediately block unauthenticated exploit payloads at your network boundary.",
   },
   {
-    number: "02",
+    number: "Two",
     icon: ScanSearch,
-    title: "Deep-Vector Vulnerability Assessment",
-    problem:
-      "Automated version checking alone fails to detect whether your environment’s specific request-handling setups (like persistent worker processes or file upload forms) are exploitable.",
+    title: "Website Risk Assessment",
     action:
-      "We execute simulated, non-disruptive heap-pressure probes to audit your entire runtime configuration, generating a definitive asset exposure matrix within 24 hours.",
+      "A version number alone cannot tell us whether your website is vulnerable. We safely assess your website's configuration and identify exposed systems and potential entry points.",
   },
   {
-    number: "03",
+    number: "Three",
     icon: Wrench,
-    title: "Runtime Emergency Fixing & Patching",
-    problem:
-      "Upstream maintainers have explicitly refused to release official security binaries for PHP 8.1 and older versions.",
+    title: "Security Fixes & Stabilisation",
     action:
-      "For active supported versions (8.2+), we implement immediate, zero-downtime containerized updates. For legacy, unpatchable systems, we compile and implement minimal source-level backports to stabilize your existing servers safely.",
+      "Older PHP versions may no longer receive official security updates. We apply available security updates and carefully assess alternatives for systems that can no longer be patched.",
   },
   {
-    number: "04",
+    number: "Four",
     icon: RefreshCw,
-    title: "Zero-Trust Architecture Migration",
-    problem:
-      "Continuous patching of a structural monolithic interpreter is an unsustainable, recurring technical debt liability.",
+    title: "Modernisation & Migration",
     action:
-      "We execute an evolutionary stack migration. We decouple your vulnerable PHP endpoints and transition your infrastructure to an inherently memory-safe, highly scalable, asynchronous MERN Stack (MongoDB, Express, React, Node.js) ecosystem.",
+      "Relying on outdated technology makes security, maintenance and future growth harder. We gradually move vulnerable components to a modern, more secure and scalable technology platform.",
   },
 ] as const;
 
@@ -72,6 +99,8 @@ export default function Php2ShellPage() {
           "@type": "Service",
           "@id": `${url}#service`,
           name: "PHP2Shell Risk Mitigation & Migration",
+          url,
+          image: php2shellImage.url,
           provider: {
             "@type": "Organization",
             name: company.name,
@@ -80,6 +109,33 @@ export default function Php2ShellPage() {
           areaServed: "Global",
           serviceType: "Vulnerability remediation and PHP to Node.js migration",
           description,
+          offers: {
+            "@type": "Offer",
+            name: "Free PHP2Shell risk assessment",
+            price: "0",
+            priceCurrency: "USD",
+            url: `${url}#assessment`,
+          },
+        }}
+      />
+      <JsonLd
+        data={{
+          "@context": "https://schema.org",
+          "@type": "BreadcrumbList",
+          itemListElement: [
+            {
+              "@type": "ListItem",
+              position: 1,
+              name: "Home",
+              item: siteUrl,
+            },
+            {
+              "@type": "ListItem",
+              position: 2,
+              name: "PHP2Shell",
+              item: url,
+            },
+          ],
         }}
       />
 
@@ -105,27 +161,64 @@ export default function Php2ShellPage() {
             Neutralize PHP2Shell Risks Before Exploitation
           </h1>
           <p className="premium-reveal premium-delay-2 mt-8 max-w-2xl text-lg leading-8 text-zinc-300 sm:text-xl">
-            A CVSS 9.2 critical runtime flaw has rendered legacy web architecture
-            unsafe. We provide an exclusive, end-to-end framework to isolate, fix,
-            and systematically migrate vulnerable PHP infrastructure to modern,
-            memory-safe Node.js environments.
+            Critical vulnerabilities are exposing risks in legacy PHP environments.
+            Our structured approach helps identify security gaps, reduce immediate
+            exposure, and plan a phased migration to modern Node.js architecture.
+            Start with a free legacy PHP risk assessment.
           </p>
           <div className="premium-reveal premium-delay-2 mt-10 flex flex-col gap-5 sm:flex-row sm:items-center">
             <a
               href="#assessment"
               className="interactive-lift motion-press border border-white bg-white px-6 py-4 text-center text-sm font-semibold uppercase tracking-[0.18em] text-black transition hover:border-[var(--signal)] hover:bg-[var(--signal)] hover:text-[#20202c]"
             >
-              Deploy Emergency Response Team
+              Get Free Assessment
             </a>
             <a
-              href="#framework"
+              href="https://www.php.net/archive/2026.php#2026-10-21-5"
+              target="_blank"
+              rel="noopener noreferrer"
               className="group inline-flex items-center justify-center gap-2 text-sm font-medium text-white underline decoration-white/30 underline-offset-[6px] transition hover:text-[var(--signal)] hover:decoration-[var(--signal)]"
             >
-              View the PHP2Shell Migration Architecture Blueprint
+              Read more about vulnerability
               <span className="premium-arrow" aria-hidden="true">
                 -&gt;
               </span>
             </a>
+          </div>
+        </div>
+      </section>
+
+      {/* Risk summary */}
+      <section className="bg-[#e8e8e5] py-24">
+        <div className="site-container grid gap-12 border-t border-[#20202c]/28 pt-7 lg:grid-cols-[0.8fr_1.2fr] lg:items-start">
+          <div>
+            <h2 className="premium-reveal text-4xl font-normal leading-[1.06] tracking-tight text-[#20202c] sm:text-5xl">
+              Your website is at severe risk if it runs on PHP
+            </h2>
+            <p className="premium-reveal premium-delay-1 mt-6 max-w-md text-base leading-7 text-[#626268]">
+              WordPress, WooCommerce, Magento, Drupal, Joomla, Laravel, Symfony,
+              CodeIgniter or a custom build: if your site runs on a PHP stack, it
+              may already be exposed.
+            </p>
+            <a
+              href="#assessment"
+              className="interactive-lift motion-press mt-10 inline-block border border-[#20202c] bg-[#20202c] px-7 py-4 text-center text-sm font-semibold uppercase tracking-[0.18em] text-[#f4f4f1] transition duration-300 hover:bg-transparent hover:text-[#20202c]"
+            >
+              Get Free Assessment
+            </a>
+          </div>
+          <div className="premium-stagger grid gap-px border border-[#20202c]/16 bg-[#20202c]/16 sm:grid-cols-2">
+            {risks.map(({ icon: Icon, title, body }) => (
+              <article key={title} className="bg-[#f0f0ef] p-7 sm:p-8">
+                <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-red-500/10 text-red-700">
+                  <Icon className="h-6 w-6" strokeWidth={1.75} aria-hidden="true" />
+                </div>
+                <h3 className="mt-6 text-xl font-medium leading-snug text-[#20202c]">
+                  {title}
+                </h3>
+                <p className="mt-3 text-sm leading-6 text-[#626268]">{body}</p>
+              </article>
+            ))}
           </div>
         </div>
       </section>
@@ -142,7 +235,7 @@ export default function Php2ShellPage() {
             </h2>
           </div>
           <div className="premium-stagger mt-12 grid gap-y-12 border-y border-[#20202c]/16 bg-[#f0f0ef] px-2 py-12 sm:grid-cols-2 lg:grid-cols-4">
-            {phases.map(({ number, icon: Icon, title, problem, action }) => (
+            {phases.map(({ number, icon: Icon, title, action }) => (
               <article
                 key={number}
                 className="group flex flex-col items-center px-4 text-center sm:px-6 sm:odd:border-r sm:odd:border-[#20202c]/12 lg:border-r lg:border-[#20202c]/12 lg:last:border-r-0"
@@ -151,27 +244,22 @@ export default function Php2ShellPage() {
                   <Icon className="h-9 w-9" strokeWidth={1.75} aria-hidden="true" />
                 </div>
                 <p className="mt-7 text-xs font-semibold uppercase tracking-[0.22em] text-[var(--signal-contrast)]">
-                  Phase {number}
+                  Step {number}
                 </p>
                 <h3 className="mt-3 text-xl font-medium leading-snug text-[#20202c]">
                   {title}
                 </h3>
-                <dl className="mt-6 grid gap-5 text-sm">
-                  <div>
-                    <dt className="text-[0.7rem] font-bold uppercase tracking-[0.16em] text-[#20202c]/55">
-                      The Problem
-                    </dt>
-                    <dd className="mt-1.5 leading-6 text-[#626268]">{problem}</dd>
-                  </div>
-                  <div>
-                    <dt className="text-[0.7rem] font-bold uppercase tracking-[0.16em] text-[var(--signal-contrast)]">
-                      Our Action
-                    </dt>
-                    <dd className="mt-1.5 leading-6 text-[#20202c]">{action}</dd>
-                  </div>
-                </dl>
+                <p className="mt-6 text-sm leading-6 text-[#20202c]">{action}</p>
               </article>
             ))}
+          </div>
+          <div className="mt-12 flex justify-center">
+            <a
+              href="#assessment"
+              className="interactive-lift motion-press border border-[#20202c] bg-[#20202c] px-7 py-4 text-center text-sm font-semibold uppercase tracking-[0.18em] text-[#f4f4f1] transition duration-300 hover:bg-transparent hover:text-[#20202c]"
+            >
+              Get Free Assessment
+            </a>
           </div>
         </div>
       </section>

@@ -1,14 +1,8 @@
 // Shared by the PHP2Shell assessment form (client) and its server action, so
 // both validate submissions with the same rules.
 
-export const PHP_VARIANTS = [
-  "PHP 5.x or 7.x (EOL)",
-  "PHP 8.0-8.1 (EOL)",
-  "PHP 8.2+ (Supported)",
-  "Unknown",
-] as const;
-
 export const APPLICATION_TYPES = [
+  "Website",
   "Custom Enterprise Backend",
   "E-Commerce Storefront",
   "Internal SaaS Portal",
@@ -16,7 +10,7 @@ export const APPLICATION_TYPES = [
 ] as const;
 
 export type AssessmentValues = {
-  phpVariant: string;
+  websiteAddress: string;
   applicationType: string;
   email: string;
   companyName: string;
@@ -25,6 +19,7 @@ export type AssessmentValues = {
 export type AssessmentErrors = Partial<Record<keyof AssessmentValues | "submit", string>>;
 
 export const MAX_LENGTHS = {
+  websiteAddress: 2048,
   email: 254,
   companyName: 160,
 } as const;
@@ -34,8 +29,14 @@ export const MAX_LENGTHS = {
 export function validateAssessment(values: AssessmentValues): AssessmentErrors {
   const errors: AssessmentErrors = {};
 
-  if (!(PHP_VARIANTS as readonly string[]).includes(values.phpVariant)) {
-    errors.phpVariant = "Please select your PHP variant";
+  // Loose check: a domain with a dot, scheme optional, no spaces
+  if (!values.websiteAddress.trim()) {
+    errors.websiteAddress = "Website Address is required";
+  } else if (
+    !/^(https?:\/\/)?[^\s/.]+\.[^\s]+$/i.test(values.websiteAddress.trim()) ||
+    values.websiteAddress.length > MAX_LENGTHS.websiteAddress
+  ) {
+    errors.websiteAddress = "Please enter a valid website address";
   }
 
   if (!(APPLICATION_TYPES as readonly string[]).includes(values.applicationType)) {

@@ -196,6 +196,8 @@ function BrandLogo({
     size === "footer" ? { width: 148, height: 20 } : { width: 119, height: 16 };
   const logoClassName = size === "nav" ? "theme-logo-image" : undefined;
 
+  // Served as-is: the files are a couple of KB, and routing them through the
+  // image optimizer made the nav logo depend on a cold transform on first visit
   return (
     <Link href="/" className="flex items-center gap-2.5 transition duration-300 hover:opacity-80">
       <Image
@@ -203,7 +205,9 @@ function BrandLogo({
         alt=""
         width={iconSize.width}
         height={iconSize.height}
-        priority={priority}
+        loading={priority ? "eager" : "lazy"}
+        fetchPriority={priority ? "high" : "auto"}
+        unoptimized
         className={logoClassName}
       />
       <Image
@@ -211,7 +215,9 @@ function BrandLogo({
         alt="Sketchmonk"
         width={wordmarkSize.width}
         height={wordmarkSize.height}
-        priority={priority}
+        loading={priority ? "eager" : "lazy"}
+        fetchPriority={priority ? "high" : "auto"}
+        unoptimized
         className={logoClassName}
       />
     </Link>

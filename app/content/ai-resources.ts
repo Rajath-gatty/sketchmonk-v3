@@ -32,6 +32,7 @@ ${bullets([
   `${siteUrl}/solutions`,
   `${siteUrl}/projects`,
   `${siteUrl}/industries`,
+  `${siteUrl}/php2shell`,
   `${siteUrl}/ai-services.md`,
   `${siteUrl}/ai-portfolio.md`,
   `${siteUrl}/ai-faq.md`,

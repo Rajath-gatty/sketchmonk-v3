@@ -7,14 +7,13 @@ import { requestRiskAssessment } from "./actions";
 import {
   APPLICATION_TYPES,
   MAX_LENGTHS,
-  PHP_VARIANTS,
   validateAssessment,
   type AssessmentErrors,
   type AssessmentValues,
 } from "./assessment-fields";
 
 const EMPTY_VALUES: AssessmentValues = {
-  phpVariant: "",
+  websiteAddress: "",
   applicationType: "",
   email: "",
   companyName: "",
@@ -156,31 +155,20 @@ export default function AssessmentForm() {
 
         <div className="grid gap-6 sm:grid-cols-2">
           <div className="space-y-2">
-            <FieldLabel htmlFor="phpVariant">Current PHP Variant in Production</FieldLabel>
-            <div className="relative">
-              <select
-                id="phpVariant"
-                value={values.phpVariant}
-                aria-invalid={Boolean(errors.phpVariant)}
-                onChange={(e) => update("phpVariant", e.target.value)}
-                className={cn(
-                  fieldClassName(Boolean(errors.phpVariant)),
-                  "cursor-pointer appearance-none pr-10",
-                  !values.phpVariant && "text-[#626268]/70",
-                )}
-              >
-                <option value="" disabled>
-                  Select variant
-                </option>
-                {PHP_VARIANTS.map((variant) => (
-                  <option key={variant} value={variant}>
-                    {variant}
-                  </option>
-                ))}
-              </select>
-              <ChevronDown className="pointer-events-none absolute right-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[#626268]" />
-            </div>
-            <FieldError message={errors.phpVariant} />
+            <FieldLabel htmlFor="websiteAddress">Website Address</FieldLabel>
+            <input
+              id="websiteAddress"
+              type="text"
+              inputMode="url"
+              placeholder="yourcompany.com"
+              autoComplete="url"
+              maxLength={MAX_LENGTHS.websiteAddress}
+              aria-invalid={Boolean(errors.websiteAddress)}
+              value={values.websiteAddress}
+              onChange={(e) => update("websiteAddress", e.target.value)}
+              className={fieldClassName(Boolean(errors.websiteAddress))}
+            />
+            <FieldError message={errors.websiteAddress} />
           </div>
 
           <div className="space-y-2">
@@ -210,9 +198,7 @@ export default function AssessmentForm() {
             </div>
             <FieldError message={errors.applicationType} />
           </div>
-        </div>
 
-        <div className="grid gap-6 sm:grid-cols-2">
           <div className="space-y-2">
             <FieldLabel htmlFor="email">Work Email</FieldLabel>
             <input
@@ -264,7 +250,7 @@ export default function AssessmentForm() {
             Submitting...
           </>
         ) : (
-          "Authorize Immediate Risk Assessment"
+          "Start Assessment"
         )}
       </button>
     </form>

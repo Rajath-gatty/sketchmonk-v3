@@ -17,7 +17,7 @@ function normalize(input: unknown): AssessmentValues {
   const text = (value: unknown) => (typeof value === "string" ? value : "");
 
   return {
-    phpVariant: text(raw.phpVariant),
+    websiteAddress: text(raw.websiteAddress).trim(),
     applicationType: text(raw.applicationType),
     email: text(raw.email).trim(),
     companyName: text(raw.companyName).trim(),
@@ -56,7 +56,7 @@ export async function requestRiskAssessment(
     rows: [
       ["Company", values.companyName],
       ["Work Email", values.email],
-      ["PHP Variant", values.phpVariant],
+      ["Website", values.websiteAddress],
       ["Application Type", values.applicationType],
     ],
   });
