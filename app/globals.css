@@ -732,10 +732,6 @@ details[open] .theme-panel {
   overflow-wrap: anywhere;
 }
 
-.blog-prose > .blog-section + .blog-section {
-  margin-top: 3.5rem;
-}
-
 .blog-prose :where(h2, h3, h4, h5, h6) {
   color: #20202c;
   font-weight: 400;
@@ -760,8 +756,7 @@ details[open] .theme-panel {
   margin-top: 1rem;
 }
 
-.blog-prose > :first-child,
-.blog-prose > .blog-section:first-child > :first-child {
+.blog-prose > :first-child {
   margin-top: 0;
 }
 

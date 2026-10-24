@@ -32,6 +32,7 @@ export type Blog = {
   id: number | string;
   slug: string;
   title: string;
+  thumbnailImage?: StrapiMedia | null;
   bannerImage?: StrapiMedia | null;
   author?: BlogAuthor | null;
   sections?: BlogSection[] | null;
@@ -124,12 +125,21 @@ function toBlog(raw: unknown): Blog | null {
     ...blog,
     id: blog.id ?? blog.slug ?? blog.title,
     slug: String(blog.slug ?? blog.id),
-    title: String(blog.title),
+    // Some CMS titles contain hard line breaks ("...for\nReact").
+    title: String(blog.title).replace(/\s+/g, " ").trim(),
   } as Blog;
 }
 
+/**
+ * Original authoring date. Several older posts were re-published later, so
+ * `publishedAt` would reorder them; the old site listed by creation order.
+ */
+export function blogDate(blog: Blog) {
+  return blog.createdAt ?? blog.publishedAt ?? blog.updatedAt ?? null;
+}
+
 function blogTime(blog: Blog) {
-  const value = blog.publishedAt ?? blog.createdAt ?? blog.updatedAt;
+  const value = blogDate(blog);
   return value ? new Date(value).getTime() : 0;
 }
 
@@ -170,10 +180,6 @@ export function mediaUrl(url?: string | null) {
     (serverUrl() ? new URL(serverUrl()).origin : "");
 
   return `${prefix}${url.startsWith("/") ? "" : "/"}${url}`;
-}
-
-export function blogDate(blog: Blog) {
-  return blog.publishedAt ?? blog.updatedAt ?? blog.createdAt ?? null;
 }
 
 export function formatBlogDate(value?: string | null) {
@@ -287,15 +293,15 @@ export function readingMinutes(blog: Blog) {
 }
 
 export function toBlogSummary(blog: Blog): BlogSummary {
-  const src = mediaUrl(blog.bannerImage?.url);
+  // Cards use the purpose-made thumbnail; the banner is a wide hero crop.
+  const media = blog.thumbnailImage?.url ? blog.thumbnailImage : blog.bannerImage;
+  const src = mediaUrl(media?.url);
 
   return {
     slug: blog.slug,
     title: blog.title,
     excerpt: blogExcerpt(blog),
-    image: src
-      ? { src, alt: blog.bannerImage?.alternativeText || blog.title }
-      : null,
+    image: src ? { src, alt: media?.alternativeText || blog.title } : null,
     authorName: blog.author?.name ?? null,
     date: formatBlogDate(blogDate(blog)),
     readingMinutes: readingMinutes(blog),

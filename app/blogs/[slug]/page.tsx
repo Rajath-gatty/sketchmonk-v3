@@ -164,7 +164,17 @@ export default async function BlogPage({ params }: Props) {
       {banner ? (
         <section className="bg-[#e8e8e5]">
           <div className="site-container">
-            <div className="premium-reveal premium-delay-3 premium-media relative aspect-[16/10] overflow-hidden bg-[#101018] sm:aspect-[16/8]">
+            <div
+              className="premium-reveal premium-delay-3 premium-media relative overflow-hidden bg-[#101018]"
+              style={{
+                // Respect the uploaded banner's own ratio (Strapi banners are
+                // wide, e.g. 1280×460) so nothing baked into it gets cropped.
+                aspectRatio:
+                  blog.bannerImage?.width && blog.bannerImage?.height
+                    ? `${blog.bannerImage.width} / ${blog.bannerImage.height}`
+                    : "16 / 8",
+              }}
+            >
               <Image
                 src={banner}
                 alt={blog.bannerImage?.alternativeText || blog.title}

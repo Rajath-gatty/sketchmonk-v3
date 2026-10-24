@@ -77,8 +77,11 @@ function Section({ section, depth }: { section: BlogSection; depth: number }) {
   const heading = sectionHeading(section);
   const Heading = depth === 0 ? "h2" : "h3";
 
+  // Fragment (not a wrapper) so headings, paragraphs and images from separate
+  // dynamic-zone blocks (blog.heading / blog.paragraph / blog.image) flow as
+  // siblings and share the prose spacing rules.
   return (
-    <div className="blog-section">
+    <>
       {heading ? <Heading>{heading}</Heading> : null}
       {Object.entries(section).map(([key, value]) => {
         if (
@@ -119,7 +122,7 @@ function Section({ section, depth }: { section: BlogSection; depth: number }) {
 
         return null;
       })}
-    </div>
+    </>
   );
 }
 
