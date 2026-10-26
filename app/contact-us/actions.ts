@@ -1,6 +1,7 @@
 "use server";
 
 import { isRateLimited, sendEnquiryMail } from "../components/enquiry-mail";
+import { grantThankYouAccess } from "../thank-you/grant-access";
 import {
   formatPhone,
   type ContactFormErrors,
@@ -37,6 +38,7 @@ export async function sendContactEnquiry(
   // Honeypot: the field is hidden from people, so only bots fill it in.
   // Pretend it worked so they don't retry.
   if (input?.website) {
+    await grantThankYouAccess("contact");
     return { ok: true };
   }
 
@@ -79,5 +81,6 @@ export async function sendContactEnquiry(
     return { ok: false, errors: { submit: error } };
   }
 
+  await grantThankYouAccess("contact");
   return { ok: true };
 }

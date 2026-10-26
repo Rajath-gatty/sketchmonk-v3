@@ -1,49 +1,112 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { X } from "lucide-react";
 import { company, footerLinkGroups, offices, primaryNav } from "../content/site";
 
 export function SiteNav() {
   const pathname = usePathname();
+  // The PHP2Shell landing page keeps the nav to just the logo and CTA
+  const minimal = isActivePath(pathname, "/php2shell");
 
   return (
     <header className="fixed inset-x-0 top-0 z-50">
+      {pathname === "/" && <Php2ShellBanner />}
       <div className="site-container relative mt-4">
         <nav className="theme-nav flex h-16 items-center justify-between rounded-lg px-4 backdrop-blur-xl sm:px-6 lg:px-8">
-          <BrandLogo priority />
-          <div className="hidden items-center gap-8 text-[13px] lg:flex">
-            {primaryNav.map((item) => {
-              const active = isActivePath(pathname, item.href);
+          {/* Keep PHP2Shell visitors on the landing page */}
+          <BrandLogo priority newTab={minimal} />
+          {!minimal && (
+            <div className="hidden items-center gap-8 text-[13px] lg:flex">
+              {primaryNav.map((item) => {
+                const active = isActivePath(pathname, item.href);
 
-              return (
-                <Link
-                  key={item.href}
-                  href={item.href}
-                  aria-current={active ? "page" : undefined}
-                  className={`theme-link interactive-link border-b pb-1 transition ${
-                    active ? "theme-link-active" : "border-transparent"
-                  }`}
-                >
-                  {item.label}
-                </Link>
-              );
-            })}
-          </div>
+                return (
+                  <Link
+                    key={item.href}
+                    href={item.href}
+                    aria-current={active ? "page" : undefined}
+                    className={`theme-link interactive-link border-b pb-1 transition ${
+                      active ? "theme-link-active" : "border-transparent"
+                    }`}
+                  >
+                    {item.label}
+                  </Link>
+                );
+              })}
+            </div>
+          )}
           <div className="flex items-center gap-3">
             <Link
               href="/contact-us"
-              className="theme-button interactive-lift hidden px-5 py-3 text-xs font-semibold uppercase tracking-[0.16em] transition duration-300 sm:inline-flex"
+              className={`theme-button interactive-lift px-5 py-3 text-xs font-semibold uppercase tracking-[0.16em] transition duration-300 ${
+                minimal ? "inline-flex" : "hidden sm:inline-flex"
+              }`}
             >
               Get Started
             </Link>
-            <SiteMenu pathname={pathname} />
+            {!minimal && <SiteMenu pathname={pathname} />}
           </div>
         </nav>
       </div>
     </header>
+  );
+}
+
+// Closing the banner hides it for the rest of the browser session
+const BANNER_DISMISSED_KEY = "php2shell-banner-dismissed";
+
+function readBannerDismissed() {
+  try {
+    return sessionStorage.getItem(BANNER_DISMISSED_KEY) === "1";
+  } catch {
+    return false;
+  }
+}
+
+// sessionStorage doesn't change under us, so there's nothing to subscribe to
+const subscribeToNothing = () => () => {};
+
+function Php2ShellBanner() {
+  const [closed, setClosed] = useState(false);
+  const dismissed = useSyncExternalStore(subscribeToNothing, readBannerDismissed, () => false);
+
+  if (closed || dismissed) return null;
+
+  const close = () => {
+    setClosed(true);
+    try {
+      sessionStorage.setItem(BANNER_DISMISSED_KEY, "1");
+    } catch {
+      // Storage blocked: the banner comes back on the next page load
+    }
+  };
+
+  return (
+    <div className="relative bg-[#6e0f14] text-white">
+      <div className="site-container flex items-center justify-between gap-3 py-2.5 pr-10 sm:justify-center sm:gap-4 sm:pr-12 sm:text-center">
+        <p className="text-xs leading-5 sm:text-sm">
+          Current PHP2Shell Vulnerability and how {company.name} can fix it
+        </p>
+        <Link
+          href="/php2shell"
+          className="interactive-lift motion-press shrink-0 border border-white bg-white px-3 py-1.5 text-[11px] font-semibold uppercase tracking-[0.16em] text-[#6e0f14] transition hover:bg-transparent hover:text-white"
+        >
+          Know More
+        </Link>
+      </div>
+      <button
+        type="button"
+        onClick={close}
+        aria-label="Close banner"
+        className="absolute right-2 top-1/2 flex h-8 w-8 -translate-y-1/2 cursor-pointer items-center justify-center text-white/70 transition hover:text-white sm:right-4"
+      >
+        <X size={18} />
+      </button>
+    </div>
   );
 }
 
@@ -197,9 +260,11 @@ function SiteMenu({ pathname }: { pathname: string }) {
 function BrandLogo({
   priority = false,
   size = "nav",
+  newTab = false,
 }: {
   priority?: boolean;
   size?: "nav" | "footer";
+  newTab?: boolean;
 }) {
   const iconSize =
     size === "footer" ? { width: 30, height: 36 } : { width: 25, height: 30 };
@@ -210,7 +275,12 @@ function BrandLogo({
   // Served as-is: the files are a couple of KB, and routing them through the
   // image optimizer made the nav logo depend on a cold transform on first visit
   return (
-    <Link href="/" className="flex items-center gap-2.5 transition duration-300 hover:opacity-80">
+    <Link
+      href="/"
+      target={newTab ? "_blank" : undefined}
+      rel={newTab ? "noopener noreferrer" : undefined}
+      className="flex items-center gap-2.5 transition duration-300 hover:opacity-80"
+    >
       <Image
         src={company.logoIcon}
         alt=""

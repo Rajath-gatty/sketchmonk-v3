@@ -8,9 +8,15 @@ import {
   TriangleAlert,
   Wrench,
 } from "lucide-react";
-import { JsonLd, PageShell } from "../components/page-sections";
+import { BlogCard, blogGridFourClassName } from "../blogs/blog-card";
+import { JsonLd, PageShell, SectionIntro } from "../components/page-sections";
+import { getBlogs, toBlogSummary } from "../content/blogs";
 import { company, siteUrl } from "../content/site";
 import AssessmentForm from "./assessment-form";
+import AssessmentPopup from "./assessment-popup";
+
+// ISR: keeps the latest-blogs section in step with Strapi, like /blogs
+export const revalidate = 300;
 
 const url = `${siteUrl}/php2shell`;
 
@@ -50,7 +56,7 @@ const risks = [
   {
     icon: TriangleAlert,
     title: "Impact",
-    body: "Attackers don't need a password or login. A single malicious request to your website can let them run their own code on your server and take control of your site and the data behind it. Most common PHP hosting setups are affected.",
+    body: "Attackers don't need a password or login. Through CVE-2026-109618 and CVE-2026-109619, a single malicious request to your website can let them run their own code on your server and take control of your site and the data behind it. Most common PHP hosting setups are affected.",
   },
   {
     icon: Radar,
@@ -90,7 +96,9 @@ const phases = [
   },
 ] as const;
 
-export default function Php2ShellPage() {
+export default async function Php2ShellPage() {
+  const latestBlogs = (await getBlogs()).slice(0, 4).map(toBlogSummary);
+
   return (
     <PageShell>
       <JsonLd
@@ -158,22 +166,19 @@ export default function Php2ShellPage() {
             </span>
           </p>
           <h1 className="premium-reveal premium-delay-1 mt-6 max-w-4xl text-5xl font-normal leading-[0.98] tracking-tight text-white sm:text-6xl lg:text-[5.4rem]">
-            Neutralize PHP2Shell Risks Before Exploitation
+            Neutralize PHP2Shell Risks & Protect your websites Before Exploitation
           </h1>
           <p className="premium-reveal premium-delay-2 mt-8 max-w-2xl text-lg leading-8 text-zinc-300 sm:text-xl">
-            Critical vulnerabilities are exposing risks in legacy PHP environments.
-            Our structured approach helps identify security gaps, reduce immediate
-            exposure, and plan a phased migration to modern Node.js architecture.
-            Start with a free legacy PHP risk assessment.
+            Critical vulnerabilities are exposing risks in legacy PHP environments apps or websities. Our structured approach helps identify security gaps, reduce immediate exposure, and plan a phased migration to modern Node.js architecture. Start with a free legacy PHP risk assessment.
           </p>
           <div className="premium-reveal premium-delay-2 mt-10 flex flex-col gap-5 sm:flex-row sm:items-center">
             <a
               href="#assessment"
-              className="interactive-lift motion-press border border-white bg-white px-6 py-4 text-center text-sm font-semibold uppercase tracking-[0.18em] text-black transition hover:border-[var(--signal)] hover:bg-[var(--signal)] hover:text-[#20202c]"
+              className="interactive-lift motion-press border border-red-600 bg-red-600 px-6 py-4 text-center text-sm font-semibold uppercase tracking-[0.18em] text-white transition hover:border-red-700 hover:bg-red-700"
             >
               Get Free Assessment
             </a>
-            <a
+            {/* <a
               href="https://www.php.net/archive/2026.php#2026-10-21-5"
               target="_blank"
               rel="noopener noreferrer"
@@ -183,7 +188,7 @@ export default function Php2ShellPage() {
               <span className="premium-arrow" aria-hidden="true">
                 -&gt;
               </span>
-            </a>
+            </a> */}
           </div>
         </div>
       </section>
@@ -193,7 +198,8 @@ export default function Php2ShellPage() {
         <div className="site-container grid gap-12 border-t border-[#20202c]/28 pt-7 lg:grid-cols-[0.8fr_1.2fr] lg:items-start">
           <div>
             <h2 className="premium-reveal text-4xl font-normal leading-[1.06] tracking-tight text-[#20202c] sm:text-5xl">
-              Your website is at severe risk if it runs on PHP
+              Your website is at severe <span className="text-red-600">risk</span> if
+              it runs on <span className="text-red-600">PHP</span>
             </h2>
             <p className="premium-reveal premium-delay-1 mt-6 max-w-md text-base leading-7 text-[#626268]">
               WordPress, WooCommerce, Magento, Drupal, Joomla, Laravel, Symfony,
@@ -202,7 +208,7 @@ export default function Php2ShellPage() {
             </p>
             <a
               href="#assessment"
-              className="interactive-lift motion-press mt-10 inline-block border border-[#20202c] bg-[#20202c] px-7 py-4 text-center text-sm font-semibold uppercase tracking-[0.18em] text-[#f4f4f1] transition duration-300 hover:bg-transparent hover:text-[#20202c]"
+              className="interactive-lift motion-press mt-10 inline-block border border-red-600 bg-red-600 px-7 py-4 text-center text-sm font-semibold uppercase tracking-[0.18em] text-white transition duration-300 hover:border-red-700 hover:bg-red-700"
             >
               Get Free Assessment
             </a>
@@ -256,9 +262,9 @@ export default function Php2ShellPage() {
           <div className="mt-12 flex justify-center">
             <a
               href="#assessment"
-              className="interactive-lift motion-press border border-[#20202c] bg-[#20202c] px-7 py-4 text-center text-sm font-semibold uppercase tracking-[0.18em] text-[#f4f4f1] transition duration-300 hover:bg-transparent hover:text-[#20202c]"
+              className="interactive-lift motion-press border border-red-600 bg-red-600 px-7 py-4 text-center text-sm font-semibold uppercase tracking-[0.18em] text-white transition duration-300 hover:border-red-700 hover:bg-red-700"
             >
-              Get Free Assessment
+              Protect your website
             </a>
           </div>
         </div>
@@ -280,6 +286,8 @@ export default function Php2ShellPage() {
           </div>
         </div>
       </section>
+
+      <AssessmentPopup />
 
       {/* About the engineering lab */}
       <section className="section-cta-band bg-[#e8e8e5] text-[#20202c]">

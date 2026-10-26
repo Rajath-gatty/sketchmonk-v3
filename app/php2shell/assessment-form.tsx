@@ -1,8 +1,10 @@
 "use client";
 
-import { useState, type FormEvent } from "react";
-import { Check, ChevronDown, Loader2 } from "lucide-react";
+import { useId, useState, type FormEvent } from "react";
+import { useRouter } from "next/navigation";
+import { ChevronDown, Loader2 } from "lucide-react";
 import { cn } from "@/lib/utils";
+import { THANK_YOU_PATH } from "@/app/thank-you/access";
 import { requestRiskAssessment } from "./actions";
 import {
   APPLICATION_TYPES,
@@ -19,40 +21,80 @@ const EMPTY_VALUES: AssessmentValues = {
   companyName: "",
 };
 
-const fieldClassName = (hasError: boolean) =>
-  cn(
-    "w-full border bg-white/90 px-4 py-3.5 text-sm text-[#20202c] placeholder-[#626268]/45 transition duration-200 focus:outline-none focus:ring-2",
-    hasError
-      ? "border-destructive focus:border-destructive focus:ring-destructive/20"
-      : "border-[#20202c]/16 focus:border-[var(--signal-contrast)] focus:ring-[var(--signal-contrast)]/20",
-  );
+// "light" sits on the page's assessment section, "dark" in the scroll popup
+type Tone = "light" | "dark";
 
-function FieldLabel({ htmlFor, children }: { htmlFor: string; children: React.ReactNode }) {
+const TONES = {
+  light: {
+    grid: "grid gap-6 sm:grid-cols-2",
+    field:
+      "w-full border bg-white/90 px-4 py-3.5 text-sm text-[#20202c] placeholder-[#626268]/45 transition duration-200 focus:outline-none focus:ring-2",
+    fieldValid:
+      "border-[#20202c]/16 focus:border-[var(--signal-contrast)] focus:ring-[var(--signal-contrast)]/20",
+    fieldInvalid: "border-destructive focus:border-destructive focus:ring-destructive/20",
+    label: "block text-xs font-bold uppercase tracking-[0.16em] text-[#20202c]",
+    error: "text-xs font-semibold text-destructive",
+    submitError: "bg-destructive/10 p-3 text-center text-sm font-medium text-destructive",
+    button:
+      "interactive-lift motion-press flex w-full cursor-pointer items-center justify-center gap-2 border border-red-600 bg-red-600 px-10 py-4 text-xs font-semibold uppercase tracking-[0.18em] text-white transition duration-300 hover:border-red-700 hover:bg-red-700 disabled:pointer-events-none disabled:opacity-50 sm:w-auto",
+  },
+  dark: {
+    grid: "grid gap-x-6 gap-y-4 min-[400px]:grid-cols-2",
+    field:
+      "w-full border bg-[#dcdcdc] px-3 py-2.5 text-sm text-[#20202c] placeholder-[#626268]/60 transition duration-200 focus:outline-none focus:ring-2",
+    fieldValid: "border-transparent focus:border-red-500 focus:ring-red-500/40",
+    fieldInvalid: "border-red-400 focus:border-red-400 focus:ring-red-400/40",
+    label: "block text-left text-[11px] font-medium uppercase tracking-[0.08em] text-zinc-200",
+    error: "text-left text-xs font-semibold text-red-300",
+    submitError: "bg-red-500/15 p-3 text-center text-sm font-medium text-red-200",
+    button:
+      "motion-press mx-auto flex cursor-pointer items-center justify-center gap-2 rounded-md bg-[#e3241d] px-6 py-3 text-sm font-semibold text-white shadow-[0_0_28px_rgba(255,45,35,0.55)] transition duration-300 hover:bg-[#c81e18] disabled:pointer-events-none disabled:opacity-50",
+  },
+} as const;
+
+const fieldClassName = (tone: Tone, hasError: boolean) =>
+  cn(TONES[tone].field, hasError ? TONES[tone].fieldInvalid : TONES[tone].fieldValid);
+
+function FieldLabel({
+  tone,
+  htmlFor,
+  children,
+}: {
+  tone: Tone;
+  htmlFor: string;
+  children: React.ReactNode;
+}) {
   return (
-    <label
-      htmlFor={htmlFor}
-      className="block text-xs font-bold uppercase tracking-[0.16em] text-[#20202c]"
-    >
+    <label htmlFor={htmlFor} className={TONES[tone].label}>
       {children}
     </label>
   );
 }
 
-function FieldError({ message }: { message?: string }) {
+function FieldError({ tone, message }: { tone: Tone; message?: string }) {
   return message ? (
-    <p role="alert" className="text-xs font-semibold text-destructive">
+    <p role="alert" className={TONES[tone].error}>
       {message}
     </p>
   ) : null;
 }
 
-export default function AssessmentForm() {
+export default function AssessmentForm({
+  tone = "light",
+  submitLabel = "Start Assessment",
+}: {
+  tone?: Tone;
+  submitLabel?: string;
+}) {
+  const router = useRouter();
+  // The page and the popup both render this form, so field ids need a prefix
+  const idPrefix = useId();
+  const fieldId = (key: keyof AssessmentValues) => `${idPrefix}-${key}`;
   const [values, setValues] = useState<AssessmentValues>(EMPTY_VALUES);
   // Honeypot, hidden from people; see requestRiskAssessment
   const [website, setWebsite] = useState("");
 
   const [isSubmitting, setIsSubmitting] = useState(false);
-  const [isSuccess, setIsSuccess] = useState(false);
   const [errors, setErrors] = useState<AssessmentErrors>({});
 
   const update = (key: keyof AssessmentValues, value: string) => {
@@ -67,8 +109,9 @@ export default function AssessmentForm() {
 
   const showErrors = (nextErrors: AssessmentErrors) => {
     setErrors(nextErrors);
-    const firstErrorKey = Object.keys(nextErrors)[0];
-    const errorElement = firstErrorKey && document.getElementById(firstErrorKey);
+    const firstErrorKey = Object.keys(nextErrors)[0] as keyof AssessmentErrors | undefined;
+    const errorElement =
+      firstErrorKey && firstErrorKey !== "submit" && document.getElementById(fieldId(firstErrorKey));
     if (errorElement) {
       errorElement.scrollIntoView({ behavior: "smooth", block: "center" });
       errorElement.focus({ preventScroll: true });
@@ -90,47 +133,17 @@ export default function AssessmentForm() {
     try {
       const result = await requestRiskAssessment({ ...values, website });
       if (result.ok) {
-        setIsSuccess(true);
-      } else {
-        showErrors(result.errors);
+        // Stay locked while navigating so the form can't be sent twice
+        router.push(THANK_YOU_PATH);
+        return;
       }
+      showErrors(result.errors);
     } catch (err) {
       console.error("Submission failed", err);
       setErrors({ submit: "Something went wrong. Please try again." });
-    } finally {
-      setIsSubmitting(false);
     }
+    setIsSubmitting(false);
   };
-
-  if (isSuccess) {
-    return (
-      <div className="flex min-h-[300px] flex-col items-center justify-center text-center animate-fade-in">
-        <div className="text-emerald-600">
-          <Check className="h-16 w-16 stroke-[3]" />
-        </div>
-        <h3 className="mt-6 text-2xl font-semibold text-[#20202c]">
-          Assessment Request Received
-        </h3>
-        <p className="mt-4 max-w-md text-sm leading-relaxed text-[#626268]">
-          Thank you, <strong className="text-[#20202c]">{values.companyName}</strong>.
-          Our engineering team will reach out at{" "}
-          <strong className="text-[#20202c]">{values.email}</strong> to begin your
-          infrastructure risk assessment.
-        </p>
-        <button
-          type="button"
-          onClick={() => {
-            setValues(EMPTY_VALUES);
-            setWebsite("");
-            setIsSuccess(false);
-          }}
-          className="interactive-lift motion-press mt-8 cursor-pointer border border-[#20202c] bg-[#20202c] px-8 py-3.5 text-xs font-semibold uppercase tracking-wider text-[#f4f4f1] transition duration-300 hover:bg-transparent hover:text-[#20202c]"
-        >
-          Submit another request
-        </button>
-      </div>
-    );
-  }
 
   return (
     <form onSubmit={handleSubmit} noValidate aria-busy={isSubmitting} className="space-y-8">
@@ -153,11 +166,11 @@ export default function AssessmentForm() {
           </label>
         </div>
 
-        <div className="grid gap-6 sm:grid-cols-2">
+        <div className={TONES[tone].grid}>
           <div className="space-y-2">
-            <FieldLabel htmlFor="websiteAddress">Website Address</FieldLabel>
+            <FieldLabel tone={tone} htmlFor={fieldId("websiteAddress")}>Website Address</FieldLabel>
             <input
-              id="websiteAddress"
+              id={fieldId("websiteAddress")}
               type="text"
               inputMode="url"
               placeholder="yourcompany.com"
@@ -166,21 +179,21 @@ export default function AssessmentForm() {
               aria-invalid={Boolean(errors.websiteAddress)}
               value={values.websiteAddress}
               onChange={(e) => update("websiteAddress", e.target.value)}
-              className={fieldClassName(Boolean(errors.websiteAddress))}
+              className={fieldClassName(tone, Boolean(errors.websiteAddress))}
             />
-            <FieldError message={errors.websiteAddress} />
+            <FieldError tone={tone} message={errors.websiteAddress} />
           </div>
 
           <div className="space-y-2">
-            <FieldLabel htmlFor="applicationType">Core Application Type</FieldLabel>
+            <FieldLabel tone={tone} htmlFor={fieldId("applicationType")}>Core Application Type</FieldLabel>
             <div className="relative">
               <select
-                id="applicationType"
+                id={fieldId("applicationType")}
                 value={values.applicationType}
                 aria-invalid={Boolean(errors.applicationType)}
                 onChange={(e) => update("applicationType", e.target.value)}
                 className={cn(
-                  fieldClassName(Boolean(errors.applicationType)),
+                  fieldClassName(tone, Boolean(errors.applicationType)),
                   "cursor-pointer appearance-none pr-10",
                   !values.applicationType && "text-[#626268]/70",
                 )}
@@ -196,13 +209,13 @@ export default function AssessmentForm() {
               </select>
               <ChevronDown className="pointer-events-none absolute right-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[#626268]" />
             </div>
-            <FieldError message={errors.applicationType} />
+            <FieldError tone={tone} message={errors.applicationType} />
           </div>
 
           <div className="space-y-2">
-            <FieldLabel htmlFor="email">Work Email</FieldLabel>
+            <FieldLabel tone={tone} htmlFor={fieldId("email")}>Work Email</FieldLabel>
             <input
-              id="email"
+              id={fieldId("email")}
               type="email"
               placeholder="name@company.com"
               autoComplete="email"
@@ -210,15 +223,15 @@ export default function AssessmentForm() {
               aria-invalid={Boolean(errors.email)}
               value={values.email}
               onChange={(e) => update("email", e.target.value)}
-              className={fieldClassName(Boolean(errors.email))}
+              className={fieldClassName(tone, Boolean(errors.email))}
             />
-            <FieldError message={errors.email} />
+            <FieldError tone={tone} message={errors.email} />
           </div>
 
           <div className="space-y-2">
-            <FieldLabel htmlFor="companyName">Company Name</FieldLabel>
+            <FieldLabel tone={tone} htmlFor={fieldId("companyName")}>Company Name</FieldLabel>
             <input
-              id="companyName"
+              id={fieldId("companyName")}
               type="text"
               placeholder="Company Name"
               autoComplete="organization"
@@ -226,15 +239,15 @@ export default function AssessmentForm() {
               aria-invalid={Boolean(errors.companyName)}
               value={values.companyName}
               onChange={(e) => update("companyName", e.target.value)}
-              className={fieldClassName(Boolean(errors.companyName))}
+              className={fieldClassName(tone, Boolean(errors.companyName))}
             />
-            <FieldError message={errors.companyName} />
+            <FieldError tone={tone} message={errors.companyName} />
           </div>
         </div>
       </fieldset>
 
       {errors.submit && (
-        <div role="alert" className="bg-destructive/10 p-3 text-center text-sm font-medium text-destructive">
+        <div role="alert" className={TONES[tone].submitError}>
           {errors.submit}
         </div>
       )}
@@ -242,7 +255,7 @@ export default function AssessmentForm() {
       <button
         type="submit"
         disabled={isSubmitting}
-        className="interactive-lift motion-press flex w-full cursor-pointer items-center justify-center gap-2 border border-[#20202c] bg-[#20202c] px-10 py-4 text-xs font-semibold uppercase tracking-[0.18em] text-[#f4f4f1] transition duration-300 hover:bg-transparent hover:text-[#20202c] disabled:pointer-events-none disabled:opacity-50 sm:w-auto"
+        className={TONES[tone].button}
       >
         {isSubmitting ? (
           <>
@@ -250,7 +263,7 @@ export default function AssessmentForm() {
             Submitting...
           </>
         ) : (
-          "Start Assessment"
+          submitLabel
         )}
       </button>
     </form>

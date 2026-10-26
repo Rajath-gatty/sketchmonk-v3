@@ -1,6 +1,7 @@
 "use server";
 
 import { isRateLimited, sendEnquiryMail } from "../components/enquiry-mail";
+import { grantThankYouAccess } from "../thank-you/grant-access";
 import {
   type AssessmentErrors,
   type AssessmentValues,
@@ -30,6 +31,7 @@ export async function requestRiskAssessment(
   // Honeypot: the field is hidden from people, so only bots fill it in.
   // Pretend it worked so they don't retry.
   if (input?.website) {
+    await grantThankYouAccess("php2shell");
     return { ok: true };
   }
 
@@ -65,5 +67,6 @@ export async function requestRiskAssessment(
     return { ok: false, errors: { submit: error } };
   }
 
+  await grantThankYouAccess("php2shell");
   return { ok: true };
 }

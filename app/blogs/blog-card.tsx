@@ -27,12 +27,28 @@ export function BlogMeta({
   );
 }
 
-export function BlogCard({ blog }: { blog: BlogSummary }) {
-  return (
-    <Link
-      href={`/blogs/${blog.slug}`}
-      className="interactive-card premium-sheen motion-press group flex h-full flex-col border-b border-[#20202c]/16 bg-[#f0f0ef] p-5 transition duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] hover:bg-[#f7f7f4] md:border-r md:border-[#20202c]/16 md:[&:nth-child(2n)]:border-r-0 xl:[&:nth-child(2n)]:border-r xl:[&:nth-child(3n)]:border-r-0"
-    >
+export const blogGridFourClassName =
+  "grid border-y border-[#20202c]/16 md:grid-cols-2 xl:grid-cols-4";
+
+// Right-border dividers have to match the grid's column count
+const columnBorders = {
+  3: "md:[&:nth-child(2n)]:border-r-0 xl:[&:nth-child(2n)]:border-r xl:[&:nth-child(3n)]:border-r-0",
+  4: "md:[&:nth-child(2n)]:border-r-0 xl:[&:nth-child(2n)]:border-r xl:[&:nth-child(4n)]:border-r-0",
+};
+
+export function BlogCard({
+  blog,
+  linked = true,
+  columns = 3,
+}: {
+  blog: BlogSummary;
+  // Unlinked cards are display-only: no article link and no arrow
+  linked?: boolean;
+  columns?: 3 | 4;
+}) {
+  const baseClassName = `flex h-full flex-col border-b border-[#20202c]/16 bg-[#f0f0ef] p-5 md:border-r md:border-[#20202c]/16 ${columnBorders[columns]}`;
+  const content = (
+    <>
       <div className="premium-media relative aspect-[16/10] overflow-hidden bg-[#101018]">
         {blog.image ? (
           <Image
@@ -64,13 +80,28 @@ export function BlogCard({ blog }: { blog: BlogSummary }) {
         <span className="text-sm text-[#20202c]/64">
           {blog.authorName ?? "Sketchmonk"}
         </span>
-        <span
-          aria-hidden="true"
-          className="premium-arrow text-sm text-[#20202c]/38 transition duration-500 group-hover:text-[var(--signal-contrast)]"
-        >
-          -&gt;
-        </span>
+        {linked ? (
+          <span
+            aria-hidden="true"
+            className="premium-arrow text-sm text-[#20202c]/38 transition duration-500 group-hover:text-[var(--signal-contrast)]"
+          >
+            -&gt;
+          </span>
+        ) : null}
       </div>
+    </>
+  );
+
+  if (!linked) {
+    return <article className={baseClassName}>{content}</article>;
+  }
+
+  return (
+    <Link
+      href={`/blogs/${blog.slug}`}
+      className={`interactive-card premium-sheen motion-press group transition duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] hover:bg-[#f7f7f4] ${baseClassName}`}
+    >
+      {content}
     </Link>
   );
 }

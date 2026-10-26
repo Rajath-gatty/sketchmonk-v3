@@ -1,9 +1,11 @@
 "use client";
 
 import React, { useState, FormEvent } from "react";
+import { useRouter } from "next/navigation";
 import { Check, Loader2 } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { sendContactEnquiry } from "@/app/contact-us/actions";
+import { THANK_YOU_PATH } from "@/app/thank-you/access";
 import {
   COUNTRY_CODES,
   COUNTRY_OPTIONS,
@@ -21,6 +23,8 @@ export default function ContactForm({
 }: {
   initialServices?: string[];
 }) {
+  const router = useRouter();
+
   // Form states
   const [selectedServices, setSelectedServices] = useState<string[]>(initialServices);
   const [fullName, setFullName] = useState("");
@@ -35,7 +39,6 @@ export default function ContactForm({
 
   // Status states
   const [isSubmitting, setIsSubmitting] = useState(false);
-  const [isSuccess, setIsSuccess] = useState(false);
   const [errors, setErrors] = useState<ContactFormErrors>({});
 
   const clearError = (key: keyof ContactFormErrors) => {
@@ -93,56 +96,17 @@ export default function ContactForm({
     try {
       const result = await sendContactEnquiry({ ...values, website });
       if (result.ok) {
-        setIsSuccess(true);
-      } else {
-        showErrors(result.errors);
+        // Stay locked while navigating so the form can't be sent twice
+        router.push(THANK_YOU_PATH);
+        return;
       }
+      showErrors(result.errors);
     } catch (err) {
       console.error("Submission failed", err);
       setErrors({ submit: "Something went wrong. Please try again." });
-    } finally {
-      setIsSubmitting(false);
     }
+    setIsSubmitting(false);
   };
-
-  const resetForm = () => {
-    setSelectedServices(initialServices);
-    setFullName("");
-    setCountry(DEFAULT_COUNTRY);
-    setPhone("");
-    setEmail("");
-    setCompanyName("");
-    setMessage("");
-    setConsent(false);
-    setWebsite("");
-    setIsSuccess(false);
-    setErrors({});
-  };
-
-  if (isSuccess) {
-    return (
-      <div className="flex min-h-[300px] flex-col items-center justify-center text-center animate-fade-in">
-        <div className="text-emerald-600 dark:text-emerald-400 scale-100 transition animate-bounce">
-          <Check className="h-16 w-16 stroke-[3]" />
-        </div>
-        <h2 className="mt-6 text-2xl font-semibold text-[#20202c] dark:text-[#f4f4f1]">
-          Inquiry Sent!
-        </h2>
-        <p className="mt-4 max-w-md text-sm leading-relaxed text-[#626268] dark:text-zinc-400">
-          Thank you, <strong className="text-[#20202c] dark:text-white">{fullName}</strong>.
-          Your inquiry for <strong className="text-[#20202c] dark:text-white">{selectedServices.join(", ")}</strong> has been received.
-          Our friendly team will get back to you within 24 Hours.
-        </p>
-        <button
-          type="button"
-          onClick={resetForm}
-          className="interactive-lift motion-press mt-8 bg-[#20202c] dark:bg-[#f4f4f1] border border-[#20202c] dark:border-[#f4f4f1] px-8 py-3.5 text-xs font-semibold uppercase tracking-wider text-[#f4f4f1] dark:text-[#20202c] transition duration-300 hover:bg-transparent dark:hover:bg-transparent hover:text-[#20202c] dark:hover:text-[#f4f4f1] cursor-pointer"
-        >
-          Send another message
-        </button>
-      </div>
-    );
-  }
 
   return (
     <form

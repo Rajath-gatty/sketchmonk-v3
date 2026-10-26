@@ -263,9 +263,9 @@ export const team = [
 
 export const advisors = [
   {
-    name: "Naresh Kurup",
-    role: "Brand / Marketing Communications Strategist",
-    image: "/media/advisors/naresh.png",
+    name: "Sriram Govindan",
+    role: "Security Consultant\nEx CEO - Anlyz (acquired by Trend Micro)",
+    image: "/media/advisors/sriram-govindan.png",
   },
   {
     name: "Rajesh Hariharan",
@@ -273,13 +273,13 @@ export const advisors = [
     image: "/media/advisors/rajesh.png",
   },
   {
-    name: "Sriram Govindan",
-    role: "Ex CEO - Anlyz (acquired by Trend Micro)\nCEO - Stealth Startup",
-    image: "/media/advisors/sriram-govindan.png",
-  },
-  {
     name: "Bhageshvar Mohan",
     role: "CEO - Iterative Research\nCo-Founder - Roni Analytics",
     image: "/media/advisors/bhageshvar-mohan.png",
+  },
+  {
+    name: "Naresh Kurup",
+    role: "Brand / Marketing Communications Strategist",
+    image: "/media/advisors/naresh.png",
   },
 ] as const;
