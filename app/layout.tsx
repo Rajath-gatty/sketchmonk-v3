@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono, Inter } from "next/font/google";
-import Script from "next/script";
 import { JsonLd } from "./components/page-sections";
 import { SiteFooter, SiteNav } from "./components/site-chrome";
 import { ThemeProvider } from "./components/theme-provider";
@@ -59,6 +58,22 @@ export default function RootLayout({
       className={cn("h-full", "antialiased", geistSans.variable, geistMono.variable, "font-sans", inter.variable)}
     >
       <head>
+        {/* Google tag (gtag.js): plain tags so it's in the server HTML, as Google
+            asks. next/script and @next/third-parties inject it after hydration. */}
+        {/* eslint-disable-next-line @next/next/next-script-for-ga */}
+        <script async src="https://www.googletagmanager.com/gtag/js?id=AW-18536849900" />
+        <script
+          id="google-gtag"
+          dangerouslySetInnerHTML={{
+            __html: `
+              window.dataLayer = window.dataLayer || [];
+              function gtag(){dataLayer.push(arguments);}
+              gtag('js', new Date());
+
+              gtag('config', 'AW-18536849900');
+            `,
+          }}
+        />
         <meta name="theme-color" content="#e4dbff" />
         <link rel="alternate" type="text/plain" href="/llms.txt" />
         <link rel="alternate" type="text/markdown" href="/static-content.md" />
@@ -67,20 +82,6 @@ export default function RootLayout({
         <link rel="alternate" type="text/markdown" href="/ai-faq.md" />
       </head>
       <body className="flex min-h-full flex-col">
-        {/* Google tag (gtag.js) */}
-        <Script
-          src="https://www.googletagmanager.com/gtag/js?id=AW-18536849900"
-          strategy="afterInteractive"
-        />
-        <Script id="google-gtag" strategy="afterInteractive">
-          {`
-            window.dataLayer = window.dataLayer || [];
-            function gtag(){dataLayer.push(arguments);}
-            gtag('js', new Date());
-
-            gtag('config', 'AW-18536849900');
-          `}
-        </Script>
         <ThemeProvider>
           <JsonLd
             data={{
