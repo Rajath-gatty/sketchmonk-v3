@@ -4,7 +4,7 @@ import { useEffect, useRef } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { company, footerLinkGroups, primaryNav } from "../content/site";
+import { company, footerLinkGroups, offices, primaryNav } from "../content/site";
 
 export function SiteNav() {
   const pathname = usePathname();
@@ -56,9 +56,20 @@ export function SiteFooter() {
           <p className="mt-5 max-w-md text-sm leading-6 text-zinc-400">
             {company.description}
           </p>
-          <p className="mt-5 font-mono text-xs uppercase tracking-[0.18em] text-zinc-500">
-            {company.location}
-          </p>
+          <div className="mt-6 grid max-w-md gap-4">
+            {offices.map((office) => (
+              <div key={office.label}>
+                <p className="font-mono text-xs uppercase tracking-[0.18em] text-zinc-500">
+                  {office.label}
+                </p>
+                {office.lines.map((line) => (
+                  <p key={line} className="mt-1 text-sm leading-6 text-zinc-400">
+                    {line}
+                  </p>
+                ))}
+              </div>
+            ))}
+          </div>
         </div>
         <div className="grid grid-cols-2 gap-x-5 gap-y-8 xl:grid-cols-5">
           {footerLinkGroups.map((group) => (

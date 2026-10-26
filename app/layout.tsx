@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono, Inter } from "next/font/google";
+import Script from "next/script";
 import { JsonLd } from "./components/page-sections";
 import { SiteFooter, SiteNav } from "./components/site-chrome";
 import { ThemeProvider } from "./components/theme-provider";
@@ -66,6 +67,20 @@ export default function RootLayout({
         <link rel="alternate" type="text/markdown" href="/ai-faq.md" />
       </head>
       <body className="flex min-h-full flex-col">
+        {/* Google tag (gtag.js) */}
+        <Script
+          src="https://www.googletagmanager.com/gtag/js?id=AW-18536849900"
+          strategy="afterInteractive"
+        />
+        <Script id="google-gtag" strategy="afterInteractive">
+          {`
+            window.dataLayer = window.dataLayer || [];
+            function gtag(){dataLayer.push(arguments);}
+            gtag('js', new Date());
+
+            gtag('config', 'AW-18536849900');
+          `}
+        </Script>
         <ThemeProvider>
           <JsonLd
             data={{

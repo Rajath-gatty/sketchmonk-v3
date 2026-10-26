@@ -16,6 +16,11 @@ export const company = {
     "Sketchmonk is a mission-critical product engineering company building AI automation, defence-sector software interfaces, cyber security products, robotics dashboards, and secure enterprise platforms.",
 };
 
+export const offices = [
+  { label: "India", lines: [company.address] },
+  { label: "UAE", lines: ["One Zabeel, Dubai, UAE", "Shams, Sharjah, UAE"] },
+] as const;
+
 export const shareImage = {
   url: `${siteUrl}${company.logo}`,
   width: 512,
