@@ -40,8 +40,9 @@ export function SiteNav() {
             </div>
           )}
           <div className="flex items-center gap-3">
+            {/* On PHP2Shell the CTA jumps to the assessment form on the page */}
             <Link
-              href="/contact-us"
+              href={minimal ? "#assessment" : "/contact-us"}
               className={`theme-button interactive-lift px-5 py-3 text-xs font-semibold uppercase tracking-[0.16em] transition duration-300 ${
                 minimal ? "inline-flex" : "hidden sm:inline-flex"
               }`}

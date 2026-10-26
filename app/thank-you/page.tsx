@@ -34,7 +34,7 @@ const CONTENT: Record<
   php2shell: {
     eyebrow: "Assessment Request Received",
     title: "Thank you. Your assessment is on its way.",
-    copy: "We will come back to you in 6 hours. Our engineering team will reach out to your work email to begin your infrastructure risk assessment.",
+    copy: "We will come back to you in 6 hours.",
     backHref: "/php2shell",
     backLabel: "Back to PHP2Shell",
   },
@@ -65,6 +65,16 @@ export default async function ThankYouPage() {
         </h1>
         <p className="premium-reveal premium-delay-2 mt-6 max-w-xl text-base leading-7 text-[#55555b] sm:text-lg">
           {content.copy}
+        </p>
+        <p className="premium-reveal premium-delay-2 mt-3 max-w-xl text-base leading-7 text-[#55555b] sm:text-lg">
+          Meanwhile, explore{" "}
+          <Link
+            href="/blogs"
+            className="font-medium text-[#20202c] underline decoration-[#20202c]/30 underline-offset-4 transition hover:decoration-[#20202c]"
+          >
+            our blogs
+          </Link>{" "}
+          for insights from our product, design, and engineering teams.
         </p>
         <div className="premium-reveal premium-delay-2 mt-10 flex flex-col gap-3 sm:flex-row">
           <Link
