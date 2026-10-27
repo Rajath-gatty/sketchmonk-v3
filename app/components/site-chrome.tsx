@@ -160,6 +160,13 @@ export function SiteFooter() {
   );
 }
 
+const focusAreas = [
+  { label: "AI automation", href: "/solutions/ai-automation" },
+  { label: "Defence systems", href: "/industries/defence" },
+  { label: "Cyber security", href: "/solutions/cyber-security" },
+  { label: "Robotics UX", href: "/industries/manufacturing" },
+];
+
 function SiteMenu({ pathname }: { pathname: string }) {
   const detailsRef = useRef<HTMLDetailsElement>(null);
 
@@ -226,16 +233,16 @@ function SiteMenu({ pathname }: { pathname: string }) {
               Focus areas
             </p>
             <div className="mt-5 grid grid-cols-2 gap-3">
-              {["AI automation", "Defence systems", "Cyber security", "Robotics UX"].map(
-                (item) => (
-                  <span
-                    key={item}
-                    className="theme-tile interactive-card px-3 py-4 text-sm font-medium"
-                  >
-                    {item}
-                  </span>
-                ),
-              )}
+              {focusAreas.map((item) => (
+                <Link
+                  key={item.href}
+                  href={item.href}
+                  onClick={handleLinkClick}
+                  className="theme-tile interactive-card px-3 py-4 text-sm font-medium transition hover:text-[var(--signal-contrast)]"
+                >
+                  {item.label}
+                </Link>
+              ))}
             </div>
           </div>
           <div>
