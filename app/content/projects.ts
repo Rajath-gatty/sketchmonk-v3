@@ -13,6 +13,19 @@ export type Project = {
   liveTitle?: string;
   featured: boolean;
   featuredWork?: boolean;
+  press?: ProjectPress;
+};
+
+export type ProjectPress = {
+  title: string;
+  copy: string[];
+  image: string;
+  imageAlt: string;
+  imageWidth: number;
+  imageHeight: number;
+  source: string;
+  href: string;
+  linkLabel: string;
 };
 
 export const projects: Project[] = [
@@ -43,6 +56,23 @@ export const projects: Project[] = [
     ],
     heroImage: "/media/projects/drdo.png",
     featured: true,
+    press: {
+      title:
+        "From concept to national TV: Our DRDO-DYSL project featured on Doordarshan",
+      copy: [
+        "Sketchmonk partnered hands-on with DRDO-DYSL to design and develop the face recognition system.",
+        "For this Category A technology, Sketchmonk delivered face recognition algorithm optimization, smart workflows, and end-to-end productization. Collaborating across teams, we built a robust, mission-critical, military-grade system and solution at lightning speed.",
+        "Proud to be part of innovation that serves and protects our nation.",
+      ],
+      image: "/media/drdo-dysl-instagram.jpeg",
+      imageAlt:
+        "DD News Instagram reel featuring the DRDO Young Scientist Lab face recognition system under disguise",
+      imageWidth: 1280,
+      imageHeight: 1120,
+      source: "DD News · Instagram",
+      href: "https://www.instagram.com/reel/DU3rxY8EoW3/",
+      linkLabel: "Watch on Instagram",
+    },
   },
   {
     slug: "cleanstart",
@@ -143,6 +173,22 @@ export const projects: Project[] = [
     ],
     heroImage: "/media/projects/drdo2.jpg",
     featured: true,
+    press: {
+      title: "Featured in Business Standard",
+      copy: [
+        "Our project with DRDO: The Smart Helmet. Sketchmonk partnered with Team DYSL on the design and development.",
+        "Infused hardware and software technology with advanced workflows that support battle-ready training, simulation and combat operations.",
+        "Honored to work on technology that serves the nation.",
+      ],
+      image: "/media/drdo-youtube.jpeg",
+      imageAlt:
+        "Business Standard video on DRDO's AI-powered smart helmet and facial recognition system at AI Impact Summit 2026",
+      imageWidth: 1600,
+      imageHeight: 980,
+      source: "Business Standard · YouTube",
+      href: "https://www.youtube.com/watch?v=k3i9kSBZOB0",
+      linkLabel: "Watch on YouTube",
+    },
   },
   {
     slug: "eventus",

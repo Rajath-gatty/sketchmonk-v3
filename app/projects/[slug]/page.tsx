@@ -190,6 +190,59 @@ export default async function ProjectPage({ params }: Props) {
           </div>
         </section>
 
+        {project.press ? (
+          <section className="section-band bg-[#e8e8e5] text-[#20202c]">
+            <div className="site-container grid gap-12 border-t border-[#20202c]/28 pt-7 lg:grid-cols-[1fr_1fr] lg:items-center">
+              <div className="max-w-3xl">
+                <p className="premium-reveal text-xs font-semibold uppercase tracking-[0.26em] text-[var(--signal-contrast)]">
+                  Press coverage
+                </p>
+                <h2 className="premium-reveal premium-delay-1 mt-5 text-3xl font-normal leading-[1.1] tracking-tight text-[#20202c] sm:text-5xl">
+                  {project.press.title}
+                </h2>
+                <div className="premium-reveal premium-delay-2 mt-6 space-y-5 text-lg leading-8 text-[#55555b]">
+                  {project.press.copy.map((paragraph) => (
+                    <p key={paragraph}>{paragraph}</p>
+                  ))}
+                </div>
+                <a
+                  href={project.press.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="interactive-lift motion-press mt-8 inline-flex w-fit border border-[#20202c]/70 px-5 py-3 text-xs font-semibold uppercase tracking-[0.14em] text-[#20202c] transition duration-300 hover:bg-[#20202c] hover:text-[#f4f4f1]"
+                >
+                  {project.press.linkLabel}
+                </a>
+              </div>
+
+              <a
+                href={project.press.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={`${project.press.linkLabel}: ${project.press.title}`}
+                className="premium-reveal premium-media group relative block overflow-hidden bg-[#101018]"
+                style={{
+                  aspectRatio: `${project.press.imageWidth} / ${project.press.imageHeight}`,
+                }}
+              >
+                <Image
+                  src={project.press.image}
+                  alt={project.press.imageAlt}
+                  fill
+                  sizes="(max-width: 1024px) 100vw, 50vw"
+                  className="object-cover transition duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.02]"
+                  unoptimized
+                />
+                <div className="absolute inset-x-0 bottom-0 bg-[linear-gradient(180deg,transparent,rgba(16,16,24,0.82))] p-5 text-[#f4f4f1] sm:p-6">
+                  <p className="text-xs font-semibold uppercase tracking-[0.22em] text-[#f4f4f1]/80">
+                    {project.press.source}
+                  </p>
+                </div>
+              </a>
+            </div>
+          </section>
+        ) : null}
+
         <section className="section-band bg-[#e8e8e5] text-[#20202c]">
           <div className="site-container grid gap-12 lg:grid-cols-[0.8fr_1.2fr]">
             <SectionIntro
@@ -219,6 +272,7 @@ export default async function ProjectPage({ params }: Props) {
             </div>
           </div>
         </section>
+
         <RelatedLinks
           title="Related solutions"
           links={project.relatedSolutions.map((solution) =>
