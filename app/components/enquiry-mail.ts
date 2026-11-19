@@ -46,42 +46,37 @@ function escapeHtml(value: string) {
     .replace(/'/g, "&#39;");
 }
 
-// Returns an error message for the visitor, or null once the mail is sent.
-export async function sendEnquiryMail({
-  heading,
+export type MailAttachment = { filename: string; content: Buffer };
+
+// Sends one mail through Resend. Without `to` it goes to the team inbox(es)
+// in RESEND_EMAIL. Returns an error message for the visitor, or null once
+// the mail is sent.
+export async function sendMail({
+  to,
   subject,
   replyTo,
-  rows,
+  text,
+  html,
+  attachments,
 }: {
-  heading: string;
+  to?: string;
   subject: string;
   replyTo: string;
-  rows: [string, string][];
+  text: string;
+  html: string;
+  attachments?: MailAttachment[];
 }): Promise<string | null> {
   const apiKey = process.env.RESEND_API_KEY;
-  const recipients = process.env.RESEND_EMAIL?.split(",")
-    .map((address) => address.trim())
-    .filter(Boolean);
+  const recipients = to
+    ? [to]
+    : process.env.RESEND_EMAIL?.split(",")
+        .map((address) => address.trim())
+        .filter(Boolean);
 
   if (!apiKey || !recipients?.length) {
     console.error("Enquiry mail: RESEND_API_KEY or RESEND_EMAIL is not set.");
     return "Something went wrong. Please try again later.";
   }
-
-  const text = rows.map(([label, value]) => `${label}: ${value}`).join("\n");
-  const html = `
-    <h2 style="margin:0 0 16px;font-family:sans-serif">${escapeHtml(heading)}</h2>
-    <table cellpadding="8" style="border-collapse:collapse;font-family:sans-serif;font-size:14px">
-      ${rows
-        .map(
-          ([label, value]) => `
-        <tr>
-          <td style="vertical-align:top;font-weight:600;border-bottom:1px solid #eee">${label}</td>
-          <td style="border-bottom:1px solid #eee;white-space:pre-wrap">${escapeHtml(value)}</td>
-        </tr>`,
-        )
-        .join("")}
-    </table>`;
 
   const resend = new Resend(apiKey);
   const { error } = await resend.emails.send({
@@ -91,6 +86,7 @@ export async function sendEnquiryMail({
     subject,
     text,
     html,
+    attachments: attachments?.length ? attachments : undefined,
   });
 
   if (error) {
@@ -100,3 +96,49 @@ export async function sendEnquiryMail({
 
   return null;
 }
+
+// Renders a submission as a two-column table of label / value rows.
+export function renderEnquiryMail({
+  heading,
+  rows,
+}: {
+  heading: string;
+  rows: [string, string][];
+}) {
+  const text = rows.map(([label, value]) => `${label}: ${value}`).join("\n");
+  const html = `
+    <h2 style="margin:0 0 16px;font-family:sans-serif">${escapeHtml(heading)}</h2>
+    <table cellpadding="8" style="border-collapse:collapse;font-family:sans-serif;font-size:14px">
+      ${rows
+        .map(
+          ([label, value]) => `
+        <tr>
+          <td style="vertical-align:top;font-weight:600;border-bottom:1px solid #eee">${escapeHtml(label)}</td>
+          <td style="border-bottom:1px solid #eee;white-space:pre-wrap">${escapeHtml(value)}</td>
+        </tr>`,
+        )
+        .join("")}
+    </table>`;
+
+  return { text, html };
+}
+
+// Mails a submission to the team.
+export async function sendEnquiryMail({
+  heading,
+  subject,
+  replyTo,
+  rows,
+  attachments,
+}: {
+  heading: string;
+  subject: string;
+  replyTo: string;
+  rows: [string, string][];
+  attachments?: MailAttachment[];
+}): Promise<string | null> {
+  const { text, html } = renderEnquiryMail({ heading, rows });
+  return sendMail({ subject, replyTo, text, html, attachments });
+}
+
+export { escapeHtml };

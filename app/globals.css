@@ -4,6 +4,29 @@
 
 @custom-variant dark (&:is(.dark *));
 
+/* AI transformation questionnaire (/aitranformationqa) tokens, from the
+   "SM" design system in Figma */
+@theme {
+  --color-qa-ink: #20202c;
+  --color-qa-surface: #ffffff;
+  --color-qa-paper: #f8f8f5;
+  --color-qa-tile: #ffffff;
+  --color-qa-line: #e3e3e0;
+  --color-qa-line-strong: #cfcfcc;
+  --color-qa-field: #949499;
+  --color-qa-muted: #626268;
+  --color-qa-faint: #717176;
+  --color-qa-disabled: #eaeae8;
+  --color-qa-signal: #e4dbff;
+  --color-qa-signal-contrast: #5c4a9d;
+  --color-qa-signal-subtle: #f3efff;
+  --color-qa-signal-line: #d8cff5;
+  --color-qa-amber: #f0b35a;
+  --color-qa-amber-soft: #fdf4e4;
+  --color-qa-amber-ink: #8a5a12;
+  --color-qa-danger: #b0121b;
+}
+
 :root {
   --ease-out-quart: cubic-bezier(0.25, 1, 0.5, 1);
   --ease-out-quint: cubic-bezier(0.22, 1, 0.36, 1);
@@ -869,4 +892,18 @@ details[open] .theme-panel {
   border: 0;
   border-top: 1px solid rgba(32, 32, 44, 0.16);
   margin-block: 2.5rem;
+}
+
+/* "Download a copy (PDF)" on the submitted questionnaire prints only its
+   answer summary, without the site chrome */
+@media print {
+  body:has([data-qa-print]) header,
+  body:has([data-qa-print]) footer {
+    display: none !important;
+  }
+
+  body:has([data-qa-print]) main {
+    padding-top: 0;
+    background: #fff;
+  }
 }
