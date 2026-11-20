@@ -45,7 +45,7 @@ function normalizeDetails(input: unknown): Details {
 }
 
 function inviteLink(role: Role) {
-  return `${siteUrl}/aitranformationqa?role=${role}`;
+  return `${siteUrl}/aitransformationqa?role=${role}`;
 }
 
 // The email inviting the other person to their part of the questionnaire.

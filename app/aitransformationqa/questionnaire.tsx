@@ -952,7 +952,7 @@ function Submitted({
   const copyLink = async () => {
     try {
       await navigator.clipboard.writeText(
-        `${window.location.origin}/aitranformationqa?role=${other.role}`,
+        `${window.location.origin}/aitransformationqa?role=${other.role}`,
       );
       setCopied(true);
     } catch {

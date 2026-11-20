@@ -7,7 +7,7 @@ export const metadata: Metadata = {
   description:
     "Tell us how your systems work so Sketchmonk can propose a realistic approach and an initial estimate for bringing AI agents into them.",
   alternates: {
-    canonical: "/aitranformationqa",
+    canonical: "/aitransformationqa",
   },
   // Shared by direct link with prospects, so kept out of search results
   robots: {
@@ -21,7 +21,7 @@ export default async function AiTransformationQaPage({
 }: {
   searchParams: Promise<Record<string, string | string[] | undefined>>;
 }) {
-  // Invite links open the right part: /aitranformationqa?role=technical
+  // Invite links open the right part: /aitransformationqa?role=technical
   const { role } = await searchParams;
 
   return (
