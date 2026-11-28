@@ -1,4 +1,5 @@
-import type { Metadata } from "next";
+import { pageMetadata } from "../content/metadata";
+import { breadcrumbSchema } from "../content/schema";
 import Image from "next/image";
 import Link from "next/link";
 import { Boxes, Cpu, ShieldCheck } from "lucide-react";
@@ -37,11 +38,12 @@ const engagementTracks = [
   "Deploy, optimize, and scale",
 ] as const;
 
-export const metadata: Metadata = {
+export const metadata = pageMetadata({
+  path: "/solutions",
   title: "Solutions | Sketchmonk Mission-Critical Product Engineering",
   description:
     "AI automation, defence systems, cyber security products, and enterprise platforms engineered for high-stakes teams.",
-};
+});
 
 export default function SolutionsPage() {
   return (
@@ -57,6 +59,7 @@ export default function SolutionsPage() {
             description: metadata.description,
           }}
         />
+        <JsonLd data={breadcrumbSchema([{ name: "Solutions", path: "/solutions" }])} />
         <PageHero
           eyebrow=""
           title="Technology systems for organizations operating at scale."

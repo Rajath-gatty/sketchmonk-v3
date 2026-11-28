@@ -18,7 +18,8 @@ import {
   readingMinutes,
   toBlogSummary,
 } from "../../content/blogs";
-import { company, siteUrl } from "../../content/site";
+import { breadcrumbSchema, organizationRef } from "../../content/schema";
+import { company, shareImage, siteUrl } from "../../content/site";
 import { BlogCard, BlogMeta, blogGridClassName } from "../blog-card";
 import { BlogSections } from "../blog-sections";
 
@@ -105,27 +106,29 @@ export default async function BlogPage({ params }: Props) {
           mainEntityOfPage: url,
           headline: blog.title,
           description: blogExcerpt(blog, 160),
-          image: banner ?? undefined,
-          datePublished: blog.publishedAt ?? blog.createdAt ?? undefined,
+          // Google wants an image on every article; fall back to the card
+          // thumbnail, then the site's share image.
+          image: banner ?? mediaUrl(blog.thumbnailImage?.url) ?? shareImage.url,
+          // Same date the page shows as "Published" (see blogDate).
+          datePublished: blogDate(blog) ?? undefined,
           dateModified: blog.updatedAt ?? undefined,
-          author: { "@type": "Person", name: authorName },
-          publisher: { "@id": `${siteUrl}/#organization` },
+          // Posts without a named author are credited to the company itself,
+          // not to a "Person" called Sketchmonk.
+          author: blog.author?.name
+            ? {
+                "@type": "Person",
+                name: blog.author.name,
+                ...(blog.author.designation ? { jobTitle: blog.author.designation } : {}),
+              }
+            : organizationRef,
+          publisher: organizationRef,
         }}
       />
       <JsonLd
-        data={{
-          "@context": "https://schema.org",
-          "@type": "BreadcrumbList",
-          itemListElement: [
-            {
-              "@type": "ListItem",
-              position: 1,
-              name: "Blogs",
-              item: `${siteUrl}/blogs`,
-            },
-            { "@type": "ListItem", position: 2, name: blog.title, item: url },
-          ],
-        }}
+        data={breadcrumbSchema([
+          { name: "Blogs", path: "/blogs" },
+          { name: blog.title, path: `/blogs/${blog.slug}` },
+        ])}
       />
 
       <section className="page-hero-band bg-[#e8e8e5] text-[#20202c]">

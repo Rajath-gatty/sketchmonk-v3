@@ -1,4 +1,3 @@
-import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import {
@@ -9,25 +8,27 @@ import {
   SectionIntro,
 } from "../components/page-sections";
 import { getBlogs, toBlogSummary, type BlogSummary } from "../content/blogs";
+import { pageMetadata } from "../content/metadata";
+import { breadcrumbSchema, organizationRef } from "../content/schema";
 import { company, siteUrl } from "../content/site";
 import { BlogMeta } from "./blog-card";
 import { BlogList } from "./blog-list";
+import { paginateBlogs } from "./pagination";
 
 // ISR: re-check Strapi for new/updated posts every 5 minutes.
 export const revalidate = 300;
 
-export const metadata: Metadata = {
+export const metadata = pageMetadata({
+  path: "/blogs",
   title: "Blogs | Sketchmonk Insights on Product Engineering, AI & Design",
   description:
     "Stay updated with industry insights and trends on Sketchmonk's blog. Explore expert articles on UI/UX design, web development, AI automation, and mobile app strategy.",
-  alternates: {
-    canonical: "/blogs",
-  },
-};
+});
 
 export default async function BlogsPage() {
   const blogs = (await getBlogs()).map(toBlogSummary);
-  const [featured, ...rest] = blogs;
+  const pagination = paginateBlogs(blogs, 1);
+  const { featured } = pagination;
 
   return (
     <PageShell>
@@ -39,7 +40,7 @@ export default async function BlogsPage() {
           url: `${siteUrl}/blogs`,
           name: `${company.name} Blog`,
           description: metadata.description,
-          publisher: { "@id": `${siteUrl}/#organization` },
+          publisher: organizationRef,
           blogPost: blogs.slice(0, 20).map((blog) => ({
             "@type": "BlogPosting",
             headline: blog.title,
@@ -47,6 +48,7 @@ export default async function BlogsPage() {
           })),
         }}
       />
+      <JsonLd data={breadcrumbSchema([{ name: "Blogs", path: "/blogs" }])} />
       <PageHero
         eyebrow="Insights"
         title="Our Blogs"
@@ -56,7 +58,7 @@ export default async function BlogsPage() {
       {featured ? (
         <>
           <FeaturedBlog blog={featured} />
-          {rest.length ? (
+          {pagination.items.length ? (
             <section className="section-band bg-[#e8e8e5] text-[#20202c]">
               <div className="site-container border-t border-[#20202c]/28 pt-7">
                 <SectionIntro
@@ -65,7 +67,7 @@ export default async function BlogsPage() {
                   copy="Field notes, playbooks, and perspectives from the people building with our clients."
                 />
                 <div className="mt-12">
-                  <BlogList blogs={rest} />
+                  <BlogList page={1} pagination={pagination} />
                 </div>
               </div>
             </section>

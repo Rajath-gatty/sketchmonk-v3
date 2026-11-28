@@ -3,6 +3,7 @@ import { Geist, Geist_Mono, Inter } from "next/font/google";
 import { JsonLd } from "./components/page-sections";
 import { SiteFooter, SiteNav } from "./components/site-chrome";
 import { ThemeProvider } from "./components/theme-provider";
+import { organizationSchema } from "./content/schema";
 import { company, shareImage, siteUrl } from "./content/site";
 import "./globals.css";
 import { cn } from "@/lib/utils";
@@ -27,14 +28,12 @@ export const metadata: Metadata = {
   icons: {
     apple: company.logo,
   },
-  alternates: {
-    canonical: "/",
-  },
+  // No canonical or og:url here: every child would inherit them and point at
+  // the homepage. Indexed pages set their own through pageMetadata().
   openGraph: {
     title: "Sketchmonk | Mission-Critical Product Engineering & AI Automation",
     description:
       "Serious technology products for high-stakes operations across defence, cyber security, AI automation, robotics, and enterprise systems.",
-    url: siteUrl,
     siteName: "Sketchmonk",
     images: [shareImage],
     type: "website",
@@ -102,34 +101,8 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
           />
         </noscript>
         <ThemeProvider>
-          <JsonLd
-            data={{
-              "@context": "https://schema.org",
-              "@type": "Organization",
-              "@id": `${siteUrl}/#organization`,
-              name: company.name,
-              legalName: company.legalName,
-              url: siteUrl,
-              logo: `${siteUrl}${company.logo}`,
-              foundingDate: company.founded,
-              email: company.email,
-              telephone: company.phone,
-              address: company.address,
-              description: company.description,
-            }}
-          />
-          <JsonLd
-            data={{
-              "@context": "https://schema.org",
-              "@type": "WebSite",
-              "@id": `${siteUrl}/#website`,
-              name: company.name,
-              url: siteUrl,
-              publisher: {
-                "@id": `${siteUrl}/#organization`,
-              },
-            }}
-          />
+          {/* The one full Organization node; pages refer to it by @id. */}
+          <JsonLd data={organizationSchema()} />
           <SiteNav />
           {children}
           <SiteFooter />

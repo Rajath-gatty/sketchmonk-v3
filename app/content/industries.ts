@@ -270,7 +270,7 @@ export const industries2 = [
       "Omnichannel commerce solutions",
     ],
     projects: ["PocketBits", "Paisa"],
-    relatedSolutions: ["cyber-security", "business-solutions"],
+    relatedSolutions: ["cyber-security", "ecommerce-solutions"],
     faqs: [
       {
         question: "Can Sketchmonk build retail and commerce products?",

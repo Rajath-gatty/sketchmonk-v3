@@ -36,8 +36,6 @@ export type Solution = {
   slug: string;
   // Pre-selected in the contact form when arriving from this solution's CTA
   contactService?: ContactService;
-  aliases?: string[];
-  sourceUrl?: string;
   title: string;
   innerPageTitle?: string;
   eyebrow: string;
@@ -77,7 +75,6 @@ export const solutions: Solution[] = [
   {
     slug: "ai-automation",
     contactService: "AI and Automation",
-    sourceUrl: "https://sketchmonk.tech/services/ai-and-automation",
     title: "Intelligence That Executes",
     eyebrow: "AI and automation",
     description:
@@ -242,8 +239,6 @@ export const solutions: Solution[] = [
   {
     slug: "cyber-security",
     contactService: "Cybersecurity Products",
-    sourceUrl:
-      "https://sketchmonk.tech/services/cybersecurity-product-development",
     title: "Security Built Into Operations",
     innerPageTitle: "Cybersecurity Systems Built for Real Operations",
     eyebrow: "Cyber security",
@@ -406,7 +401,6 @@ export const solutions: Solution[] = [
   {
     slug: "saas-products",
     contactService: "Building SaaS Products",
-    sourceUrl: "https://sketchmonk.tech/services/building-saas-products",
     title: "Software Built to Scale",
     innerPageTitle: "SaaS Products Built to Scale",
     eyebrow: "SaaS products",
@@ -571,8 +565,6 @@ export const solutions: Solution[] = [
     slug: "business-solutions",
     contactService: "Business Solutions",
     hideRelatedProof: true,
-    aliases: ["enterprise-platforms"],
-    sourceUrl: "https://sketchmonk.tech/services/business-solution",
     title: "Operating Systems Layer Of An Organization",
     innerPageTitle: "Systems That Run the Enterprise",
     eyebrow: "Operational Software",
@@ -904,11 +896,9 @@ export const solutions: Solution[] = [
     relatedProjects: [],
   },
   {
-    slug: "trainning-and-learning",
+    slug: "training-and-learning",
     contactService: "Ed Tech",
     hideRelatedProof: true,
-    aliases: ["training-and-learning"],
-    sourceUrl: "https://sketchmonk.tech/services/trainning-and-learning",
     title: "Systems That Turn Knowledge Into Capability",
     innerPageTitle: "Systems That Turn Knowledge Into Capability",
     eyebrow: "Training & Learning Systems",
@@ -1071,8 +1061,6 @@ export const solutions: Solution[] = [
     slug: "healthcare-and-wellness",
     contactService: "Health Tech",
     hideRelatedProof: true,
-    aliases: ["healthcare", "wellness"],
-    sourceUrl: "https://sketchmonk.tech/services/healthcare-and-wellness",
     title: "Systems for Health, Performance, and Well-Being",
     innerPageTitle: "Systems for Health, Performance, and Well-Being",
     eyebrow: "Healthcare & Wellness",
@@ -1241,11 +1229,9 @@ export const solutions: Solution[] = [
     relatedProjects: ["financial-management-solution", "eventus", "quickdok"],
   },
   {
-    slug: "business-solutions",
+    slug: "ecommerce-solutions",
     contactService: "Ecommerce Solution",
     hideRelatedProof: true,
-    aliases: ["enterprise-platforms"],
-    sourceUrl: "https://sketchmonk.tech/services/business-solution",
     title: "Technology That Powers Modern Commerce",
     innerPageTitle: "Systems That Move Commerce Forward",
     eyebrow: "Commerce Systems",
@@ -1417,7 +1403,6 @@ export const solutions: Solution[] = [
   // -----------------------------------------------------------------------------------------------------------------------------------------------
   // {
   //   slug: "health-tech",
-  //   sourceUrl: "https://sketchmonk.tech/services/health-tech",
   //   title: "Building the Future of Healthcare",
   //   eyebrow: "HealthTech",
   //   description:
@@ -1542,7 +1527,6 @@ export const solutions: Solution[] = [
   // },
   // {
   //   slug: "ecommerce-solutions",
-  //   sourceUrl: "https://sketchmonk.tech/services/ecommerce-solution",
   //   title: "Commerce Beyond the Storefront",
   //   eyebrow: "Commerce & Retail",
   //   description:
@@ -1667,7 +1651,6 @@ export const solutions: Solution[] = [
   // },
   // {
   //   slug: "bespoke-websites",
-  //   sourceUrl: "https://sketchmonk.tech/services/bespoke-website",
   //   title: "Websites That Work. User flows That Convert.",
   //   eyebrow: "Bespoke websites",
   //   description:
@@ -1792,7 +1775,6 @@ export const solutions: Solution[] = [
   // },
   // {
   //   slug: "health-tech",
-  //   sourceUrl: "https://sketchmonk.tech/services/health-tech",
   //   title: "Technology for Better Care Delivery",
   //   eyebrow: "Healthcare",
   //   description:
@@ -1919,6 +1901,6 @@ export const solutions: Solution[] = [
 
 export function getSolution(slug: string) {
   return solutions.find(
-    (solution) => solution.slug === slug || solution.aliases?.includes(slug),
+    (solution) => solution.slug === slug,
   );
 }

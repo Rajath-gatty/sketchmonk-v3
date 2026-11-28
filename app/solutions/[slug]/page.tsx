@@ -13,18 +13,23 @@ import {
   RelatedLinks,
   SectionIntro,
 } from "../../components/page-sections";
-import { company, siteUrl } from "../../content/site";
+import { pageMetadata } from "../../content/metadata";
+import {
+  areaServedWorldwide,
+  breadcrumbSchema,
+  organizationRef,
+} from "../../content/schema";
+import { siteUrl } from "../../content/site";
 import { getSolution, solutions } from "../../content/solutions";
 
 type Props = {
   params: Promise<{ slug: string }>;
 };
 
+// Old and alternate slugs are permanent redirects in next.config.ts rather
+// than duplicate pages.
 export function generateStaticParams() {
-  return solutions.flatMap((solution) => [
-    { slug: solution.slug },
-    ...(solution.aliases ?? []).map((slug) => ({ slug })),
-  ]);
+  return solutions.map((solution) => ({ slug: solution.slug }));
 }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
@@ -35,13 +40,11 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     return {};
   }
 
-  return {
+  return pageMetadata({
+    path: `/solutions/${solution.slug}`,
     title: solution.metadataTitle,
     description: solution.metadataDescription,
-    alternates: {
-      canonical: `/solutions/${solution.slug}`,
-    },
-  };
+  });
 }
 
 export default async function SolutionPage({ params }: Props) {
@@ -75,35 +78,18 @@ export default async function SolutionPage({ params }: Props) {
             "@type": "Service",
             "@id": `${url}#service`,
             name: solution.title,
-            provider: {
-              "@type": "Organization",
-              name: company.name,
-              url: siteUrl,
-            },
-            areaServed: "Global",
+            url,
+            provider: organizationRef,
+            areaServed: areaServedWorldwide,
             serviceType: solution.title,
             description: solution.metadataDescription,
           }}
         />
         <JsonLd
-          data={{
-            "@context": "https://schema.org",
-            "@type": "BreadcrumbList",
-            itemListElement: [
-              {
-                "@type": "ListItem",
-                position: 1,
-                name: "Solutions",
-                item: `${siteUrl}/solutions`,
-              },
-              {
-                "@type": "ListItem",
-                position: 2,
-                name: solution.title,
-                item: url,
-              },
-            ],
-          }}
+          data={breadcrumbSchema([
+            { name: "Solutions", path: "/solutions" },
+            { name: solution.title, path: `/solutions/${solution.slug}` },
+          ])}
         />
         <PageHero
           eyebrow={solution.eyebrow}

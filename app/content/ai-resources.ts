@@ -1,6 +1,7 @@
 import { industries } from "./industries";
 import { projects, supportingProjects } from "./projects";
-import { company, metrics, priorityDomains, publicRoutes, siteUrl } from "./site";
+import { contentPageRoutes } from "./routes";
+import { aiResourceRoutes, company, metrics, priorityDomains, siteUrl } from "./site";
 import { solutions } from "./solutions";
 
 function bullets(items: readonly string[]) {
@@ -193,7 +194,7 @@ Location: ${company.location}
 Contact: ${company.email}
 
 ## Core Pages
-${publicRoutes.map((route) => `- ${siteUrl}${route}`).join("\n")}
+${[...contentPageRoutes(), ...aiResourceRoutes].map((route) => `- ${siteUrl}${route}`).join("\n")}
 
 ## Industries
 ${industries.map((industry) => `- ${industry.title}: ${industry.description}`).join("\n")}

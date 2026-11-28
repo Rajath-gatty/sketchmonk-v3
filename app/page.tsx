@@ -1,3 +1,6 @@
+import { JsonLd } from "./components/page-sections";
+import { pageMetadata } from "./content/metadata";
+import { websiteSchema } from "./content/schema";
 import { CapabilitiesSection } from "./home/sections/capabilities-section";
 import { DomainsSection } from "./home/sections/domains-section";
 import { EngagementSection } from "./home/sections/engagement-section";
@@ -8,9 +11,19 @@ import { ProofSection } from "./home/sections/proof-section";
 import RevealTextSection from "./home/sections/reveal-text-section";
 import { TrustMetricsSection } from "./home/sections/trust-metrics-section";
 
+export const metadata = pageMetadata({
+  path: "/",
+  title: "Sketchmonk | Mission-Critical Product Engineering & AI Automation",
+  description:
+    "Sketchmonk builds serious technology products for high-stakes operations across defence, cyber security, AI automation, robotics, fintech, healthcare, manufacturing, and retail.",
+  ogDescription:
+    "Serious technology products for high-stakes operations across defence, cyber security, AI automation, robotics, and enterprise systems.",
+});
+
 export default function Home() {
   return (
     <main className="min-h-screen overflow-hidden bg-background text-foreground">
+      <JsonLd data={websiteSchema()} />
       <HeroSection />
       <CapabilitiesSection />
       {/* <AutomationSection /> */}

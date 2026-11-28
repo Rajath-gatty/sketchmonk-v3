@@ -1,13 +1,16 @@
-import type { Metadata } from "next";
+import { pageMetadata } from "../content/metadata";
 import Link from "next/link";
-import { PageHero, PageShell, SectionIntro } from "../components/page-sections";
-import { publicRoutes } from "../content/site";
+import { JsonLd, PageHero, PageShell, SectionIntro } from "../components/page-sections";
+import { contentPageRoutes } from "../content/routes";
+import { breadcrumbSchema } from "../content/schema";
+import { aiResourceRoutes } from "../content/site";
 
-export const metadata: Metadata = {
+export const metadata = pageMetadata({
+  path: "/ai-content-index",
   title: "AI Content Index | Sketchmonk",
   description:
     "Human and machine-readable index of Sketchmonk pages, AI-agent markdown resources, portfolio proof, services, and FAQs.",
-};
+});
 
 const resourceDescriptions: Record<string, string> = {
   "/llms.txt": "Fast summary for LLM and AI-agent discovery.",
@@ -18,12 +21,15 @@ const resourceDescriptions: Record<string, string> = {
 };
 
 export default function AiContentIndexPage() {
-  const machineRoutes = publicRoutes.filter((route) => route.endsWith(".md") || route.endsWith(".txt"));
-  const humanRoutes = publicRoutes.filter((route) => !route.endsWith(".md") && !route.endsWith(".txt"));
+  const machineRoutes = aiResourceRoutes;
+  const humanRoutes = contentPageRoutes();
 
   return (
     <>
       <PageShell>
+        <JsonLd
+          data={breadcrumbSchema([{ name: "AI Content Index", path: "/ai-content-index" }])}
+        />
         <PageHero
           eyebrow="AI content index"
           title="Crawlable resources for search engines and AI agents."

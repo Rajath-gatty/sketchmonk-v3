@@ -1,8 +1,8 @@
-export const siteUrl = "https://sketchmonk.tech";
+export const siteUrl = "https://sketchmonk.com";
 
 export const company = {
   name: "Sketchmonk",
-  legalName: "SketchMonk",
+  legalName: "SketchMonk Private Limited",
   founded: "2011",
   location: "Bangalore, Karnataka, India",
   email: "sales@sketchmonk.com",
@@ -19,6 +19,35 @@ export const company = {
 export const offices = [
   { label: "India", lines: [company.address] },
   { label: "UAE", lines: ["One Zabeel, Dubai, UAE", "Shams, Sharjah, UAE"] },
+] as const;
+
+// The agreed address and phone for each office (28 Nov 2026). Structured data
+// reads these; the footer and contact page should switch to them as well.
+export const officeLocations = [
+  {
+    label: "India",
+    streetAddress: "Salarpuria Tower, Hosur Road, Koramangala",
+    locality: "Bengaluru",
+    region: "Karnataka",
+    postalCode: "560034",
+    country: "IN",
+    telephone: company.phone,
+  },
+  {
+    label: "UAE",
+    streetAddress: "6.13, Za'abeel 1, Zaa'beel Palace St",
+    locality: "Dubai",
+    region: "Dubai",
+    postalCode: null,
+    country: "AE",
+    telephone: "+971 58 546 5206",
+  },
+] as const;
+
+// Official profiles elsewhere (schema.org sameAs).
+export const socialProfiles = [
+  "https://www.linkedin.com/company/sketchmonk",
+  "https://clutch.co/profile/sketchmonk",
 ] as const;
 
 export const shareImage = {
@@ -182,40 +211,23 @@ export const testimonials = [
   }
 ] as const;
 
-export const publicRoutes = [
+// Fixed HTML pages. Solution, project, industry and blog URLs are derived from
+// their content (see app/content/routes.ts), so they can't drift out of date.
+export const staticPageRoutes = [
   "/",
   "/solutions",
-  "/solutions/ai-automation",
-  "/solutions/cyber-security",
-  "/solutions/business-solutions",
-  "/solutions/saas-products",
-  "/solutions/defensive-modernization",
-  "/solutions/ed-tech",
-  "/solutions/health-tech",
-  "/solutions/ecommerce-solutions",
-  "/solutions/bespoke-websites",
-  "/solutions/enterprise-platforms",
   "/projects",
-  "/projects/security-orchestrations-tool",
-  "/projects/dex",
-  "/projects/cultsport-campaign-website",
-  "/projects/financial-management-solution",
-  "/projects/drdo",
-  "/projects/eventus",
-  "/projects/anscer-robotics",
-  "/projects/pocketbits",
-  "/projects/cultfit",
-  "/projects/quickdok",
   "/industries",
-  "/industries/defence",
-  "/industries/manufacturing",
-  "/industries/retail",
-  "/industries/healthcare",
-  "/industries/fintech",
   "/about",
   "/blogs",
   "/php2shell",
+  "/contact-us",
   "/ai-content-index",
+] as const;
+
+// Plain-text and Markdown files for AI agents. Linked from the AI content
+// index and llms.txt, but kept out of the XML sitemap.
+export const aiResourceRoutes = [
   "/llms.txt",
   "/static-content.md",
   "/ai-services.md",

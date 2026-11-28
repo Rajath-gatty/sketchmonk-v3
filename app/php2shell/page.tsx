@@ -11,6 +11,11 @@ import {
 import { BlogCard, blogGridFourClassName } from "../blogs/blog-card";
 import { JsonLd, PageShell, SectionIntro } from "../components/page-sections";
 import { getBlogs, toBlogSummary } from "../content/blogs";
+import {
+  areaServedWorldwide,
+  breadcrumbSchema,
+  organizationRef,
+} from "../content/schema";
 import { company, siteUrl } from "../content/site";
 import AssessmentForm from "./assessment-form";
 import AssessmentPopup from "./assessment-popup";
@@ -109,12 +114,8 @@ export default async function Php2ShellPage() {
           name: "PHP2Shell Risk Mitigation & Migration",
           url,
           image: php2shellImage.url,
-          provider: {
-            "@type": "Organization",
-            name: company.name,
-            url: siteUrl,
-          },
-          areaServed: "Global",
+          provider: organizationRef,
+          areaServed: areaServedWorldwide,
           serviceType: "Vulnerability remediation and PHP to Node.js migration",
           description,
           offers: {
@@ -126,26 +127,7 @@ export default async function Php2ShellPage() {
           },
         }}
       />
-      <JsonLd
-        data={{
-          "@context": "https://schema.org",
-          "@type": "BreadcrumbList",
-          itemListElement: [
-            {
-              "@type": "ListItem",
-              position: 1,
-              name: "Home",
-              item: siteUrl,
-            },
-            {
-              "@type": "ListItem",
-              position: 2,
-              name: "PHP2Shell",
-              item: url,
-            },
-          ],
-        }}
-      />
+      <JsonLd data={breadcrumbSchema([{ name: "PHP2Shell", path: "/php2shell" }])} />
 
       {/* Hero: pulled up under the floating nav so the image runs full-bleed */}
       <section className="relative isolate -mt-24 flex min-h-[100svh] items-end overflow-hidden bg-[#0b0b0d] pb-20 pt-40 text-white sm:pb-24">

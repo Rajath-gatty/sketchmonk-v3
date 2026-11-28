@@ -14,7 +14,8 @@ import {
 } from "../../components/page-sections";
 import { CapabilitiesSection } from "./capabilities-section";
 import { getIndustry, industries } from "../../content/industries";
-import { siteUrl } from "../../content/site";
+import { pageMetadata } from "../../content/metadata";
+import { breadcrumbSchema } from "../../content/schema";
 
 type Props = {
   params: Promise<{ slug: string }>;
@@ -32,13 +33,11 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     return {};
   }
 
-  return {
+  return pageMetadata({
+    path: `/industries/${industry.slug}`,
     title: industry.metadataTitle,
     description: industry.metadataDescription,
-    alternates: {
-      canonical: `/industries/${industry.slug}`,
-    },
-  };
+  });
 }
 
 export default async function IndustryPage({ params }: Props) {
@@ -48,8 +47,6 @@ export default async function IndustryPage({ params }: Props) {
   if (!industry) {
     notFound();
   }
-
-  const url = `${siteUrl}/industries/${industry.slug}`;
 
   return (
     <>
@@ -69,24 +66,10 @@ export default async function IndustryPage({ params }: Props) {
           }}
         />
         <JsonLd
-          data={{
-            "@context": "https://schema.org",
-            "@type": "BreadcrumbList",
-            itemListElement: [
-              {
-                "@type": "ListItem",
-                position: 1,
-                name: "Industries",
-                item: `${siteUrl}/industries`,
-              },
-              {
-                "@type": "ListItem",
-                position: 2,
-                name: industry.title,
-                item: url,
-              },
-            ],
-          }}
+          data={breadcrumbSchema([
+            { name: "Industries", path: "/industries" },
+            { name: industry.title, path: `/industries/${industry.slug}` },
+          ])}
         />
         <PageHero
           eyebrow={industry.eyebrow}

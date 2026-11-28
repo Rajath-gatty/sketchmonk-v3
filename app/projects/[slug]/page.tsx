@@ -10,7 +10,9 @@ import {
   RelatedLinks,
   SectionIntro,
 } from "../../components/page-sections";
-import { company, siteUrl } from "../../content/site";
+import { pageMetadata } from "../../content/metadata";
+import { breadcrumbSchema, organizationRef } from "../../content/schema";
+import { siteUrl } from "../../content/site";
 import { getProject, projects } from "../../content/projects";
 
 type Props = {
@@ -29,13 +31,11 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     return {};
   }
 
-  return {
+  return pageMetadata({
+    path: `/projects/${project.slug}`,
     title: `${project.client} Project | Sketchmonk`,
     description: project.summary,
-    alternates: {
-      canonical: `/projects/${project.slug}`,
-    },
-  };
+  });
 }
 
 export default async function ProjectPage({ params }: Props) {
@@ -72,34 +72,17 @@ export default async function ProjectPage({ params }: Props) {
             "@type": "CreativeWork",
             "@id": `${url}#project`,
             name: `${project.client}: ${project.title}`,
+            url,
             about: project.capabilities,
-            creator: {
-              "@type": "Organization",
-              name: company.name,
-              url: siteUrl,
-            },
+            creator: organizationRef,
             description: project.summary,
           }}
         />
         <JsonLd
-          data={{
-            "@context": "https://schema.org",
-            "@type": "BreadcrumbList",
-            itemListElement: [
-              {
-                "@type": "ListItem",
-                position: 1,
-                name: "Projects",
-                item: `${siteUrl}/projects`,
-              },
-              {
-                "@type": "ListItem",
-                position: 2,
-                name: project.client,
-                item: url,
-              },
-            ],
-          }}
+          data={breadcrumbSchema([
+            { name: "Projects", path: "/projects" },
+            { name: project.client, path: `/projects/${project.slug}` },
+          ])}
         />
         <PageHero
           eyebrow=""

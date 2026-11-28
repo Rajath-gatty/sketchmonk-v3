@@ -1,4 +1,5 @@
-import type { Metadata } from "next";
+import { pageMetadata } from "../content/metadata";
+import { breadcrumbSchema } from "../content/schema";
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
@@ -145,11 +146,12 @@ const differentiators = [
   },
 ];
 
-export const metadata: Metadata = {
+export const metadata = pageMetadata({
+  path: "/industries",
   title: "Industries | Sketchmonk High-Stakes Product Engineering",
   description:
     "Sketchmonk designs and engineers operational software, intelligence platforms, and mission-critical systems across defense, cybersecurity, manufacturing, enterprise SaaS, commerce, healthcare, training, and FinTech.",
-};
+});
 
 export default function IndustriesPage() {
   return (
@@ -165,6 +167,7 @@ export default function IndustriesPage() {
             description: metadata.description,
           }}
         />
+        <JsonLd data={breadcrumbSchema([{ name: "Industries", path: "/industries" }])} />
         <PageHero
           eyebrow="Industries"
           title="Software Systems Built for Complex Operating Environments"

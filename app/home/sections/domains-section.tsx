@@ -51,12 +51,12 @@ const domainVisuals: Record<
   },
   "Fitness and wellness": {
     image: "/media/project-consumer-platform-photo.png",
-    href: "/projects/cultfit",
+    href: "/solutions/healthcare-and-wellness",
     note: "Engagement systems, wellness platforms, and consumer product loops.",
   },
   SaaS: {
     image: "/media/home/ai.png",
-    href: "/solutions/enterprise-platforms",
+    href: "/solutions/saas-products",
     note: "Durable product platforms, admin systems, and operating software.",
   },
 };

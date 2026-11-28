@@ -4,7 +4,7 @@ import "server-only";
  * Strapi blog data layer.
  *
  * Mirrors the old website's queries:
- *   list:   `${SERVER_URL}/blogs?populate=deep,6&pagination[limit]=100`
+ *   list:   `${SERVER_URL}/blogs?populate=deep,6&...` (paged, see fetchAllBlogs)
  *   detail: `${SERVER_URL}/blogs?filters[slug][$eq]=<slug>&populate=deep,6`
  *
  * Env:
@@ -55,12 +55,19 @@ export type BlogSummary = {
 
 const REVALIDATE_SECONDS = 300;
 const POPULATE = "populate=deep,6";
+// Strapi's default REST maxLimit; larger limits are silently capped to it.
+const STRAPI_PAGE_SIZE = 100;
+
+type StrapiList = {
+  data: unknown[];
+  meta?: { pagination?: { total?: number } };
+};
 
 function serverUrl() {
   return process.env.SERVER_URL?.replace(/\/+$/, "") ?? "";
 }
 
-async function strapiFetch(path: string): Promise<unknown[] | null> {
+async function strapiFetch(path: string): Promise<StrapiList | null> {
   const base = serverUrl();
 
   if (!base) {
@@ -78,8 +85,8 @@ async function strapiFetch(path: string): Promise<unknown[] | null> {
       return null;
     }
 
-    const json = (await response.json()) as { data?: unknown };
-    return Array.isArray(json.data) ? json.data : null;
+    const json = (await response.json()) as { data?: unknown; meta?: StrapiList["meta"] };
+    return Array.isArray(json.data) ? { data: json.data, meta: json.meta } : null;
   } catch (error) {
     console.error("[blogs] Strapi request failed", error);
     return null;
@@ -143,12 +150,37 @@ function blogTime(blog: Blog) {
   return value ? new Date(value).getTime() : 0;
 }
 
-export async function getBlogs(): Promise<Blog[]> {
-  const data = await strapiFetch(`/blogs?${POPULATE}&pagination[limit]=100`);
+/**
+ * Every post, fetched in pages of STRAPI_PAGE_SIZE. A single request would cap
+ * at 100 and silently drop the rest from the list, sitemap and static params.
+ */
+async function fetchAllBlogs(): Promise<unknown[]> {
+  const all: unknown[] = [];
 
-  if (!data) {
-    return [];
+  for (let start = 0; ; start += STRAPI_PAGE_SIZE) {
+    // A stable sort keeps offset pages from overlapping or skipping posts.
+    const page = await strapiFetch(
+      `/blogs?${POPULATE}&sort[0]=id:asc&pagination[start]=${start}&pagination[limit]=${STRAPI_PAGE_SIZE}`,
+    );
+
+    // On a failed later page, keep what loaded rather than emptying the blog.
+    if (!page) {
+      break;
+    }
+
+    all.push(...page.data);
+
+    const total = page.meta?.pagination?.total;
+    if (page.data.length < STRAPI_PAGE_SIZE || (total !== undefined && all.length >= total)) {
+      break;
+    }
   }
+
+  return all;
+}
+
+export async function getBlogs(): Promise<Blog[]> {
+  const data = await fetchAllBlogs();
 
   // Newest first (the old site reversed Strapi's ascending order).
   return data
@@ -163,7 +195,7 @@ export async function getBlogBySlug(slug: string): Promise<Blog | null> {
     `/blogs?filters[slug][$eq]=${encodeURIComponent(slug)}&${POPULATE}`,
   );
 
-  return data?.length ? toBlog(data[0]) : null;
+  return data?.data.length ? toBlog(data.data[0]) : null;
 }
 
 export function mediaUrl(url?: string | null) {

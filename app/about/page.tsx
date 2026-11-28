@@ -1,4 +1,5 @@
-import type { Metadata } from "next";
+import { pageMetadata } from "../content/metadata";
+import { breadcrumbSchema } from "../content/schema";
 import Image from "next/image";
 import {
   FinalCta,
@@ -11,11 +12,12 @@ import { advisors, company, metrics, siteUrl, team, testimonials } from "../cont
 import Link from "next/link";
 import { InsightsSection } from "./insights-section";
 
-export const metadata: Metadata = {
+export const metadata = pageMetadata({
+  path: "/about",
   title: "About Sketchmonk | Mission-Critical Product Engineering Company",
   description:
     "Founded in 2011 in Bangalore, Sketchmonk is a 25+ person product engineering company serving 300+ clients across serious technology domains.",
-};
+});
 
 export default function AboutPage() {
   return (
@@ -31,6 +33,7 @@ export default function AboutPage() {
             description: metadata.description,
           }}
         />
+        <JsonLd data={breadcrumbSchema([{ name: "About", path: "/about" }])} />
         <PageHero
           eyebrow="About"
           title="Founded in 2011. Built for serious product work."
