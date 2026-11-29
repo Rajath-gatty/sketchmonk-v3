@@ -177,7 +177,7 @@ export const industries: Industry[] = [
   },
 ];
 
-export const industries2 = [
+export const industries2: Industry[] = [
   {
     slug: "medtech",
     title: "MedTech & Healthcare Engineering",
@@ -197,9 +197,9 @@ export const industries2 = [
     relatedSolutions: ["cyber-security", "business-solutions"],
     faqs: [
       {
-        question: "Does Sketchmonk build FinTech products?",
+        question: "Does Sketchmonk build MedTech and healthcare products?",
         answer:
-          "Yes. Sketchmonk has FinTech experience across cryptocurrency trading, wallet flows, KYC-oriented onboarding, and financial dashboards.",
+          "Yes. Sketchmonk builds MedTech product systems, patient interfaces, clinical workflows, hardware-software integrations, and reliable medical technology platforms.",
       },
     ],
   },
@@ -209,7 +209,7 @@ export const industries2 = [
     eyebrow: "Learning & Growth",
     description:
       "Educational platforms, learning management systems (LMS), course delivery pipelines, skill assessment tools, and corporate training environments.",
-    metadataTitle: "Education & Corporate Training Product Engineering | Sketchmonk",
+    metadataTitle: "Education & Corporate Training Software | Sketchmonk",
     metadataDescription:
       "Sketchmonk builds educational platforms, LMS interfaces, corporate training systems, learning dashboards, skill assessment tools, and course delivery workflows.",
     systems: [
@@ -229,31 +229,6 @@ export const industries2 = [
     ],
   },
   {
-    slug: "health",
-    title: "Health & Wellness",
-    eyebrow: "Secure finance",
-    description:
-      "FinTech product experiences for wallets, trading, payments, KYC, analytics, dashboards, and secure mobile workflows.",
-    metadataTitle: "FinTech Product Engineering | Sketchmonk",
-    metadataDescription:
-      "Sketchmonk builds FinTech product systems including wallets, trading experiences, KYC flows, payment workflows, analytics, and dashboards.",
-    systems: [
-      "Trading and wallet applications",
-      "KYC and onboarding flows",
-      "Payment and transaction dashboards",
-      "Portfolio and analytics interfaces",
-    ],
-    projects: ["PocketBits", "Paisa"],
-    relatedSolutions: ["cyber-security", "business-solutions"],
-    faqs: [
-      {
-        question: "Can Sketchmonk build health and wellness products?",
-        answer:
-          "Yes. Sketchmonk builds health & wellness products, fitness tracking interfaces, wellness program platforms, lifestyle applications, and personal health systems.",
-      },
-    ],
-  },
-  {
     slug: "retail",
     title: "Retail & Commerce",
     eyebrow: "Commerce Ecosystem",
@@ -261,7 +236,7 @@ export const industries2 = [
       "E-commerce platforms, retail applications, customer engagement tools, inventory management interfaces, and omnichannel commerce systems.",
     metadataTitle: "Retail & Commerce Product Engineering | Sketchmonk",
     metadataDescription:
-      "Sketchmonk builds retail & commerce products including e-commerce platforms, retail applications, customer engagement tools, inventory management systems, and omnichannel commerce solutions.",
+      "Sketchmonk builds retail and commerce products: e-commerce platforms, retail apps, customer engagement tools, inventory systems and omnichannel commerce.",
     systems: [
       "E-commerce platforms",
       "Retail & POS applications",
@@ -279,38 +254,12 @@ export const industries2 = [
       },
     ],
   },
-  {
-    slug: "fintech",
-    title: "FinTech product systems",
-    eyebrow: "Secure finance",
-    description:
-      "FinTech product experiences for wallets, trading, payments, KYC, analytics, dashboards, and secure mobile workflows.",
-    metadataTitle: "FinTech Product Engineering | Sketchmonk",
-    metadataDescription:
-      "Sketchmonk builds FinTech product systems including wallets, trading experiences, KYC flows, payment workflows, analytics, and dashboards.",
-    systems: [
-      "Trading and wallet applications",
-      "KYC and onboarding flows",
-      "Payment and transaction dashboards",
-      "Portfolio and analytics interfaces",
-    ],
-    projects: ["PocketBits", "Paisa"],
-    relatedSolutions: ["cyber-security", "business-solutions"],
-    faqs: [
-      {
-        question: "Does Sketchmonk build FinTech products?",
-        answer:
-          "Yes. Sketchmonk has FinTech experience across cryptocurrency trading, wallet flows, KYC-oriented onboarding, and financial dashboards.",
-      },
-    ],
-  },
-]
+];
+
+/** Every industry with a page at /industries/{slug}. */
+export const allIndustries: Industry[] = [...industries, ...industries2];
 
 export function getIndustry(slug: string): Industry | undefined {
- const res = industries.find((industry) => industry.slug === slug);
- if(!res) {
-    return industries2.find((industry) => industry.slug === slug) as Industry | undefined;
- }
- return res;
+  return allIndustries.find((industry) => industry.slug === slug);
 }
 

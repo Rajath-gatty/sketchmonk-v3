@@ -735,7 +735,7 @@ export const solutions: Solution[] = [
       "We help organizations modernize aging software, reduce architectural risk, and build secure, maintainable systems.",
     metadataTitle: "Defensive Modernization | Sketchmonk",
     metadataDescription:
-      "Sketchmonk modernizes legacy software, remediates vulnerable dependencies and runtimes, and builds secure, maintainable architecture without disrupting operations.",
+      "Sketchmonk modernizes legacy software, fixes vulnerable dependencies and runtimes, and builds secure, maintainable architecture without disrupting operations.",
     summary:
       "We help organizations modernize aging software, reduce architectural risk, and build secure, maintainable systems without losing sight of the operations that depend on them.",
     heroImage: "/media/solutions/defensive-modernization.png",
@@ -906,7 +906,7 @@ export const solutions: Solution[] = [
       "Sketchmonk designs and engineers learning platforms, training ecosystems, simulation technologies, and AI-assisted knowledge systems that help organizations develop skills, improve readiness, and scale expertise.",
     metadataTitle: "Systems That Turn Knowledge Into Capability | Sketchmonk",
     metadataDescription:
-      "Sketchmonk builds tailored business solutions, enterprise platforms, SaaS workflows, admin systems, dashboards, portals, and integrations.",
+      "Sketchmonk designs and engineers learning platforms, training ecosystems, simulation tools and AI-assisted knowledge systems that build skills and readiness.",
     summary:
       "Sketchmonk designs and engineers operational platforms that connect people, processes, and data into systems organizations can scale and rely on.",
     heroImage: "/media/solutions/training-and-learning.webp",
@@ -1068,7 +1068,7 @@ export const solutions: Solution[] = [
       "Sketchmonk designs and engineers healthcare, wellness, and performance platforms that improve experiences, support training, and help organizations deliver better outcomes through technology.",
     metadataTitle: "Health and Wellness | Sketchmonk",
     metadataDescription:
-      "Sketchmonk designs and engineers healthcare, wellness, and performance platforms that improve experiences, support training, and help organizations deliver better outcomes through technology.",
+      "Sketchmonk designs and engineers healthcare, wellness and performance platforms that improve experiences, support training and deliver better outcomes.",
     summary:
       "Sketchmonk designs and engineers operational platforms that connect people, processes, and data into systems organizations can scale and rely on.",
     heroImage: "/media/solutions/healthcare.webp",
@@ -1239,7 +1239,7 @@ export const solutions: Solution[] = [
       "We build commerce platforms, retail ecosystems, operational tools, and AI-enabled systems that connect inventory, fulfillment, logistics, customer experiences, and business operations.",
     metadataTitle: "Technology That Powers Modern Commerce | Sketchmonk",
     metadataDescription:
-      "We build commerce platforms, retail ecosystems, operational tools, and AI-enabled systems that connect inventory, fulfillment, logistics, customer experiences, and business operations.",
+      "Sketchmonk builds commerce platforms, retail ecosystems and AI-enabled operations tools that connect inventory, fulfillment, logistics and customer experience.",
     summary:
       "Sketchmonk designs and engineers commerce platforms, marketplace ecosystems, supply chain solutions, and AI-powered operational systems that help organizations manage products, orders, logistics, and customer experiences at scale.",
     heroImage: "/media/solutions/commerce-system.webp",

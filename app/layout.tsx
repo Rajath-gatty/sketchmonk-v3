@@ -22,7 +22,7 @@ const geistMono = Geist_Mono({
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
-  title: "Sketchmonk | Mission-Critical Product Engineering & AI Automation",
+  title: "Sketchmonk | Mission-Critical Engineering & AI Automation",
   description:
     "Sketchmonk builds serious technology products for high-stakes operations across defence, cyber security, AI automation, robotics, fintech, healthcare, manufacturing, and retail.",
   icons: {
@@ -31,7 +31,7 @@ export const metadata: Metadata = {
   // No canonical or og:url here: every child would inherit them and point at
   // the homepage. Indexed pages set their own through pageMetadata().
   openGraph: {
-    title: "Sketchmonk | Mission-Critical Product Engineering & AI Automation",
+    title: "Sketchmonk | Mission-Critical Engineering & AI Automation",
     description:
       "Serious technology products for high-stakes operations across defence, cyber security, AI automation, robotics, and enterprise systems.",
     siteName: "Sketchmonk",

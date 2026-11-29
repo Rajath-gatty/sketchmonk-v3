@@ -1,26 +1,4 @@
-import { solutions } from "../content/solutions";
-
-const projectPositioning = "Loved by Users. Backed by Technology.";
-
-function buildStaticContentMarkdown() {
-  return `# Sketchmonk Static Content
-
-## Project Positioning
-
-${projectPositioning}
-
-## Service Summaries
-
-${solutions
-  .map(
-    (solution) => `### ${solution.title}
-
-${solution.summary}
-`,
-  )
-  .join("\n")}
-`;
-}
+import { buildStaticContentMarkdown } from "../content/ai-resources";
 
 export function GET() {
   return new Response(buildStaticContentMarkdown(), {
@@ -29,4 +7,3 @@ export function GET() {
     },
   });
 }
-

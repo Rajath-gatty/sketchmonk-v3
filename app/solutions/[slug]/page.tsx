@@ -17,6 +17,7 @@ import { pageMetadata } from "../../content/metadata";
 import {
   areaServedWorldwide,
   breadcrumbSchema,
+  faqPageSchema,
   organizationRef,
 } from "../../content/schema";
 import { siteUrl } from "../../content/site";
@@ -56,6 +57,7 @@ export default async function SolutionPage({ params }: Props) {
   }
 
   const url = `${siteUrl}/solutions/${solution.slug}`;
+  const faqSchema = faqPageSchema(solution.faqs, url);
   const serviceModules = solution.serviceModules ?? [];
 
   const featuredClientLogos = [
@@ -85,6 +87,7 @@ export default async function SolutionPage({ params }: Props) {
             description: solution.metadataDescription,
           }}
         />
+        {faqSchema ? <JsonLd data={faqSchema} /> : null}
         <JsonLd
           data={breadcrumbSchema([
             { name: "Solutions", path: "/solutions" },

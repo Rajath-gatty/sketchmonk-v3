@@ -235,43 +235,74 @@ export const aiResourceRoutes = [
   "/ai-faq.md",
 ] as const;
 
-export const team = [
+export type TeamMember = {
+  // Anchor on /about (/about#<slug>) and the Person's schema.org @id.
+  slug: string;
+  name: string;
+  role: string;
+  image: string;
+  // Optional until the business supplies them. The /about card and the Person
+  // schema leave out whatever is missing.
+  bio?: string;
+  credentials?: readonly string[];
+  linkedin?: string;
+};
+
+export const team: readonly TeamMember[] = [
   // {
+  //   slug: "francisco-ho",
   //   name: "Francisco Ho",
   //   role: "Director - APAC",
   //   image: "/media/team/person-1.webp",
   // },
   // {
+  //   slug: "mohit-ahuja",
   //   name: "Mohit Ahuja",
   //   role: "Director\nGrowth - UAE",
   //   image: "/media/team/person-2.webp",
   // },
   // {
+  //   slug: "arun-j",
   //   name: "Arun J",
   //   role: "Director - AI & Data\nEngineering - UAE",
   //   image: "/media/team/person-3.webp",
   // },
   {
+    slug: "fazil-vn",
     name: "Fazil VN",
     role: "Director - Strategy",
     image: "/media/team/person-4.webp",
   },
   {
+    slug: "akshay-r",
     name: "Akshay R",
     role: "Director - Product manager",
     image: "/media/team/person-5.webp",
   },
   {
+    slug: "midhun-p",
     name: "Midhun P",
     role: "Director - CTO",
     image: "/media/team/person-6.webp",
   },
   {
+    slug: "arjun-p",
     name: "Arjun P",
     role: "Director - Solutions Architect",
     image: "/media/team/person-7.webp",
   },
-] as const;
+];
+
+/** /about anchor for a team member's profile card. */
+export function teamMemberPath(member: TeamMember) {
+  return `/about#${member.slug}`;
+}
+
+/** The team member a Strapi blog author refers to, matched by name. */
+export function findTeamMember(name: string | null | undefined) {
+  const key = name?.trim().toLowerCase();
+  return key ? team.find((member) => member.name.toLowerCase() === key) : undefined;
+}
 
 export const advisors = [
   {

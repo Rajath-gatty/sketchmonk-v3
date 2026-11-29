@@ -37,7 +37,7 @@ const php2shellImage = {
 };
 
 export const metadata: Metadata = {
-  title: "PHP2Shell Vulnerability – Free PHP Risk Assessment | Sketchmonk",
+  title: "PHP2Shell Vulnerability – Free Risk Assessment | Sketchmonk",
   description,
   alternates: {
     canonical: "/php2shell",

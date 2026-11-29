@@ -33,7 +33,16 @@ const movedPages: [source: string, destination: string][] = [
   ["/projects/pocketbits", "/projects"],
   ["/projects/cultfit", "/projects"],
   ["/projects/quickdok", "/projects"],
+
+  // Industry pages: "health" was a half-copied FinTech entry
+  ["/industries/health", "/industries/healthcare"],
 ];
+
+const canonicalOrigin = "https://sketchmonk.com";
+const techHost = {
+  type: "host",
+  value: "(?:www\\.)?sketchmonk\\.tech",
+} as const;
 
 const nextConfig: NextConfig = {
   experimental: {
@@ -43,17 +52,28 @@ const nextConfig: NextConfig = {
       bodySizeLimit: "12mb",
     },
   },
+  // Rules are matched in order and the first match wins.
   async redirects() {
     return [
+      // Moved pages requested on a .tech host go straight to their new .com
+      // URL. Without these, they would hit the domain rule below first and
+      // take a second hop on .com.
+      ...movedPages.map(([source, destination]) => ({
+        source,
+        has: [techHost],
+        destination: `${canonicalOrigin}${destination}`,
+        permanent: true,
+      })),
       // sketchmonk.com is the one indexed domain. This only takes effect for
       // requests that reach this app on a .tech host; the DNS/host for
       // sketchmonk.tech must also be pointed here (or redirect with the path).
       {
         source: "/:path*",
-        has: [{ type: "host", value: "(?:www\\.)?sketchmonk\\.tech" }],
-        destination: "https://sketchmonk.com/:path*",
+        has: [techHost],
+        destination: `${canonicalOrigin}/:path*`,
         permanent: true,
       },
+      // On sketchmonk.com (and local or preview hosts), stay on the same host.
       ...movedPages.map(([source, destination]) => ({
         source,
         destination,

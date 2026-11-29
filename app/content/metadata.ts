@@ -11,6 +11,29 @@ type PageMetadataInput = {
   ogDescription?: string;
 };
 
+// Longer titles and descriptions get cut off in search results.
+const MAX_TITLE_LENGTH = 60;
+const MAX_DESCRIPTION_LENGTH = 160;
+
+/** Logs over-long titles and descriptions while developing; silent in production. */
+function warnIfTooLong(path: string, title: string, description: string) {
+  if (process.env.NODE_ENV === "production") {
+    return;
+  }
+
+  if (title.length > MAX_TITLE_LENGTH) {
+    console.warn(
+      `[metadata] ${path}: title is ${title.length} characters (max ${MAX_TITLE_LENGTH}): "${title}"`,
+    );
+  }
+
+  if (description.length > MAX_DESCRIPTION_LENGTH) {
+    console.warn(
+      `[metadata] ${path}: description is ${description.length} characters (max ${MAX_DESCRIPTION_LENGTH})`,
+    );
+  }
+}
+
 /**
  * Metadata for a page that should be indexed under its own URL.
  *
@@ -25,6 +48,8 @@ export function pageMetadata({
   ogTitle = title,
   ogDescription = description,
 }: PageMetadataInput): Metadata {
+  warnIfTooLong(path, title, description);
+
   return {
     title,
     description,

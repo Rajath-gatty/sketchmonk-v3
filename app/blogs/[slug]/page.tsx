@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import { notFound } from "next/navigation";
+import { notFound, permanentRedirect } from "next/navigation";
 import {
   FinalCta,
   JsonLd,
@@ -16,10 +16,23 @@ import {
   getBlogs,
   mediaUrl,
   readingMinutes,
+  relatedSolutions,
+  renamedBlogSlug,
   toBlogSummary,
+  type BlogSolutionLink,
 } from "../../content/blogs";
-import { breadcrumbSchema, organizationRef } from "../../content/schema";
-import { company, shareImage, siteUrl } from "../../content/site";
+import {
+  breadcrumbSchema,
+  organizationRef,
+  personSchema,
+} from "../../content/schema";
+import {
+  company,
+  findTeamMember,
+  shareImage,
+  siteUrl,
+  teamMemberPath,
+} from "../../content/site";
 import { BlogCard, BlogMeta, blogGridClassName } from "../blog-card";
 import { BlogSections } from "../blog-sections";
 
@@ -35,19 +48,34 @@ export async function generateStaticParams() {
   return blogs.map((blog) => ({ slug: blog.slug }));
 }
 
+// Strapi has no post at this slug. A slug the post was renamed from gets a 308
+// to the new URL; anything else is a 404.
+function missingBlog(slug: string): never {
+  const renamed = renamedBlogSlug(slug);
+
+  if (renamed) {
+    permanentRedirect(`/blogs/${renamed}`);
+  }
+
+  notFound();
+}
+
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
   const blog = await getBlogBySlug(slug);
 
   if (!blog) {
-    return {};
+    missingBlog(slug);
   }
 
   const description = blogExcerpt(blog, 160) || blog.title;
   const image = mediaUrl(blog.bannerImage?.url);
 
   return {
-    title: `${blog.title} | Sketchmonk Blog`,
+    // No "| Sketchmonk Blog" suffix: og:site_name already names the site, and
+    // the post titles are long enough on their own. Strapi's optional seoTitle
+    // gives a shorter <title>; social cards keep the full title below.
+    title: blog.seoTitle?.trim() || blog.title,
     description,
     alternates: {
       canonical: `/blogs/${blog.slug}`,
@@ -75,16 +103,20 @@ export default async function BlogPage({ params }: Props) {
   const [blog, allBlogs] = await Promise.all([getBlogBySlug(slug), getBlogs()]);
 
   if (!blog) {
-    notFound();
+    missingBlog(slug);
   }
 
   const url = `${siteUrl}/blogs/${blog.slug}`;
   const banner = mediaUrl(blog.bannerImage?.url);
   const avatar = mediaUrl(blog.author?.avatar?.url);
   const authorName = blog.author?.name ?? company.name;
+  // Authors on the team link to their /about profile and share its Person @id.
+  const authorMember = findTeamMember(blog.author?.name);
+  const authorHref = authorMember ? teamMemberPath(authorMember) : undefined;
   const published = formatBlogDate(blogDate(blog));
   const updated = formatBlogDate(blog.updatedAt);
   const minutes = readingMinutes(blog);
+  const solutionLinks = relatedSolutions(blog);
   const related = allBlogs
     .filter((item) => item.slug !== blog.slug)
     .slice(0, 3)
@@ -112,15 +144,19 @@ export default async function BlogPage({ params }: Props) {
           // Same date the page shows as "Published" (see blogDate).
           datePublished: blogDate(blog) ?? undefined,
           dateModified: blog.updatedAt ?? undefined,
-          // Posts without a named author are credited to the company itself,
-          // not to a "Person" called Sketchmonk.
-          author: blog.author?.name
-            ? {
-                "@type": "Person",
-                name: blog.author.name,
-                ...(blog.author.designation ? { jobTitle: blog.author.designation } : {}),
-              }
-            : organizationRef,
+          // Team members get their full profile (url, sameAs, worksFor).
+          // Other named authors get a plain Person. Posts without an author
+          // are credited to the company itself, not to a "Person" called
+          // Sketchmonk.
+          author: authorMember
+            ? personSchema(authorMember)
+            : blog.author?.name
+              ? {
+                  "@type": "Person",
+                  name: blog.author.name,
+                  ...(blog.author.designation ? { jobTitle: blog.author.designation } : {}),
+                }
+              : organizationRef,
           publisher: organizationRef,
         }}
       />
@@ -158,6 +194,7 @@ export default async function BlogPage({ params }: Props) {
               name={authorName}
               designation={blog.author?.designation}
               avatar={avatar}
+              href={authorHref}
             />
             <BlogMeta date={published} readingMinutes={minutes} />
           </div>
@@ -202,6 +239,7 @@ export default async function BlogPage({ params }: Props) {
                 {blogExcerpt(blog, 400)}
               </p>
             )}
+            <RelatedSolutions links={solutionLinks} />
           </article>
 
           <aside className="h-fit lg:sticky lg:top-28">
@@ -215,6 +253,7 @@ export default async function BlogPage({ params }: Props) {
                     name={authorName}
                     designation={blog.author?.designation}
                     avatar={avatar}
+                    href={authorHref}
                     size="lg"
                   />
                 </div>
@@ -263,15 +302,58 @@ export default async function BlogPage({ params }: Props) {
   );
 }
 
+// Links the post to the service pages it relates to (see relatedSolutions).
+function RelatedSolutions({ links }: { links: BlogSolutionLink[] }) {
+  return (
+    <section
+      aria-labelledby="related-solutions"
+      className="mt-16 border-t border-[#20202c]/16 pt-8"
+    >
+      <h2
+        id="related-solutions"
+        className="text-xs font-semibold uppercase tracking-[0.22em] text-[var(--signal-contrast)]"
+      >
+        {links.length > 1 ? "Related solutions" : "Related solution"}
+      </h2>
+      <div
+        className={`mt-6 grid border-y border-[#20202c]/16 ${
+          links.length > 1 ? "sm:grid-cols-2" : ""
+        }`}
+      >
+        {links.map((link) => (
+          <Link
+            key={link.href}
+            href={link.href}
+            className="interactive-card premium-sheen motion-press group relative block h-full overflow-hidden border-b border-[#20202c]/16 bg-[#f0f0ef] p-6 transition duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] last:border-b-0 hover:bg-[#f7f7f4] sm:border-b-0 sm:[&:not(:last-child)]:border-r"
+          >
+            <h3 className="text-xl font-normal leading-tight text-[#20202c]">
+              {link.label}
+            </h3>
+            <p className="mt-4 text-sm leading-6 text-[#626268]">
+              {link.description}
+            </p>
+            <span className="premium-arrow mt-6 inline-block text-sm text-[#20202c]/38 transition duration-500 group-hover:text-[var(--signal-contrast)]">
+              Explore -&gt;
+            </span>
+          </Link>
+        ))}
+      </div>
+    </section>
+  );
+}
+
 function AuthorBadge({
   name,
   designation,
   avatar,
+  href,
   size = "md",
 }: {
   name: string;
   designation?: string | null;
   avatar: string | null;
+  // Author profile (/about#<slug>); the name becomes a link when set.
+  href?: string;
   size?: "md" | "lg";
 }) {
   const dimension = size === "lg" ? 56 : 44;
@@ -301,7 +383,15 @@ function AuthorBadge({
         )}
       </div>
       <div>
-        <p className="text-base text-[#20202c]">{name}</p>
+        <p className="text-base text-[#20202c]">
+          {href ? (
+            <Link href={href} rel="author" className="interactive-link">
+              {name}
+            </Link>
+          ) : (
+            name
+          )}
+        </p>
         {designation ? (
           <p className="mt-1 text-sm text-[#626268]">{designation}</p>
         ) : null}

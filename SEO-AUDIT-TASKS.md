@@ -61,30 +61,37 @@ Only codebase tasks are assigned. The split follows **areas of the code**, so th
 
 ## Nikhil
 
-- [ ] `High` **Clean up `llms.txt`** (`app/content/ai-resources.ts:11`): the client list names PocketBits, CULT.FIT, QuickDok, BlockWiz, etc., which have no case-study pages. Link the live case studies (`/projects/<slug>`) instead, and add `/about`, `/blogs` and `/contact-us` to "Important pages".
-- [ ] `Medium` **Author E-E-A-T.**
-  - [ ] Add an author page (e.g. `/authors/arjun-p` or `/about#arjun-p`) with bio, credentials and LinkedIn.
-  - [ ] Add `author.url` and `author.sameAs` to the `BlogPosting` schema (`app/blogs/[slug]/page.tsx:117`). `jobTitle` is already set from Strapi's `designation`.
-  - [ ] Add bio / LinkedIn fields to `team` (`app/content/site.ts:238`), show them on `/about`, and emit `Person` entities for the directors (linked to the Organization via `worksFor`).
-- [ ] `Medium` **Shorten blog `<title>`s.** Drop the `| Sketchmonk Blog` suffix (`app/blogs/[slug]/page.tsx:51`) — `og:site_name` already names the site. For titles that are still over ~60 characters, consider an optional `seoTitle` field in Strapi and use it here when present.
-- [ ] `Medium` **Add contextual links from blog posts to services.** Add a "Related solution" block on blog posts that links `/solutions/defensive-modernization` and `/php2shell` (e.g. driven by a Strapi tag or category).
-- [ ] `Medium` **Remove the duplicate FinTech industry entry.** `fintech` exists in both `industries` and `industries2` (`app/content/industries.ts:143` and `:283`), and `/industries/health` renders FinTech copy (`app/content/routes.ts:6`). Remove the duplicate and either give `health` its own content or delete it. Land this before Rajath's industry content changes.
-- [ ] `Quick Win` **Add `FAQPage` schema to the solution pages** using the `solution.faqs` already rendered by `FaqBlock` (`app/solutions/[slug]/page.tsx:327`). Consider a shared `faqPageSchema()` helper in `app/content/schema.ts` and reuse it on the industry pages (`app/industries/[slug]/page.tsx:54`).
-- [ ] `Quick Win` **Proper social share images.** `pageMetadata()` (`app/content/metadata.ts`) and the root layout use the 512×512 favicon (`shareImage`, `app/content/site.ts:53`) with `twitter:card` "summary". Create a 1200×630 default OG image (or per-route `opengraph-image.tsx`), use it in `shareImage`, and switch to `summary_large_image`.
-- [ ] `Quick Win` **Use a real logo in the Organization schema.** `logo` points at `/favicon.png` (`app/content/schema.ts:25`); use a proper logo PNG.
-- [ ] `Quick Win` **Trim meta descriptions to ≤160 characters:**
+1. [x] `High` **Clean up `llms.txt`** (`app/content/ai-resources.ts:11`): the client list names PocketBits, CULT.FIT, QuickDok, BlockWiz, etc., which have no case-study pages. Link the live case studies (`/projects/<slug>`) instead, and add `/about`, `/blogs` and `/contact-us` to "Important pages".
+2. [x] `Medium` **Author E-E-A-T.** Code done; the `bio`, `credentials` and `linkedin` values in `team` are still empty until the business supplies them.
+  - [x] Add an author page (e.g. `/authors/arjun-p` or `/about#arjun-p`) with bio, credentials and LinkedIn. → `/about#<slug>` anchors on the leader cards.
+  - [x] Add `author.url` and `author.sameAs` to the `BlogPosting` schema (`app/blogs/[slug]/page.tsx:117`). Team authors (matched by name) now get the full `Person` from `personSchema()`.
+  - [x] Add bio / LinkedIn fields to `team` (`app/content/site.ts:238`), show them on `/about`, and emit `Person` entities for the directors (linked to the Organization via `worksFor`).
+3. [x] `Medium` **Shorten blog `<title>`s.** Suffix dropped and optional `seoTitle` supported; the Strapi field and per-post values are listed under "Blog content in Strapi". Drop the `| Sketchmonk Blog` suffix (`app/blogs/[slug]/page.tsx:51`) — `og:site_name` already names the site. For titles that are still over ~60 characters, consider an optional `seoTitle` field in Strapi and use it here when present.
+4. [x] `Medium` **Add contextual links from blog posts to services.** "Related solutions" cards at the end of each post, picked by keyword rules in `relatedSolutions()` (`app/content/blogs.ts`). Add a "Related solution" block on blog posts that links `/solutions/defensive-modernization` and `/php2shell` (e.g. driven by a Strapi tag or category).
+5. [x] `Medium` **Remove the duplicate FinTech industry entry.** Duplicate removed, `health` deleted and 308-redirected to `/industries/healthcare`, MedTech's copied FinTech FAQ replaced, and `allIndustries` used everywhere (incl. `/static-content.md`, which now uses the shared builder). `fintech` exists in both `industries` and `industries2` (`app/content/industries.ts:143` and `:283`), and `/industries/health` renders FinTech copy (`app/content/routes.ts:6`). Remove the duplicate and either give `health` its own content or delete it. Land this before Rajath's industry content changes.
+6. [x] `Quick Win` **Add `FAQPage` schema to the solution pages** (done via `faqPageSchema()`, also used on the industry pages) using the `solution.faqs` already rendered by `FaqBlock` (`app/solutions/[slug]/page.tsx:327`). Consider a shared `faqPageSchema()` helper in `app/content/schema.ts` and reuse it on the industry pages (`app/industries/[slug]/page.tsx:54`).
+7. [ ] `Quick Win` **Proper social share images.** *Waiting on design's 1200×630 image (decided 28 Nov 2026 not to generate cards in code). Once it arrives: add it to `public/`, point `shareImage` at it, and switch `twitter:card` to `summary_large_image` in `pageMetadata()` and the root layout.* `pageMetadata()` (`app/content/metadata.ts`) and the root layout use the 512×512 favicon (`shareImage`, `app/content/site.ts:53`) with `twitter:card` "summary". Create a 1200×630 default OG image (or per-route `opengraph-image.tsx`), use it in `shareImage`, and switch to `summary_large_image`.
+8. [ ] `Quick Win` **Use a real logo in the Organization schema.** *Waiting on design's logo file: Google needs at least 112×112 px, and the only other PNG (`logo-dark.png`) is 204×42.* `logo` points at `/favicon.png` (`app/content/schema.ts:25`); use a proper logo PNG.
+9. [x] `Quick Win` **Trim meta descriptions to ≤160 characters** (all 30 sitemap pages now ≤160 with no duplicates; `pageMetadata()` warns in dev when a title is >60 or a description is >160):
   - [ ] Homepage — 177 (`app/page.tsx:17`)
   - [ ] `/industries` — 215 (`app/industries/page.tsx:149`)
   - [ ] `/contact-us` — 172 (`app/contact-us/page.tsx:11`)
   - [ ] `/blogs` — 166 (`app/blogs/page.tsx:21`)
   - [ ] `/industries/retail` — 190, `/solutions/healthcare-and-wellness` — 191, `/solutions/ecommerce-solutions` — 184, `/solutions/defensive-modernization` — 163 (`app/content/industries.ts`, `app/content/solutions.ts`)
-- [ ] `Quick Win` **Trim titles to ~60 characters:** `/projects` 77 (`app/projects/page.tsx`), homepage 65, `/contact-us` 65, `/about` 63, `/blogs` 63, `/php2shell` 63, `/industries/education` 63.
-- [ ] `Quick Win` **Update the `/projects` meta description**: it lists PocketBits, QuickDok, BlockWiz, etc., which have no case-study pages (`app/projects/page.tsx:14`). Name the clients that do.
-- [ ] `Quick Win` **Expand `ai-faq.md` answers to 40–60 words**, each linking to the matching page (`buildFaqMarkdown`, `app/content/ai-resources.ts:141`).
-- [ ] `Optional` Add `SpeakableSpecification` to key pages (homepage, solution pages, blog posts).
-- [ ] `Optional` Add `HowTo` schema to step-based content (PHP2Shell four-phase framework). Google retired HowTo rich results in 2023, so the benefit is mainly for AI engines.
-- [ ] `Optional` Add a `LocalBusiness` / `ProfessionalService` node per office, if local search matters.
-- [ ] `Optional` When a blog slug changes in Strapi (e.g. the "word-press" slug), add the old → new 301 in `movedPages` (`next.config.ts:5`).
+10. [x] `Quick Win` **Trim titles to ~60 characters** (all 30 sitemap pages now ≤60, no duplicates): `/projects` 77 (`app/projects/page.tsx`), homepage 65, `/contact-us` 65, `/about` 63, `/blogs` 63, `/php2shell` 63, `/industries/education` 63.
+11. [x] `Quick Win` **Update the `/projects` meta description** (now names the five case-study clients; also moved the `/ai-services.md` and `/ai-portfolio.md` builders into `ai-resources.ts` and removed the unused copies): it lists PocketBits, QuickDok, BlockWiz, etc., which have no case-study pages (`app/projects/page.tsx:14`). Name the clients that do.
+12. [x] `Quick Win` **Expand `ai-faq.md` answers to 40–60 words** (6 answers, 45–52 words, each with links to the backing pages), each linking to the matching page (`buildFaqMarkdown`, `app/content/ai-resources.ts:141`).
+13. [x] `Optional` Add `SpeakableSpecification` to key pages (homepage, solution pages, blog posts).
+    - **Skipped (decided 2026-11-28):** Google's Speakable is still beta and only applies to news articles in US English on Google Assistant, so these pages don't qualify. No AI engine has said it reads Speakable markup. It would also add CSS selectors to the schema that break silently when the layout changes. Revisit only if Google opens it up beyond news.
+14. [x] `Optional` Add `HowTo` schema to step-based content (PHP2Shell four-phase framework). Google retired HowTo rich results in 2023, so the benefit is mainly for AI engines.
+    - **Skipped (decided 2026-11-28):** the four phases are a service Sketchmonk performs, not instructions the reader follows, so `HowTo` would misdescribe the page. Google no longer shows HowTo rich results. If it's ever wanted, the phases could go in the existing `Service` node (`app/php2shell/page.tsx`) as a `hasOfferCatalog`, built from the `phases` array.
+15. [ ] `Optional` Add a `LocalBusiness` / `ProfessionalService` node per office, if local search matters.
+    - **On hold (decided 2026-11-28), waiting for Rajath's NAP task and the business to confirm the office addresses.** Today `/contact-us` shows the India office as BTM Layout 560076 / `+91 95053 66819`, while `officeLocations` has Koramangala 560034 / `+91-888-411-5206`. Office markup on that page has to match the visible text, so building it now would add to the mismatch.
+    - **When unblocked:** add `officeSchema(office)` to `app/content/schema.ts`, built from `officeLocations`. Each office is a `ProfessionalService` with `@id` `/contact-us#office-in` or `#office-ae`, `parentOrganization` set to the Organization, plus address, phone, email, URL and opening hours (Mon–Fri 08:00–20:00). Render both as one `@graph` on `/contact-us`. Add `geo` / `hasMap` only with real coordinates and map links.
+16. [x] `Optional` When a blog slug changes in Strapi (e.g. the "word-press" slug), add the old → new 301 in `movedPages` (`next.config.ts:5`).
+    - **Done differently:** renamed posts go in `renamedBlogSlugs` (`app/content/blogs.ts`), not `movedPages`. The blog page sends a 308 to the new slug only when Strapi has no post at the old one. That means the code can ship before or after the Strapi rename and neither order breaks the post. A `movedPages` entry would send readers to a 404 if it deployed before the rename.
+    - **Already mapped:** `…-exploited-in-word-press-within-hours` → `…-exploited-in-wordpress-within-hours`. The redirect starts working once the slug is changed in Strapi.
+    - **Future renames:** add one `[old, new]` line to the map and keep the old lines. Unlike `movedPages`, this redirect drops query strings (such as `utm_*`); reading them would stop the page from being cached (ISR).
 
 ---
 
@@ -126,9 +133,23 @@ These come from the audit but aren't code changes. They are listed for reference
 
 ### Blog content in Strapi (CMS)
 
-- [ ] Shorten post titles to ≤60 characters, or fill in the new SEO title field. Longest today: 111 and 119 characters.
+- [ ] Add a short-text field named `seoTitle` to the Blog content type, then fill it in for each post. The site uses it for `<title>` when set (the post title stays as the H1, `og:title` and schema `headline`). Without the old `| Sketchmonk Blog` suffix the titles are 72–101 characters; the suggestions below are all ≤60:
+
+  | Post slug | Title length now | Suggested `seoTitle` | Length |
+  |---|---|---|---|
+  | `afraid-to-touch-the-code-…` | 79 | How Missing Type Safety Slows Down Legacy PHP Systems | 53 |
+  | `before-you-modernise-a-legacy-php-system-…` | 72 | Before Modernising Legacy PHP, Find Out What It Does | 52 |
+  | `file-inclusion-the-old-web-flaw-…` | 78 | File Inclusion: The Old Flaw Attackers Used on WordPress | 56 |
+  | `one-front-door-two-systems-…` | 93 | Secure Legacy PHP Modernisation, Route by Route | 47 |
+  | `paying-too-much-to-host-an-old-php-application-…` | 75 | Old PHP App Hosting Costs: Where the Money Really Goes | 54 |
+  | `the-big-bang-rewrite-…` | 87 | Big-Bang Rewrite: The Riskiest Way to Modernise | 47 |
+  | `tsb-2018-what-a-failed-migration-cutover-costs-…` | 101 | TSB 2018: What a Failed Migration Cutover Costs | 47 |
+  | `two-systems-one-login-…` | 88 | Secure Sessions While PHP and Node.js Run Side by Side | 54 |
+  | `unsupported-php-and-compliance-…` | 88 | Unsupported PHP vs PCI DSS, DPDP Act and Gulf Data Laws | 55 |
+  | `who-will-maintain-your-legacy-php-system-…` | 95 | Who Will Maintain Your Legacy PHP System in Five Years? | 55 |
 - [ ] Fill in `alternativeText` for images in the Strapi media library, including the author avatar.
-- [ ] Fix the slug that splits "word-press", and add the matching redirect in code.
+- [ ] Fix the slug that splits "word-press": change it to `file-inclusion-the-old-web-flaw-attackers-exploited-in-wordpress-within-hours` in Strapi. The redirect from the old slug is already in code (`renamedBlogSlugs`, `app/content/blogs.ts`), so this can be done at any time.
+- [ ] Before publishing, check the generated slug of any title containing brand names. Strapi's slug generator splits words at capital letters ("WordPress" → `word-press`, "JavaScript" → `java-script`, "TypeScript" → `type-script`). Fixing a slug after publishing needs a redirect. The existing `node-js` and `india-s` slugs read fine, so leave them.
 - [ ] Link the primary sources the posts already name: FCA final notice, PRA, CISA KEV, NIST CSF 2.0, W3Techs, PCI SSC, Stack Overflow Developer Survey, Martin Fowler / Thoughtworks, the UCL / Microsoft Research study, Patchstack.
 - [ ] Open each question-style section with a 40–60 word direct answer.
 - [ ] Replace repeated generic H2s ("The decision you're facing", "Could your website be next?") with topic-specific questions.

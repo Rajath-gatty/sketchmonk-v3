@@ -1,5 +1,5 @@
 import { pageMetadata } from "../content/metadata";
-import { breadcrumbSchema } from "../content/schema";
+import { breadcrumbSchema, personSchema } from "../content/schema";
 import Image from "next/image";
 import {
   FinalCta,
@@ -14,7 +14,7 @@ import { InsightsSection } from "./insights-section";
 
 export const metadata = pageMetadata({
   path: "/about",
-  title: "About Sketchmonk | Mission-Critical Product Engineering Company",
+  title: "About Sketchmonk | Mission-Critical Product Engineering",
   description:
     "Founded in 2011 in Bangalore, Sketchmonk is a 25+ person product engineering company serving 300+ clients across serious technology domains.",
 });
@@ -34,6 +34,12 @@ export default function AboutPage() {
           }}
         />
         <JsonLd data={breadcrumbSchema([{ name: "About", path: "/about" }])} />
+        <JsonLd
+          data={{
+            "@context": "https://schema.org",
+            "@graph": team.map(personSchema),
+          }}
+        />
         <PageHero
           eyebrow="About"
           title="Founded in 2011. Built for serious product work."
@@ -218,9 +224,14 @@ export default function AboutPage() {
             />
             <div className="premium-stagger mt-12 grid border-t border-l border-[#20202c]/16 sm:grid-cols-2 lg:grid-cols-3">
               {team.map((member) => (
+                // The id is the profile anchor that blog author links and the
+                // Person schema point at (/about#<slug>).
                 <div
                   key={member.name}
-                  className="flex items-center gap-5 p-6 bg-[#f0f0ef] border-r border-b border-[#20202c]/16"
+                  id={member.slug}
+                  className={`flex scroll-mt-28 gap-5 p-6 bg-[#f0f0ef] border-r border-b border-[#20202c]/16 target:bg-[#f8f8f6] ${
+                    member.bio ? "items-start" : "items-center"
+                  }`}
                 >
                   <div className="relative h-24 w-24 flex-shrink-0 overflow-hidden rounded-2xl">
                     <Image
@@ -238,6 +249,29 @@ export default function AboutPage() {
                     <p className="mt-1 whitespace-pre-line text-sm leading-normal text-[#68686d]">
                       {member.role}
                     </p>
+                    {member.bio ? (
+                      <p className="mt-3 text-sm leading-relaxed text-[#20202c]/80">
+                        {member.bio}
+                      </p>
+                    ) : null}
+                    {member.credentials?.length ? (
+                      <ul className="mt-3 space-y-1 text-xs leading-normal text-[#68686d]">
+                        {member.credentials.map((credential) => (
+                          <li key={credential}>{credential}</li>
+                        ))}
+                      </ul>
+                    ) : null}
+                    {member.linkedin ? (
+                      <a
+                        href={member.linkedin}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        aria-label={`${member.name} on LinkedIn`}
+                        className="interactive-link mt-3 inline-block text-xs font-semibold uppercase tracking-[0.16em] text-[var(--signal-contrast)]"
+                      >
+                        LinkedIn
+                      </a>
+                    ) : null}
                   </div>
                 </div>
               ))}

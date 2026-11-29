@@ -1,21 +1,4 @@
-import { solutions } from "../content/solutions";
-
-function buildServicesMarkdown() {
-  return `# Sketchmonk AI Services and Solutions
-
-${solutions
-  .map(
-    (solution) => `## ${solution.title}
-
-${solution.summary}
-
-Offerings:
-${solution.offerings.map((offering) => `- ${offering.title}: ${offering.description}`).join("\n")}
-`,
-  )
-  .join("\n")}
-`;
-}
+import { buildServicesMarkdown } from "../content/ai-resources";
 
 export function GET() {
   return new Response(buildServicesMarkdown(), {
@@ -24,4 +7,3 @@ export function GET() {
     },
   });
 }
-

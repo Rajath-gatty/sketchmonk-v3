@@ -13,9 +13,9 @@ import { TrustMetricsSection } from "./home/sections/trust-metrics-section";
 
 export const metadata = pageMetadata({
   path: "/",
-  title: "Sketchmonk | Mission-Critical Product Engineering & AI Automation",
+  title: "Sketchmonk | Mission-Critical Engineering & AI Automation",
   description:
-    "Sketchmonk builds serious technology products for high-stakes operations across defence, cyber security, AI automation, robotics, fintech, healthcare, manufacturing, and retail.",
+    "Sketchmonk builds mission-critical software for defence, cyber security, AI automation, robotics, fintech, healthcare, manufacturing and retail teams.",
   ogDescription:
     "Serious technology products for high-stakes operations across defence, cyber security, AI automation, robotics, and enterprise systems.",
 });

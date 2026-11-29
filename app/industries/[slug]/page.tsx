@@ -13,16 +13,16 @@ import {
   SectionIntro,
 } from "../../components/page-sections";
 import { CapabilitiesSection } from "./capabilities-section";
-import { getIndustry, industries } from "../../content/industries";
+import { allIndustries, getIndustry } from "../../content/industries";
 import { pageMetadata } from "../../content/metadata";
-import { breadcrumbSchema } from "../../content/schema";
+import { absoluteUrl, breadcrumbSchema, faqPageSchema } from "../../content/schema";
 
 type Props = {
   params: Promise<{ slug: string }>;
 };
 
 export function generateStaticParams() {
-  return industries.map((industry) => ({ slug: industry.slug }));
+  return allIndustries.map((industry) => ({ slug: industry.slug }));
 }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
@@ -48,23 +48,15 @@ export default async function IndustryPage({ params }: Props) {
     notFound();
   }
 
+  const faqSchema = faqPageSchema(
+    industry.faqs,
+    absoluteUrl(`/industries/${industry.slug}`),
+  );
+
   return (
     <>
       <PageShell>
-        <JsonLd
-          data={{
-            "@context": "https://schema.org",
-            "@type": "FAQPage",
-            mainEntity: industry.faqs.map((faq) => ({
-              "@type": "Question",
-              name: faq.question,
-              acceptedAnswer: {
-                "@type": "Answer",
-                text: faq.answer,
-              },
-            })),
-          }}
-        />
+        {faqSchema ? <JsonLd data={faqSchema} /> : null}
         <JsonLd
           data={breadcrumbSchema([
             { name: "Industries", path: "/industries" },

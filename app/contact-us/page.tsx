@@ -7,9 +7,9 @@ import ContactFormClient from "./contact-form-client";
 
 export const metadata = pageMetadata({
   path: "/contact-us",
-  title: "Contact Sketchmonk | Mission-Critical Product Engineering Company",
+  title: "Contact Sketchmonk | Mission-Critical Product Engineering",
   description:
-    "Have a project in mind? Contact Sketchmonk's friendly team in UAE and India to discuss AI automation, cybersecurity products, SaaS development, and custom design solutions.",
+    "Have a project in mind? Talk to Sketchmonk's team in India and the UAE about AI automation, cyber security products, SaaS or custom software development.",
   ogTitle: "Contact Sketchmonk | Get in Touch",
   ogDescription:
     "Have a project in mind? Contact Sketchmonk's friendly team in UAE and India to discuss custom software and AI systems.",

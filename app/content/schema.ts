@@ -1,6 +1,13 @@
 // Shared schema.org (JSON-LD) building blocks, so every page describes the
 // company, site and page trail the same way.
-import { company, officeLocations, siteUrl, socialProfiles } from "./site";
+import {
+  company,
+  officeLocations,
+  siteUrl,
+  socialProfiles,
+  teamMemberPath,
+  type TeamMember,
+} from "./site";
 
 export const organizationId = `${siteUrl}/#organization`;
 export const websiteId = `${siteUrl}/#website`;
@@ -44,6 +51,62 @@ export function organizationSchema() {
       availableLanguage: ["English"],
     })),
     sameAs: [...socialProfiles],
+  };
+}
+
+/**
+ * A team member as a schema.org Person tied to the Organization. The @id is
+ * their /about anchor, so blog posts and /about describe the same person.
+ * Has no @context: nest it, or wrap it in an @graph.
+ */
+export function personSchema(member: TeamMember) {
+  const url = absoluteUrl(teamMemberPath(member));
+
+  return {
+    "@type": "Person",
+    "@id": url,
+    name: member.name,
+    url,
+    jobTitle: member.role.replace(/\s*\n\s*/g, ", "),
+    image: absoluteUrl(member.image),
+    ...(member.bio ? { description: member.bio } : {}),
+    ...(member.credentials?.length
+      ? {
+          hasCredential: member.credentials.map((name) => ({
+            "@type": "EducationalOccupationalCredential",
+            name,
+          })),
+        }
+      : {}),
+    ...(member.linkedin ? { sameAs: [member.linkedin] } : {}),
+    worksFor: organizationRef,
+  };
+}
+
+/**
+ * FAQPage for questions shown on the page. Pass the same list the page renders,
+ * so the markup always matches the visible text. Null when there are none.
+ */
+export function faqPageSchema(
+  faqs: readonly { question: string; answer: string }[],
+  url: string,
+) {
+  if (!faqs.length) {
+    return null;
+  }
+
+  return {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "@id": `${url}#faq`,
+    mainEntity: faqs.map((faq) => ({
+      "@type": "Question",
+      name: faq.question,
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: faq.answer,
+      },
+    })),
   };
 }
 

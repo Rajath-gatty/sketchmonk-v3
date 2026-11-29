@@ -8,10 +8,9 @@ import { SupportingPortfolioSection } from "./sections/supporting-portfolio-sect
 
 export const metadata = pageMetadata({
   path: "/projects",
-  title:
-    "Projects | Sketchmonk Proof Across Defence, AI, Robotics, FinTech, Healthcare",
+  title: "Projects | Sketchmonk Case Studies in Defence, AI & Security",
   description:
-    "Sketchmonk project proof across DRDO, Eventus, ANSCER Robotics, PocketBits, CULT.FIT, QuickDok, Damensch, BlockWiz, IOPEX, Superfone, and Greatone.",
+    "Sketchmonk case studies: DRDO, Fort AI, Cleanstart, Anlyz x Trend Micro and Eventus, across defence, AI automation and cyber security products.",
 });
 
 export default function ProjectsPage() {

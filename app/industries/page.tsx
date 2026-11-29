@@ -150,7 +150,7 @@ export const metadata = pageMetadata({
   path: "/industries",
   title: "Industries | Sketchmonk High-Stakes Product Engineering",
   description:
-    "Sketchmonk designs and engineers operational software, intelligence platforms, and mission-critical systems across defense, cybersecurity, manufacturing, enterprise SaaS, commerce, healthcare, training, and FinTech.",
+    "Sketchmonk engineers operational software and mission-critical systems for defence, cyber security, manufacturing, healthcare, FinTech, retail and education.",
 });
 
 export default function IndustriesPage() {
