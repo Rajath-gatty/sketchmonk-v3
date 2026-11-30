@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import { imageAlt } from "../../content/image-alt";
 
 import { SectionIntro } from "../../components/page-sections";
 import { projects } from "../../content/projects";
@@ -25,7 +26,7 @@ export function FeaturedProjectsSection({
               <div className="premium-media relative min-h-52 overflow-hidden bg-[#101018]">
                 <Image
                   src={project.heroImage}
-                  alt=""
+                  alt={imageAlt(project.heroImage, `${project.client} project visual`)}
                   fill
                   sizes="(max-width: 768px) 100vw, (max-width: 1280px) 50vw, 33vw"
                   className="object-cover transition duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-105"

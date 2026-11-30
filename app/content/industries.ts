@@ -9,6 +9,11 @@ export type ResultsBanner = {
   backgroundColor: string;
 };
 
+export type IndustrySystem = {
+  title: string;
+  description: string;
+};
+
 export type Industry = {
   slug: string;
   title: string;
@@ -16,7 +21,8 @@ export type Industry = {
   description: string;
   metadataTitle: string;
   metadataDescription: string;
-  systems: string[];
+  // Each card on the industry page: a system type and one line about it.
+  systems: IndustrySystem[];
   numbers?: NumberStat[];
   projects: string[];
   // Slug strings link to /solutions/{slug}; objects allow custom labels/links (e.g. projects).
@@ -36,10 +42,26 @@ export const industries: Industry[] = [
     metadataDescription:
       "Sketchmonk builds mission-critical product interfaces, secure dashboards, robotics control surfaces, and operational software for defence-sector contexts.",
     systems: [
-      "Operational dashboards",
-      "Robotics control interfaces",
-      "Role-based workflow tools",
-      "Simulation and reporting surfaces",
+      {
+        title: "Operational dashboards",
+        description:
+          "Live views of assets, status and alerts, built so operators can read the situation at a glance and act under pressure.",
+      },
+      {
+        title: "Robotics control interfaces",
+        description:
+          "Control and telemetry surfaces for robotic and unmanned systems, with clear states, safe overrides and minimal training load.",
+      },
+      {
+        title: "Role-based workflow tools",
+        description:
+          "Workflows that show each role only what it needs, with access control and audit trails for sensitive operations.",
+      },
+      {
+        title: "Simulation and reporting surfaces",
+        description:
+          "Training, simulation and after-action reporting tools that turn exercises and field data into usable reports.",
+      },
     ],
     numbers: [
       { label: "A", value: "200 hours \u2192 15 seconds", description: "Reduction in operational data review time" },
@@ -76,10 +98,26 @@ export const industries: Industry[] = [
     metadataDescription:
       "Sketchmonk builds manufacturing operations dashboards, industrial monitoring interfaces, reporting systems, and automation workflows.",
     systems: [
-      "Production monitoring dashboards",
-      "Industrial automation interfaces",
-      "Alerting and reporting workflows",
-      "Facility and process visibility tools",
+      {
+        title: "Production monitoring dashboards",
+        description:
+          "Real-time views of lines, machines and output, so supervisors spot slowdowns and stoppages as they happen.",
+      },
+      {
+        title: "Industrial automation interfaces",
+        description:
+          "HMI-style screens for automated equipment that keep controls, readings and fault states easy to understand.",
+      },
+      {
+        title: "Alerting and reporting workflows",
+        description:
+          "Alerts routed to the right person, with escalation rules and shift, quality and compliance reports built in.",
+      },
+      {
+        title: "Facility and process visibility tools",
+        description:
+          "One view across plants, assets and processes, connecting sensor, ERP and maintenance data.",
+      },
     ],
     numbers: [
       { label: "A", value: "200 hours \u2192 15 seconds", description: "Reduction in mBOM approval time" },
@@ -113,10 +151,26 @@ export const industries: Industry[] = [
     metadataDescription:
       "Sketchmonk builds healthcare platforms, telemedicine workflows, patient portals, consultation booking, prescriptions, and provider dashboards.",
     systems: [
-      "Telemedicine platforms",
-      "Patient and provider portals",
-      "Prescription and records workflows",
-      "Appointment and payment systems",
+      {
+        title: "Telemedicine platforms",
+        description:
+          "Video consultations with doctor discovery, scheduling, prescriptions and follow-ups in a single patient journey.",
+      },
+      {
+        title: "Patient and provider portals",
+        description:
+          "Self-service portals for patients, and focused workspaces for doctors, clinics and support staff.",
+      },
+      {
+        title: "Prescription and records workflows",
+        description:
+          "Digital prescriptions and health records that stay accurate, searchable and shareable with the right people.",
+      },
+      {
+        title: "Appointment and payment systems",
+        description:
+          "Booking, reminders, rescheduling and payments that cut no-shows and front-desk work.",
+      },
     ],
     numbers: [
       { label: "A", value: "48 hours \u2192 3 minutes", description: "Reduction in appointment scheduling time" },
@@ -149,10 +203,26 @@ export const industries: Industry[] = [
     metadataDescription:
       "Sketchmonk builds FinTech product systems including wallets, trading experiences, KYC flows, payment workflows, analytics, and dashboards.",
     systems: [
-      "Trading and wallet applications",
-      "KYC and onboarding flows",
-      "Payment and transaction dashboards",
-      "Portfolio and analytics interfaces",
+      {
+        title: "Trading and wallet applications",
+        description:
+          "Trading screens and wallets that show live market data clearly and keep every transaction secure.",
+      },
+      {
+        title: "KYC and onboarding flows",
+        description:
+          "Identity verification and onboarding that meet compliance needs without losing customers along the way.",
+      },
+      {
+        title: "Payment and transaction dashboards",
+        description:
+          "Transaction monitoring, reconciliation and dispute views for finance and operations teams.",
+      },
+      {
+        title: "Portfolio and analytics interfaces",
+        description:
+          "Portfolio, performance and risk views that turn financial data into decisions.",
+      },
     ],
     numbers: [
       { label: "A", value: "120 hours → 8 seconds", description: "Reduction in KYC verification time" },
@@ -188,10 +258,26 @@ export const industries2: Industry[] = [
     metadataDescription:
       "Sketchmonk builds MedTech product systems, patient interfaces, clinical workflows, hardware-software integrations, and reliable medical technology platforms.",
     systems: [
-      "Medical device control surfaces",
-      "Clinical workflow dashboards",
-      "Patient data and history interfaces",
-      "Hardware-software integration layers",
+      {
+        title: "Medical device control surfaces",
+        description:
+          "Interfaces for medical devices that put safety, clarity and correct operation first.",
+      },
+      {
+        title: "Clinical workflow dashboards",
+        description:
+          "Dashboards that follow how clinical teams actually work, from intake and triage to treatment and discharge.",
+      },
+      {
+        title: "Patient data and history interfaces",
+        description:
+          "Patient records and histories organized so clinicians find what matters quickly.",
+      },
+      {
+        title: "Hardware-software integration layers",
+        description:
+          "Software that connects devices, sensors and hospital systems reliably and securely.",
+      },
     ],
     projects: ["QuickDok", "ANSCER Robotics"],
     relatedSolutions: ["cyber-security", "business-solutions"],
@@ -213,10 +299,26 @@ export const industries2: Industry[] = [
     metadataDescription:
       "Sketchmonk builds educational platforms, LMS interfaces, corporate training systems, learning dashboards, skill assessment tools, and course delivery workflows.",
     systems: [
-      "Learning and course delivery platforms",
-      "LMS admin and learner interfaces",
-      "Skill assessment and certification workflows",
-      "Corporate training and onboarding systems",
+      {
+        title: "Learning and course delivery platforms",
+        description:
+          "Platforms for publishing and delivering courses across web and mobile, at any scale.",
+      },
+      {
+        title: "LMS admin and learner interfaces",
+        description:
+          "Admin tools for building and managing programs, and learner views that keep people moving forward.",
+      },
+      {
+        title: "Skill assessment and certification workflows",
+        description:
+          "Assessments, scoring and certification flows that show what people can actually do.",
+      },
+      {
+        title: "Corporate training and onboarding systems",
+        description:
+          "Onboarding and compliance training for organizations, with progress tracking for managers.",
+      },
     ],
     projects: ["PocketBits", "Paisa"],
     relatedSolutions: ["cyber-security", "business-solutions"],
@@ -238,11 +340,31 @@ export const industries2: Industry[] = [
     metadataDescription:
       "Sketchmonk builds retail and commerce products: e-commerce platforms, retail apps, customer engagement tools, inventory systems and omnichannel commerce.",
     systems: [
-      "E-commerce platforms",
-      "Retail & POS applications",
-      "Customer loyalty and engagement systems",
-      "Inventory management interfaces",
-      "Omnichannel commerce solutions",
+      {
+        title: "E-commerce platforms",
+        description:
+          "Storefronts, catalogs, checkout and order tracking built to convert and to scale.",
+      },
+      {
+        title: "Retail & POS applications",
+        description:
+          "Point-of-sale and in-store apps that keep billing, stock and customers in sync.",
+      },
+      {
+        title: "Customer loyalty and engagement systems",
+        description:
+          "Loyalty programs, offers and personalised engagement that bring customers back.",
+      },
+      {
+        title: "Inventory management interfaces",
+        description:
+          "Stock, warehouse and replenishment tools that keep inventory accurate across locations.",
+      },
+      {
+        title: "Omnichannel commerce solutions",
+        description:
+          "One commerce system across online, in-store and marketplace channels.",
+      },
     ],
     projects: ["PocketBits", "Paisa"],
     relatedSolutions: ["cyber-security", "ecommerce-solutions"],

@@ -2,6 +2,7 @@ import { pageMetadata } from "../content/metadata";
 import { breadcrumbSchema } from "../content/schema";
 import Image from "next/image";
 import Link from "next/link";
+import { imageAlt } from "../content/image-alt";
 import { ArrowUpRight } from "lucide-react";
 import {
   CardGrid,
@@ -234,7 +235,7 @@ export default function IndustriesPage() {
                   <div className="premium-media relative min-h-48 overflow-hidden bg-[#101018]">
                     <Image
                       src={domain.image}
-                      alt=""
+                      alt={imageAlt(domain.image, `${domain.title} visual`)}
                       fill
                       sizes="(max-width: 768px) 100vw, (max-width: 1280px) 50vw, 25vw"
                       className="object-cover"

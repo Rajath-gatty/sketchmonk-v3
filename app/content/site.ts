@@ -16,13 +16,9 @@ export const company = {
     "Sketchmonk is a mission-critical product engineering company building AI automation, defence-sector software interfaces, cyber security products, robotics dashboards, and secure enterprise platforms.",
 };
 
-export const offices = [
-  { label: "India", lines: [company.address] },
-  { label: "UAE", lines: ["One Zabeel, Dubai, UAE", "Shams, Sharjah, UAE"] },
-] as const;
-
-// The agreed address and phone for each office (28 Nov 2026). Structured data
-// reads these; the footer and contact page should switch to them as well.
+// The agreed address, phone and hours for each office (28 Nov 2026). The one
+// source for the footer, the contact page and structured data, so the site
+// shows the same NAP (name, address, phone) everywhere.
 export const officeLocations = [
   {
     label: "India",
@@ -31,7 +27,9 @@ export const officeLocations = [
     region: "Karnataka",
     postalCode: "560034",
     country: "IN",
+    countryName: "India",
     telephone: company.phone,
+    hours: "Mon–Fri, 8am–8pm IST",
   },
   {
     label: "UAE",
@@ -40,15 +38,39 @@ export const officeLocations = [
     region: "Dubai",
     postalCode: null,
     country: "AE",
+    countryName: "United Arab Emirates",
     telephone: "+971 58 546 5206",
+    hours: "Mon–Fri, 8am–8pm GST",
   },
 ] as const;
 
-// Official profiles elsewhere (schema.org sameAs).
-export const socialProfiles = [
-  "https://www.linkedin.com/company/sketchmonk",
-  "https://clutch.co/profile/sketchmonk",
+export type OfficeLocation = (typeof officeLocations)[number];
+
+/** An office's postal address as display lines: street, city, country. */
+export function officeAddressLines(office: OfficeLocation) {
+  const city = [office.locality, office.postalCode].filter(Boolean).join(" ");
+  return [office.streetAddress, city, office.countryName];
+}
+
+/** "+91-888-411-5206" -> "tel:+918884115206" */
+export function telephoneHref(telephone: string) {
+  return `tel:${telephone.replace(/[^\d+]/g, "")}`;
+}
+
+/** Phone numbers are stored in mixed formats; show them with spaces. */
+export function displayTelephone(telephone: string) {
+  return telephone.replace(/-/g, " ");
+}
+
+// Official profiles elsewhere. The footer links to them and schema.org
+// sameAs lists them. Add YouTube and Instagram here once their URLs are
+// confirmed.
+export const socialLinks = [
+  { label: "LinkedIn", href: "https://www.linkedin.com/company/sketchmonk" },
+  { label: "Clutch", href: "https://clutch.co/profile/sketchmonk" },
 ] as const;
+
+export const socialProfiles = socialLinks.map((profile) => profile.href);
 
 export const shareImage = {
   url: `${siteUrl}${company.logo}`,
@@ -58,8 +80,12 @@ export const shareImage = {
   alt: "Sketchmonk Logo",
 };
 
+// Worked out from company.founded so the "years" figure can't drift away
+// from the founding year (2011 -> "15+" in 2026).
+const yearsSinceFounding = new Date().getFullYear() - Number(company.founded);
+
 export const metrics = [
-  { value: "16+", label: "Years building software systems" },
+  { value: `${yearsSinceFounding}+`, label: "Years building software systems" },
   { value: "300+", label: "Organizations served globally" },
   { value: "25+", label: "Product, design, and engineering specialists" },
   { value: "50+", label: "Platforms deployed across industries" },

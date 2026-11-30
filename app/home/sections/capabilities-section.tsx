@@ -3,6 +3,7 @@
 import { animated, useSpring } from "@react-spring/web";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import Image from "next/image";
+import { imageAlt } from "../../content/image-alt";
 import Link from "next/link";
 import {
   type RefObject,
@@ -292,7 +293,7 @@ function SlideCard({
       <animated.div className="absolute inset-0" style={animatedImageStyle}>
         <Image
           src={slide.image}
-          alt=""
+          alt={imageAlt(slide.image, slide.kicker)}
           fill
           sizes="100vw"
           className="object-cover"

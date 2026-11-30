@@ -2,15 +2,13 @@
 
 import { useRef, useState, useCallback, useEffect } from "react";
 
+import type { IndustrySystem } from "../../content/industries";
+
 type CapabilitiesSectionProps = {
-  description: string;
-  systems: string[];
+  systems: IndustrySystem[];
 };
 
-export function CapabilitiesSection({
-  description,
-  systems,
-}: CapabilitiesSectionProps) {
+export function CapabilitiesSection({ systems }: CapabilitiesSectionProps) {
   const scrollRef = useRef<HTMLDivElement>(null);
   const [canScrollLeft, setCanScrollLeft] = useState(false);
   const [canScrollRight, setCanScrollRight] = useState(true);
@@ -61,9 +59,9 @@ export function CapabilitiesSection({
       <div className="relative z-10">
         {/* Description block */}
         <div className="site-container py-12 lg:py-16">
-          <p className="premium-reveal max-w-5xl text-[clamp(1.6rem,4vw,2.8rem)] font-light leading-[1.25] tracking-tight text-white/90">
+          <h2 className="premium-reveal max-w-5xl text-[clamp(1.6rem,4vw,2.8rem)] font-light leading-[1.25] tracking-tight text-white/90">
             Common systems we build
-          </p>
+          </h2>
         </div>
 
         {/* Divider + Capabilities header */}
@@ -132,7 +130,7 @@ export function CapabilitiesSection({
           >
             {systems.map((system, index) => (
               <article
-                key={system}
+                key={system.title}
                 data-capability-card
                 className="signal-tile group relative flex min-h-[10rem] w-[clamp(17rem,30vw,22rem)] shrink-0 flex-col justify-between border border-white/10 bg-white/[0.04] p-6 transition duration-500 hover:bg-white/[0.08] border-b-4 border-b-[#535362]"
               >
@@ -140,9 +138,11 @@ export function CapabilitiesSection({
                   {String(index + 1).padStart(2, "0")}
                 </p>
                 <h3 className="mt-10 text-lg font-normal leading-snug text-white/85 transition duration-300 group-hover:text-white mb-4">
-                  {system}
+                  {system.title}
                 </h3>
-                <p className="mt-2 text-sm font-normal text-white/85 transition duration-300 group-hover:text-white">{description}</p>
+                <p className="mt-2 text-sm font-normal text-white/85 transition duration-300 group-hover:text-white">
+                  {system.description}
+                </p>
               </article>
             ))}
           </div>

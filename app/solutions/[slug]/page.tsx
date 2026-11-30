@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Image from "next/image";
+import { imageAlt } from "../../content/image-alt";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { FeaturedWorkCarousel } from "../../components/featured-work-carousel";
@@ -104,7 +105,7 @@ export default async function SolutionPage({ params }: Props) {
             <div className="premium-reveal premium-media relative min-h-[24rem] overflow-hidden bg-[#101018]">
               <Image
                 src={solution.heroImage}
-                alt=""
+                alt={imageAlt(solution.heroImage, `${solution.title} visual`)}
                 fill
                 sizes="100vw"
                 className="object-cover"

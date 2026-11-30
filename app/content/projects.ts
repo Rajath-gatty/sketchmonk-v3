@@ -4,8 +4,10 @@ export type Project = {
   title: string;
   sector: string;
   summary: string;
+  // Case study: the problem, the approach (contribution) and the outcome.
   challenge: string;
   contribution: string[];
+  outcome: string;
   capabilities: string[];
   // Slug strings link to /solutions/{slug}; objects allow custom labels/links.
   relatedSolutions: (string | { label: string; href: string })[];
@@ -32,21 +34,23 @@ export const projects: Project[] = [
   {
     slug: "drdo-dysl-ai",
     client: "DRDO - DYSL - AI",
-    title: "Defence-sector product engineering",
+    title: "AI face recognition system",
     sector: "Defence",
     summary:
-      "Productized shared concept into field-deployed AI for national security. Classified capability.",
+      "Productized a shared concept into field-deployed AI face recognition for national security. Classified capability.",
     challenge:
-      "Public copy stays intentionally high-level and focuses on capability in mission-critical product design, secure interfaces, and operational software.",
+      "DRDO's Young Scientists Laboratory (DYSL) had a face recognition concept that needed to become a deployable system: one that identifies people reliably, including under disguise, and that operators can run in the field. The work is classified, so this summary stays high-level.",
     contribution: [
-      "Mission-critical interface thinking",
-      "Secure product workflow design",
-      "Operational software planning for sensitive environments",
+      "Face recognition algorithm optimization",
+      "Smart workflows for field operators",
+      "End-to-end productization, from shared concept to deployment",
     ],
+    outcome:
+      "A military-grade face recognition system for a Category A technology, delivered at speed and featured on DD News (Doordarshan).",
     capabilities: [
+      "Applied AI and computer vision",
       "Defence systems",
       "Secure interfaces",
-      "Operational dashboards",
     ],
     relatedSolutions: [
       "cyber-security",
@@ -77,21 +81,23 @@ export const projects: Project[] = [
   {
     slug: "cleanstart",
     client: "Cleanstart",
-    title: "Security orchestration product",
+    title: "Security orchestration and playbook builder",
     sector: "Cyber Security",
     summary:
-      "Co-built cybersecurity product with CleanStart. Engineered for speed. Delivered clean, Optimised performance intuitive UX.",
+      "Co-built a cybersecurity product with Cleanstart. Engineered for speed, with optimized performance and a clean, intuitive UX.",
     challenge:
-      "Security teams need orchestration surfaces that help them move from signal to response with clear context and reduced operational delay.",
+      "Responding to an incident means pulling case data, extracting indicators, enriching them and acting, often across several tools. Cleanstart's product had to let analysts build that response once as a playbook and run it every time.",
     contribution: [
-      "Security workflow product thinking",
-      "Operational dashboard and response-flow design",
-      "Cyber security product interface patterns",
+      "Visual playbook builder for response workflows",
+      "Case data, indicator extraction and enrichment steps",
+      "Performance tuning for a fast, clean interface",
     ],
+    outcome:
+      "An orchestration product where analysts assemble, version and publish response playbooks in one workspace, co-built with the Cleanstart team.",
     capabilities: [
       "Security orchestration",
+      "Playbook automation",
       "Incident response workflows",
-      "Cyber security dashboards",
     ],
     relatedSolutions: ["cyber-security", "ai-automation"],
     heroImage: "/media/projects/security-orchestrations-tool.png",
@@ -101,20 +107,22 @@ export const projects: Project[] = [
   {
     slug: "anlyz-x-trend-micro",
     client: "Anlyz x Trend Micro",
-    title: "Security orchestration product",
+    title: "Security operations platform usability",
     sector: "Cyber Security",
     summary:
-      "Reimagined Analyz X usability with Trend Micro. Co-built under pressure. Led to acquisition",
+      "Reimagined Analyz X usability with Trend Micro. Co-built under pressure. Led to acquisition.",
     challenge:
-      "Security teams need orchestration surfaces that help them move from signal to response with clear context and reduced operational delay.",
+      "Anlyz needed its security operations product to work for the analysts using it every day, and it had to get there on a tight timeline while working alongside Trend Micro.",
     contribution: [
-      "Security workflow product thinking",
-      "Operational dashboard and response-flow design",
-      "Cyber security product interface patterns",
+      "Usability overhaul of analyst case and alert workflows",
+      "Co-building with the Anlyz and Trend Micro teams",
+      "Interface patterns for security operations",
     ],
+    outcome:
+      "The reworked product carried Anlyz through to its acquisition by Trend Micro.",
     capabilities: [
-      "Security orchestration",
-      "Incident response workflows",
+      "Security operations",
+      "Case management",
       "Cyber security dashboards",
     ],
     relatedSolutions: ["cyber-security", "ai-automation"],
@@ -125,21 +133,23 @@ export const projects: Project[] = [
   {
     slug: "ai-and-automation",
     client: "Fort AI",
-    title: "AI & Automation product experience",
+    title: "AI product for security guard teams",
     sector: "AI & Automation",
     summary:
       "Defined the mission. Built Fort AI. A product security guards can run.",
     challenge:
-      "Security teams need orchestration surfaces that help them move from signal to response with clear context and reduced operational delay.",
+      "Physical security happens at gates and on patrol, done by guards on shift rather than analysts at desks. Fort AI needed a product those guards could run themselves, with AI taking on the routine work.",
     contribution: [
-      "Security workflow product thinking",
-      "Operational dashboard and response-flow design",
-      "Cyber security product interface patterns",
+      "Defining the product mission and scope",
+      "Guard-first interface design for use on shift",
+      "AI-assisted workflows for on-site security",
     ],
+    outcome:
+      "Fort AI: an AI product built from the mission up, that security guards run themselves on the ground.",
     capabilities: [
-      "Security orchestration",
-      "Incident response workflows",
-      "Cyber security dashboards",
+      "AI automation",
+      "Field workflows",
+      "Physical security operations",
     ],
     relatedSolutions: ["cyber-security", "ai-automation"],
     heroImage: "/media/projects/fortai.jpg",
@@ -149,17 +159,19 @@ export const projects: Project[] = [
   {
     slug: "drdo",
     client: "DRDO",
-    title: "Defence-sector product engineering",
+    title: "Smart helmet for training and combat",
     sector: "Defence",
     summary:
-      "Designed and deployed tactical support tool for combat units and training. Classified.",
+      "Designed and deployed the Smart Helmet, a tactical support tool for combat units and training. Classified.",
     challenge:
-      "Public copy stays intentionally high-level and focuses on capability in mission-critical product design, secure interfaces, and operational software.",
+      "Combat units needed a tactical support tool that works across training, simulation and live operations, combining helmet hardware with software soldiers can rely on under pressure. The work is classified, so this summary stays high-level.",
     contribution: [
-      "Mission-critical interface thinking",
-      "Secure product workflow design",
-      "Operational software planning for sensitive environments",
+      "Hardware and software integration",
+      "Workflows for training, simulation and combat operations",
+      "Design and development with Team DYSL",
     ],
+    outcome:
+      "Deployed for combat units and training, and featured by Business Standard at the AI Impact Summit 2026.",
     capabilities: [
       "Defence systems",
       "Secure interfaces",
@@ -196,29 +208,34 @@ export const projects: Project[] = [
     title: "Eventus Cyber Security Platform",
     sector: "Cyber Security",
     summary:
-      "Co-engineered new modules. Optimized performance, usability, and experience for Events Security.",
+      "Co-engineered new modules. Optimized performance, usability, and experience for Eventus Security.",
     challenge:
-      "Enterprise product teams need clarity across users, workflows, integrations, and delivery milestones.",
+      "Eventus Security's platform needed new modules, and its existing alert and threat views needed to be faster and easier to use for the teams working in them every day.",
     contribution: [
-      "Product discovery and workflow mapping",
-      "Interface systems for enterprise users",
-      "Engineering support for deployable product increments",
+      "Co-engineering new platform modules",
+      "Performance optimization",
+      "Usability and experience improvements to alert and reporting views",
     ],
+    outcome:
+      "New modules delivered alongside a faster, easier-to-use security platform for Eventus Security's teams.",
     capabilities: [
-      "Enterprise platforms",
-      "AI automation",
+      "Cyber security platforms",
+      "Performance engineering",
       "Product engineering",
     ],
-    relatedSolutions: ["business-solutions", "ai-automation"],
+    relatedSolutions: ["cyber-security", "business-solutions"],
     heroImage: "/media/projects/eventus.jpeg",
     featured: true,
   },
    
 ];
 
+// Smaller projects without their own case study. `href` is the solution or
+// industry page that covers that kind of work; the /projects card links to it.
 export const supportingProjects = [
     {
       client: "Dechen x Lear corporation",
+      href: "/industries/manufacturing",
       title: "Dechen x Lear corporation",
       sector: "Manufacturing",
       description:
@@ -226,6 +243,7 @@ export const supportingProjects = [
     }, 
    {
     client: "Threat X",
+    href: "/solutions/cyber-security",
     title: "Threat X",
     sector: "Cyber Security",
     description:
@@ -233,6 +251,7 @@ export const supportingProjects = [
   },
   {
     client: "Analyzers",
+    href: "/solutions/cyber-security",
     title: "Analyzers",
     sector: "Cyber Security",
     description:
@@ -240,6 +259,7 @@ export const supportingProjects = [
   }, 
     {
     client: "Confidential",
+    href: "/solutions/cyber-security",
     title: "Confidential",
     sector: "Cyber Security",
     description:
@@ -247,6 +267,7 @@ export const supportingProjects = [
   }, 
     {
     client: "Garagzy",
+    href: "/solutions/saas-products",
     title: "Garagzy",
     sector: "Manufacturing",
     description:
@@ -254,6 +275,7 @@ export const supportingProjects = [
   }, 
     {
     client: "Anscer Robotics",
+    href: "/industries/manufacturing",
     title: "Anscer Robotics",
     sector: "Manufacturing & Robotics",
     description:
@@ -261,6 +283,7 @@ export const supportingProjects = [
   }, 
     {
     client: "Panda Terminal",
+    href: "/industries/fintech",
     title: "Panda Terminal",
     sector: "FinTech",
     description:
@@ -268,6 +291,7 @@ export const supportingProjects = [
   }, 
     {
     client: "Ezkart",
+    href: "/solutions/ai-automation",
     title: "Ezkart",
     sector: "AI & Automation",
     description:
@@ -275,6 +299,7 @@ export const supportingProjects = [
   }, 
   {
     client: "DEX",
+    href: "/industries/fintech",
     title: "Decentralized exchange product experience",
     sector: "FinTech",
     description:
@@ -282,6 +307,7 @@ export const supportingProjects = [
   },
   {
     client: "Cultsport",
+    href: "/solutions/ecommerce-solutions",
     title: "Campaign website",
     sector: "Fitness and commerce",
     description:
@@ -289,6 +315,7 @@ export const supportingProjects = [
   },
   {
     client: "Damensch",
+    href: "/solutions/ecommerce-solutions",
     sector: "Retail",
     title: "Fashion commerce platform",
     description:

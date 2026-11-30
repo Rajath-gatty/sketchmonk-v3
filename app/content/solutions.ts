@@ -514,10 +514,10 @@ export const solutions: Solution[] = [
         image: '/media/projects/garagzy.jpeg',
       },
       {
-        title: "SportDex",
+        title: "Sportdesk",
         description:
-          "The operating system for garages worldwide. Standardized. Scalable. Built to run the business behind every bay.",
-        image: '/media/projects/garagzy.jpeg',
+          "Sports academy management in one platform. Courses, coaches, athletes, court bookings and venues, run from a single admin dashboard.",
+        image: '/media/projects/sportsdesk.jpg',
       },
       {
         title: "Get Paisa",

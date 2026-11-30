@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import { imageAlt } from "../content/image-alt";
 import Link from "next/link";
 
 import { SectionIntro } from "../components/page-sections";
@@ -66,7 +67,7 @@ export function InsightsSection() {
                   <div className="premium-media relative min-h-52 overflow-hidden bg-[#101018]">
                     <Image
                       src={post.image}
-                      alt=""
+                      alt={imageAlt(post.image, post.title)}
                       fill
                       sizes="(max-width: 768px) 100vw, (max-width: 1280px) 50vw, 33vw"
                       className="object-cover transition duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-105"

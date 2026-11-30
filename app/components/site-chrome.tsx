@@ -5,7 +5,16 @@ import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { X } from "lucide-react";
-import { company, footerLinkGroups, offices, primaryNav } from "../content/site";
+import {
+  company,
+  displayTelephone,
+  footerLinkGroups,
+  officeAddressLines,
+  officeLocations,
+  primaryNav,
+  socialLinks,
+  telephoneHref,
+} from "../content/site";
 
 export function SiteNav() {
   const pathname = usePathname();
@@ -121,19 +130,39 @@ export function SiteFooter() {
             {company.description}
           </p>
           <div className="mt-6 grid max-w-md gap-4">
-            {offices.map((office) => (
-              <div key={office.label}>
+            {officeLocations.map((office) => (
+              <address key={office.label} className="not-italic">
                 <p className="font-mono text-xs uppercase tracking-[0.18em] text-zinc-500">
                   {office.label}
                 </p>
-                {office.lines.map((line) => (
+                {officeAddressLines(office).map((line) => (
                   <p key={line} className="mt-1 text-sm leading-6 text-zinc-400">
                     {line}
                   </p>
                 ))}
-              </div>
+                <a
+                  href={telephoneHref(office.telephone)}
+                  className="interactive-link mt-1 inline-block text-sm leading-6 text-zinc-400 transition hover:text-white"
+                >
+                  {displayTelephone(office.telephone)}
+                </a>
+              </address>
             ))}
           </div>
+          <ul className="mt-6 flex flex-wrap gap-x-5 gap-y-2" aria-label="Sketchmonk elsewhere">
+            {socialLinks.map((profile) => (
+              <li key={profile.href}>
+                <a
+                  href={profile.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="interactive-link font-mono text-xs uppercase tracking-[0.18em] text-zinc-400 transition hover:text-white"
+                >
+                  {profile.label}
+                </a>
+              </li>
+            ))}
+          </ul>
         </div>
         <div className="grid grid-cols-2 gap-x-5 gap-y-8 xl:grid-cols-5">
           {footerLinkGroups.map((group) => (
@@ -289,6 +318,7 @@ function BrandLogo({
       rel={newTab ? "noopener noreferrer" : undefined}
       className="flex items-center gap-2.5 transition duration-300 hover:opacity-80"
     >
+      {/* Decorative: the wordmark beside it carries the "Sketchmonk" alt text */}
       <Image
         src={company.logoIcon}
         alt=""

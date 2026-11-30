@@ -11,7 +11,12 @@ import {
   SectionIntro,
 } from "../../components/page-sections";
 import { pageMetadata } from "../../content/metadata";
-import { breadcrumbSchema, organizationRef } from "../../content/schema";
+import { imageAlt } from "../../content/image-alt";
+import {
+  absoluteUrl,
+  breadcrumbSchema,
+  organizationRef,
+} from "../../content/schema";
 import { siteUrl } from "../../content/site";
 import { getProject, projects } from "../../content/projects";
 
@@ -73,9 +78,14 @@ export default async function ProjectPage({ params }: Props) {
             "@id": `${url}#project`,
             name: `${project.client}: ${project.title}`,
             url,
+            image: absoluteUrl(project.heroImage),
             about: project.capabilities,
+            genre: project.sector,
             creator: organizationRef,
+            // The client the work was done for
+            sourceOrganization: { "@type": "Organization", name: project.client },
             description: project.summary,
+            abstract: `${project.challenge} Outcome: ${project.outcome}`,
           }}
         />
         <JsonLd
@@ -95,7 +105,7 @@ export default async function ProjectPage({ params }: Props) {
               <div className="premium-reveal premium-media relative min-h-[28rem] overflow-hidden bg-[#101018] lg:min-h-[38rem]">
                 <Image
                   src={project.heroImage}
-                  alt={`${project.client} project visual`}
+                  alt={imageAlt(project.heroImage, `${project.client} project visual`)}
                   fill
                   sizes="(max-width: 1024px) 100vw, 62vw"
                   className="object-cover"
@@ -144,16 +154,16 @@ export default async function ProjectPage({ params }: Props) {
           <div className="site-container grid gap-12 border-t border-[#20202c]/28 pt-7 lg:grid-cols-[0.72fr_1.28fr]">
             <div>
               <SectionIntro
-                eyebrow=""
-                title="The Work Behind The Signal"
+                eyebrow="Case study"
+                title="The problem"
                 copy={project.challenge}
               />
             </div>
 
             <div>
-              {/* <p className="premium-reveal text-xs font-semibold uppercase tracking-[0.22em] text-[var(--signal-contrast)]">
-                Contribution
-              </p> */}
+              <h2 className="premium-reveal text-xs font-semibold uppercase tracking-[0.22em] text-[var(--signal-contrast)]">
+                Our approach
+              </h2>
               <div className="premium-stagger mt-6 grid border-y border-[#20202c]/16">
                 {project.contribution.map((item, index) => (
                   <article
@@ -170,6 +180,15 @@ export default async function ProjectPage({ params }: Props) {
                 ))}
               </div>
             </div>
+          </div>
+
+          <div className="site-container mt-16 grid gap-6 border-t border-[#20202c]/28 pt-7 lg:grid-cols-[0.72fr_1.28fr] lg:gap-12">
+            <h2 className="premium-reveal text-4xl font-normal leading-[1.06] tracking-tight text-[#20202c] sm:text-6xl">
+              The outcome
+            </h2>
+            <p className="premium-reveal premium-delay-1 max-w-3xl text-xl leading-9 text-[#20202c] sm:text-2xl sm:leading-10">
+              {project.outcome}
+            </p>
           </div>
         </section>
 

@@ -68,17 +68,14 @@ export default async function IndustryPage({ params }: Props) {
           title={industry.title}
           copy={industry.description}
         />
-        <CapabilitiesSection
-          description={industry.description}
-          systems={industry.systems}
-        />
+        <CapabilitiesSection systems={industry.systems} />
         {industry.numbers && industry.numbers.length > 0 && (
           <section className="bg-[#e8e8e5] py-24">
             <div className="site-container">
               <SectionIntro
                 eyebrow=""
                 title="The impact, measured"
-                copy="Real outcomes from deployed systems — not projections."
+                copy="Outcomes from systems we have deployed. Figures marked “projected” are targets, not results yet."
               />
               <div className="mt-12">
                 <NumbersGrid numbers={industry.numbers} />

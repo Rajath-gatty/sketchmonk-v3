@@ -365,6 +365,7 @@ function AuthorBadge({
         style={{ width: dimension, height: dimension }}
       >
         {avatar ? (
+          // Decorative on purpose: the author's name is printed right beside it
           <Image
             src={avatar}
             alt=""

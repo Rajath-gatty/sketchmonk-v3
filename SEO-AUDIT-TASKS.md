@@ -28,34 +28,33 @@ Only codebase tasks are assigned. The split follows **areas of the code**, so th
 
 ## Rajath
 
-- [ ] `High` **Use one set of office addresses and phones everywhere (NAP).** The structured data now reads `officeLocations` (`app/content/site.ts:27`), but the visible copy still disagrees with it:
-  - [ ] Footer renders the old `offices` list ("One Zabeel, Dubai" / "Shams, Sharjah") — `app/content/site.ts:19`, `app/components/site-chrome.tsx:124`. Switch it to `officeLocations`.
-  - [ ] Contact page shows the India address as "Tank Shore Rd, BTM Layout, 560076" and phone `+91 95053 66819` — `app/contact-us/contact-form-client.tsx:79`, `:88`. The schema uses Koramangala 560034 and `+91-888-411-5206`. Render both from `officeLocations` once the business confirms the correct values.
-  - [ ] Add a time zone to the office hours ("Mon–Fri 8am to 8pm" → e.g. "IST" / "GST") — `app/contact-us/contact-form-client.tsx:70`, `:96`.
+Worked through on 30 Nov 2026. Items still open need content or decisions from the business (see "Business decisions and data needed").
+
+- [ ] `High` **Use one set of office addresses and phones everywhere (NAP).**
+  - [x] Footer renders `officeLocations` (address and phone); the old `offices` list ("One Zabeel" / "Shams, Sharjah") is removed.
+  - [x] Contact page renders both offices from `officeLocations`, so it now shows Koramangala 560034 and `+91-888-411-5206`. **Confirm these with the business**; if they change, edit `officeLocations` in `app/content/site.ts` only.
+  - [x] Office hours carry a time zone ("Mon–Fri, 8am–8pm IST" / "GST"), stored as `hours` on each office.
   - [ ] Optional: add a map embed per office on `/contact-us`.
-- [ ] `High` **Complete `sameAs` and show social links.** `socialProfiles` (`app/content/site.ts:48`) only has LinkedIn and Clutch. Add YouTube, Instagram (and any other official profiles), and render them as links in the footer, which currently has none.
-- [ ] `High` **Rewrite the thin case studies as problem → approach → measurable outcome** (`app/content/projects.ts`): DRDO-DYSL AI, Anlyz × Trend Micro, Cleanstart, Fort AI (`ai-and-automation`), Eventus. Give Fort AI, Cleanstart and Anlyz their own section headings instead of the shared security template. Needs real figures from the business.
+- [ ] `High` **Complete `sameAs` and show social links.**
+  - [x] Footer renders `socialLinks` (`app/content/site.ts`); `socialProfiles` (schema `sameAs`) is derived from it.
+  - [ ] Add YouTube, Instagram and any other official profile URLs to `socialLinks` once confirmed.
+- [ ] `High` **Rewrite the thin case studies as problem → approach → measurable outcome.**
+  - [x] Project pages now have "The problem", "Our approach" and "The outcome" sections (new `outcome` field). Fort AI, Cleanstart, Anlyz, Eventus and both DRDO projects have their own copy and approach headings instead of the shared template. Copy uses only facts already on the site (press coverage, summaries, screenshots).
+  - [ ] Add measurable figures to `challenge` / `outcome` once the business supplies them and clients approve. Have someone who worked on each project review the new copy.
 - [ ] `Medium` **Fix industry metrics and the "not projections" claim.**
-  - [ ] Defence and Manufacturing show identical figures (200 hours → 15 seconds, 57–73%, 22%, 96%, 94%) — `app/content/industries.ts:45` and `:85`. Replace with page-specific, sourced figures.
-  - [ ] The section copy says "Real outcomes from deployed systems — not projections." (`app/industries/[slug]/page.tsx:89`) while several figures are labelled "Projected" (Defence 96%, Healthcare 98%, FinTech 99% uptime). Change the copy, or drop the projected figures.
-- [ ] `Medium` **Stop repeating one paragraph four times on industry pages.** `CapabilitiesSection` renders the same `description` under every system card — `app/industries/[slug]/capabilities-section.tsx:145`. Give each entry in `systems` its own short description.
-- [ ] `Medium` **Fix the heading jump on industry pages (H1 → H3).** "Common systems we build" is a `<p>` (`app/industries/[slug]/capabilities-section.tsx:63`); make it an `<h2>`.
-- [ ] `Quick Win` **Put real spaces in the homepage H2.** `RevealTextSection` renders each word as an `inline-block` span with only a CSS margin, so crawlers read "WedesignandbuildAIsystems…" — `app/home/sections/reveal-text-section.tsx:131`. Emit a `{" "}` text node between spans.
-- [ ] `Quick Win` **Add an H1 to `/contact-us`** (e.g. "Contact Sketchmonk"). The first heading is currently the H3 "Write to us" — `app/contact-us/contact-form-client.tsx:24`.
-- [ ] `Quick Win` **Write alt text for content images** (currently `alt=""`):
-  - [ ] Homepage: `app/home/sections/domains-section.tsx:99`, `app/home/sections/capabilities-section.tsx:295`
-  - [ ] `/projects`: `app/projects/sections/featured-projects-section.tsx:28`, `app/projects/sections/supporting-portfolio-section.tsx:33`
-  - [ ] `/solutions`: `app/solutions/page.tsx:108`, `:156`; solution hero `app/solutions/[slug]/page.tsx:104`
-  - [ ] `/industries`: `app/industries/page.tsx:237`
-  - [ ] `/about` insights: `app/about/insights-section.tsx:69`
-  - [ ] Logo icon: `app/components/site-chrome.tsx:294` (alt "Sketchmonk" unless the wordmark beside it already supplies the name)
-  - [ ] Blog author avatar (shown twice): `app/blogs/[slug]/page.tsx` `AuthorBadge` — use the author's name, or keep it decorative on purpose
-  - Purely decorative backgrounds (e.g. `app/projects/sections/projects-hero-section.tsx:8`) can stay `alt=""`.
-- [ ] `Quick Win` **Fix the SportDex card**, which reuses Garagzy's description and image (`app/content/solutions.ts:517`).
-- [ ] `Quick Win` **Resolve "16+ years" vs "Founded in 2011"** (`app/content/site.ts:62`): change to "15+", or compute it from `company.founded`.
-- [ ] `Quick Win` **De-duplicate DRDO in `ai-portfolio.md`.** `drdo` and `drdo-dysl-ai` both use the title "Defence-sector product engineering" (`app/content/projects.ts:35`, `:152`). Give them distinct titles and summaries, or merge them. Best done with the case-study rewrite.
-- [ ] `Quick Win` **Link the "More work" cards on `/projects`.** The 11 cards only open the contact modal (`app/projects/sections/supporting-portfolio-section.tsx:27`), so crawlers find no URL. Link each to a relevant solution or case study.
-- [ ] `Optional` Enrich `CreativeWork` on project pages (`app/projects/[slug]/page.tsx:72`) with `datePublished`, `image`, `client`/`sourceOrganization`, and outcome text. Do it alongside the case-study rewrite.
+  - [ ] Defence and Manufacturing still show identical figures (`app/content/industries.ts`). Replace with page-specific, sourced figures.
+  - [x] Section copy now reads "Outcomes from systems we have deployed. Figures marked “projected” are targets, not results yet."
+- [x] `Medium` **Stop repeating one paragraph four times on industry pages.** Each `systems` entry is now `{ title, description }` with its own description.
+- [x] `Medium` **Fix the heading jump on industry pages (H1 → H3).** "Common systems we build" is an `<h2>`.
+- [x] `Quick Win` **Put real spaces in the homepage H2.** `RevealTextSection` emits a space text node between word spans.
+- [x] `Quick Win` **Add an H1 to `/contact-us`** ("Contact Sketchmonk"). "Write to us" / "Visit Us" are now H2, office names H3.
+- [x] `Quick Win` **Write alt text for content images.** Descriptions live in one lookup keyed by image path (`app/content/image-alt.ts`), used by the homepage, `/projects`, project pages, `/solutions`, solution pages, the featured-work carousel, `/industries` and `/about` insights. Add new images there.
+  - Logo icon and blog author avatar stay `alt=""` on purpose (the wordmark / author name sits right beside them); both have a comment saying so.
+- [x] `Quick Win` **Fix the SportDex card.** Renamed to "Sportdesk" (the name in its screenshot), with its own description and `/media/projects/sportsdesk.jpg`. The "Get Paisa" card on the same page still borrows Garagzy's image.
+- [x] `Quick Win` **Resolve "16+ years" vs "Founded in 2011".** The figure is computed from `company.founded` ("15+" in 2026).
+- [x] `Quick Win` **De-duplicate DRDO in `ai-portfolio.md`.** "AI face recognition system" (`drdo-dysl-ai`) and "Smart helmet for training and combat" (`drdo`), with distinct summaries.
+- [x] `Quick Win` **Link the "More work" cards on `/projects`.** Each card links to the solution or industry page for that work (`href` on `supportingProjects`).
+- [x] `Optional` Enrich `CreativeWork` on project pages with `image`, `genre`, `sourceOrganization` (the client) and `abstract` (problem + outcome). `datePublished` is still missing: add project dates to `projects.ts` if the business can supply them.
 
 ---
 

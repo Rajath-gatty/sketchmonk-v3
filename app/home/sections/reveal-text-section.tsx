@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useMemo, useRef, useSyncExternalStore } from "react";
+import { Fragment, useCallback, useEffect, useMemo, useRef, useSyncExternalStore } from "react";
 
 function RevealTextSection({ text }: { text: string }) {
   const sectionRef = useRef<HTMLDivElement>(null);
@@ -124,24 +124,28 @@ function RevealTextSection({ text }: { text: string }) {
     <section ref={sectionRef} className="bg-[#e8e8e5] text-[#20202c]">
       <div className="site-container border-y border-[#20202c]/28 py-7">
         <h2 className="my-8 max-w-6xl text-4xl font-normal leading-[1.08] tracking-tight sm:text-5xl lg:text-6xl">
+          {/* A real space between words, not just margin, so crawlers and
+              screen readers read the heading as words */}
           {words.map((word, index) => (
-            <span
-              key={`${word}-${index}`}
-              ref={(el) => { wordRefs.current[index] = el; }}
-              className="mr-[0.22em] inline-block"
-              style={{
-                background:
-                  "linear-gradient(to right, rgba(32,32,44,1) 50%, rgba(32,32,44,0.18) 50%)",
-                backgroundSize: "200% 100%",
-                backgroundPosition: "100% 0",
-                WebkitBackgroundClip: "text",
-                backgroundClip: "text",
-                WebkitTextFillColor: "transparent",
-                color: "transparent",
-              }}
-            >
-              {word}
-            </span>
+            <Fragment key={`${word}-${index}`}>
+              {index > 0 ? " " : null}
+              <span
+                ref={(el) => { wordRefs.current[index] = el; }}
+                className="inline-block"
+                style={{
+                  background:
+                    "linear-gradient(to right, rgba(32,32,44,1) 50%, rgba(32,32,44,0.18) 50%)",
+                  backgroundSize: "200% 100%",
+                  backgroundPosition: "100% 0",
+                  WebkitBackgroundClip: "text",
+                  backgroundClip: "text",
+                  WebkitTextFillColor: "transparent",
+                  color: "transparent",
+                }}
+              >
+                {word}
+              </span>
+            </Fragment>
           ))}
         </h2>
       </div>

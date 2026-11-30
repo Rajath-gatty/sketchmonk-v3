@@ -4,6 +4,7 @@ import { animated, useSpring } from "@react-spring/web";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
+import { imageAlt } from "../content/image-alt";
 import {
   type RefObject,
   useEffect,
@@ -189,7 +190,7 @@ function FeaturedSlideCard({
         <animated.div className="absolute inset-0" style={animatedImageStyle}>
           <Image
             src={slide.image}
-            alt=""
+            alt={imageAlt(slide.image, slide.title.trim())}
             fill
             sizes="100vw"
             className="object-cover"

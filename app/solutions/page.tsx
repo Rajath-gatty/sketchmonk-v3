@@ -2,6 +2,7 @@ import { pageMetadata } from "../content/metadata";
 import { breadcrumbSchema } from "../content/schema";
 import Image from "next/image";
 import Link from "next/link";
+import { imageAlt } from "../content/image-alt";
 import { Boxes, Cpu, ShieldCheck } from "lucide-react";
 import {
   FinalCta,
@@ -105,7 +106,7 @@ export default function SolutionsPage() {
               <div className="premium-media relative min-h-[30rem] overflow-hidden bg-[#101018]">
                 <Image
                   src="/media/services/ai-automation/ai-robo.png"
-                  alt=""
+                  alt={imageAlt("/media/services/ai-automation/ai-robo.png", "")}
                   fill
                   sizes="(max-width: 1024px) 100vw, 40vw"
                   className="object-cover"
@@ -153,7 +154,7 @@ export default function SolutionsPage() {
                   <div className="premium-media relative min-h-52 overflow-hidden bg-[#101018]">
                     <Image
                       src={solution.heroImage}
-                      alt=""
+                      alt={imageAlt(solution.heroImage, `${solution.title} visual`)}
                       fill
                       sizes="(max-width: 768px) 100vw, (max-width: 1280px) 50vw, 25vw"
                       className="object-cover transition duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-105"

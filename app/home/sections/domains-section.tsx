@@ -3,6 +3,7 @@
 import { MoveUpRight } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
+import { imageAlt } from "../../content/image-alt";
 import { priorityDomains, secondaryDomains } from "../content";
 
 const domainVisuals: Record<
@@ -96,7 +97,7 @@ export function DomainsSection() {
             >
               <Image
                 src={domain.image}
-                alt=""
+                alt={imageAlt(domain.image, `${domain.name} visual`)}
                 fill
                 sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 20vw"
                 className="absolute inset-0 object-cover opacity-0 scale-105 transition duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-100 group-hover:opacity-100 group-focus-visible:scale-100 group-focus-visible:opacity-100"
