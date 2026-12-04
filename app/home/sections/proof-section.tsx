@@ -50,8 +50,9 @@ export function ProofSection() {
               Building Where Speed Meets Certainty
             </h2>
             <p className="mt-8 max-w-2xl text-lg leading-8 text-[#505057]">
-              At SketchMonk, design and build technology for environments where
-              seconds count. AI-powered systems that perform without compromise
+              SketchMonk design and build technology for environments where
+              seconds count. AI-powered systems that perform securely without
+              compromise.
             </p>
             <div className="premium-stagger mt-10 grid grid-cols-2 border border-[#20202c]/14 sm:grid-cols-4">
               {featuredClientLogos.map((logo) => (
