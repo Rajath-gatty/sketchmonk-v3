@@ -1,4 +1,5 @@
 import type { MetadataRoute } from "next";
+import { authorPath, getAuthors, isAuthorIndexable } from "./content/authors";
 import { getBlogs } from "./content/blogs";
 import { contentPageRoutes } from "./content/routes";
 import { siteUrl } from "./content/site";
@@ -12,10 +13,19 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     url: `${siteUrl}${route === "/" ? "" : route}`,
   }));
 
-  const posts = (await getBlogs()).map((blog) => ({
+  const [blogs, authorList] = await Promise.all([getBlogs(), getAuthors()]);
+
+  const posts = blogs.map((blog) => ({
     url: `${siteUrl}/blogs/${blog.slug}`,
     lastModified: blog.updatedAt ?? blog.publishedAt ?? blog.createdAt ?? undefined,
   }));
 
-  return [...pages, ...posts];
+  const authors = authorList
+    .filter((author) => isAuthorIndexable(author, blogs))
+    .map((author) => ({
+      url: `${siteUrl}${authorPath(author)}`,
+      lastModified: author.updatedAt ?? undefined,
+    }));
+
+  return [...pages, ...posts, ...authors];
 }

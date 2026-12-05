@@ -9,8 +9,18 @@ import {
   SectionIntro,
 } from "../../components/page-sections";
 import {
+  asAuthor,
+  authorPath,
+  authorPersonSchema,
+} from "../../content/authors";
+import {
   blogDate,
   blogExcerpt,
+  blogFaqs,
+  blogMetaDescription,
+  blogSeoTitle,
+  blogSources,
+  blogSummary,
   formatBlogDate,
   getBlogBySlug,
   getBlogs,
@@ -23,6 +33,7 @@ import {
 } from "../../content/blogs";
 import {
   breadcrumbSchema,
+  faqPageSchema,
   organizationRef,
   personSchema,
 } from "../../content/schema";
@@ -68,14 +79,16 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     missingBlog(slug);
   }
 
-  const description = blogExcerpt(blog, 160) || blog.title;
-  const image = mediaUrl(blog.bannerImage?.url);
+  const description = blogMetaDescription(blog);
+  // Strapi's optional seo.metaImage, else the post banner.
+  const shareMedia = blog.seo?.metaImage?.url ? blog.seo.metaImage : blog.bannerImage;
+  const image = mediaUrl(shareMedia?.url);
 
   return {
     // No "| Sketchmonk Blog" suffix: og:site_name already names the site, and
-    // the post titles are long enough on their own. Strapi's optional seoTitle
-    // gives a shorter <title>; social cards keep the full title below.
-    title: blog.seoTitle?.trim() || blog.title,
+    // the post titles are long enough on their own. Strapi's optional
+    // seo.metaTitle gives a shorter <title>; social cards keep the full title.
+    title: blogSeoTitle(blog),
     description,
     alternates: {
       canonical: `/blogs/${blog.slug}`,
@@ -89,7 +102,9 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       publishedTime: blog.publishedAt ?? undefined,
       modifiedTime: blog.updatedAt ?? undefined,
       authors: blog.author?.name ? [blog.author.name] : undefined,
-      images: image ? [{ url: image, alt: blog.title }] : undefined,
+      images: image
+        ? [{ url: image, alt: shareMedia?.alternativeText || blog.title }]
+        : undefined,
     },
     twitter: {
       card: image ? "summary_large_image" : "summary",
@@ -110,12 +125,21 @@ export default async function BlogPage({ params }: Props) {
   const banner = mediaUrl(blog.bannerImage?.url);
   const avatar = mediaUrl(blog.author?.avatar?.url);
   const authorName = blog.author?.name ?? company.name;
-  // Authors on the team link to their /about profile and share its Person @id.
-  const authorMember = findTeamMember(blog.author?.name);
-  const authorHref = authorMember ? teamMemberPath(authorMember) : undefined;
+  // Authors with a Strapi slug link to their /authors page and share its
+  // Person @id. Others on the team fall back to their /about card.
+  const pageAuthor = asAuthor(blog.author);
+  const authorMember = pageAuthor ? undefined : findTeamMember(blog.author?.name);
+  const authorHref = pageAuthor
+    ? authorPath(pageAuthor)
+    : authorMember
+      ? teamMemberPath(authorMember)
+      : undefined;
   const published = formatBlogDate(blogDate(blog));
   const updated = formatBlogDate(blog.updatedAt);
   const minutes = readingMinutes(blog);
+  const summary = blogSummary(blog);
+  const sources = blogSources(blog);
+  const faqSchema = faqPageSchema(blogFaqs(blog), url);
   const solutionLinks = relatedSolutions(blog);
   const related = allBlogs
     .filter((item) => item.slug !== blog.slug)
@@ -137,20 +161,22 @@ export default async function BlogPage({ params }: Props) {
           "@id": `${url}#article`,
           mainEntityOfPage: url,
           headline: blog.title,
-          description: blogExcerpt(blog, 160),
+          description: blogMetaDescription(blog),
           // Google wants an image on every article; fall back to the card
           // thumbnail, then the site's share image.
           image: banner ?? mediaUrl(blog.thumbnailImage?.url) ?? shareImage.url,
           // Same date the page shows as "Published" (see blogDate).
           datePublished: blogDate(blog) ?? undefined,
           dateModified: blog.updatedAt ?? undefined,
-          // Team members get their full profile (url, sameAs, worksFor).
-          // Other named authors get a plain Person. Posts without an author
-          // are credited to the company itself, not to a "Person" called
-          // Sketchmonk.
-          author: authorMember
-            ? personSchema(authorMember)
-            : blog.author?.name
+          // Authors with a page get their full profile (url, jobTitle,
+          // sameAs, worksFor), as do team members matched by name. Other named
+          // authors get a plain Person. Posts without an author are credited
+          // to the company itself, not to a "Person" called Sketchmonk.
+          author: pageAuthor
+            ? authorPersonSchema(pageAuthor)
+            : authorMember
+              ? personSchema(authorMember)
+              : blog.author?.name
               ? {
                   "@type": "Person",
                   name: blog.author.name,
@@ -158,8 +184,21 @@ export default async function BlogPage({ params }: Props) {
                 }
               : organizationRef,
           publisher: organizationRef,
+          ...(sources.length
+            ? {
+                citation: sources.map((source) => ({
+                  "@type": "CreativeWork",
+                  name: source.title,
+                  url: source.url,
+                  ...(source.publisher
+                    ? { publisher: { "@type": "Organization", name: source.publisher } }
+                    : {}),
+                })),
+              }
+            : {}),
         }}
       />
+      {faqSchema ? <JsonLd data={faqSchema} /> : null}
       <JsonLd
         data={breadcrumbSchema([
           { name: "Blogs", path: "/blogs" },
@@ -233,12 +272,22 @@ export default async function BlogPage({ params }: Props) {
         <div className="site-container grid gap-12 lg:grid-cols-[minmax(0,1fr)_18rem] lg:gap-20">
           <article className="premium-reveal min-w-0 max-w-3xl">
             {blog.sections?.length ? (
-              <BlogSections sections={blog.sections} />
+              <>
+                {summary ? (
+                  // Answer-first lead (no-sections posts already show it below,
+                  // via the excerpt).
+                  <p className="mb-10 border-l-2 border-[var(--signal-contrast)] pl-6 text-xl leading-8 text-[#20202c]">
+                    {summary}
+                  </p>
+                ) : null}
+                <BlogSections sections={blog.sections} />
+              </>
             ) : (
               <p className="text-lg leading-8 text-[#55555b]">
                 {blogExcerpt(blog, 400)}
               </p>
             )}
+            {sources.length ? <Sources sources={sources} /> : null}
             <RelatedSolutions links={solutionLinks} />
           </article>
 
@@ -302,6 +351,38 @@ export default async function BlogPage({ params }: Props) {
   );
 }
 
+// The primary sources the post cites (Strapi `sources`), also listed as the
+// BlogPosting's citation.
+function Sources({ sources }: { sources: ReturnType<typeof blogSources> }) {
+  return (
+    <section aria-labelledby="sources" className="mt-16 border-t border-[#20202c]/16 pt-8">
+      <h2
+        id="sources"
+        className="text-xs font-semibold uppercase tracking-[0.22em] text-[var(--signal-contrast)]"
+      >
+        Sources
+      </h2>
+      <ol className="mt-6 grid list-decimal gap-3 pl-5 text-[#44444c] marker:text-[var(--signal-contrast)]">
+        {sources.map((source) => (
+          <li key={source.url} className="pl-1 leading-7">
+            <a
+              href={source.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="interactive-link text-[#20202c] underline decoration-1 underline-offset-4"
+            >
+              {source.title}
+            </a>
+            {source.publisher ? (
+              <span className="text-[#626268]">, {source.publisher}</span>
+            ) : null}
+          </li>
+        ))}
+      </ol>
+    </section>
+  );
+}
+
 // Links the post to the service pages it relates to (see relatedSolutions).
 function RelatedSolutions({ links }: { links: BlogSolutionLink[] }) {
   return (
@@ -352,7 +433,8 @@ function AuthorBadge({
   name: string;
   designation?: string | null;
   avatar: string | null;
-  // Author profile (/about#<slug>); the name becomes a link when set.
+  // Author profile (/authors/<slug> or /about#<slug>); the name becomes a
+  // link when set.
   href?: string;
   size?: "md" | "lg";
 }) {

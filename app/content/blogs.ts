@@ -21,21 +21,55 @@ export type StrapiMedia = {
   height?: number | null;
 };
 
+/** One entry of the Author's `sameAs` (Strapi `shared.social-link`). */
+export type AuthorProfileLink = {
+  platform?: string | null;
+  url?: string | null;
+};
+
 export type BlogAuthor = {
+  id?: number | string;
   name?: string | null;
+  // Optional in Strapi: only authors with a slug get an /authors/<slug> page.
+  slug?: string | null;
   designation?: string | null;
+  // Rich text (Markdown).
+  bio?: string | null;
+  sameAs?: AuthorProfileLink[] | null;
   avatar?: StrapiMedia | null;
+  createdAt?: string | null;
+  updatedAt?: string | null;
 };
 
 export type BlogSection = Record<string, unknown> | string;
+
+/** Strapi `shared.seo` component (only the fields the site uses). */
+export type BlogSeo = {
+  // ≤60 characters in Strapi.
+  metaTitle?: string | null;
+  // 50–160 characters in Strapi.
+  metaDescription?: string | null;
+  metaImage?: StrapiMedia | null;
+};
+
+/** Strapi `blog.source`: a primary source the post cites. */
+export type BlogSource = {
+  title?: string | null;
+  url?: string | null;
+  publisher?: string | null;
+};
 
 export type Blog = {
   id: number | string;
   slug: string;
   title: string;
-  // Optional short title (≤60 characters) for <title>. Posts without one use
-  // `title`.
+  // Optional short title (≤60 characters) for <title>. Superseded by
+  // seo.metaTitle; still read so older entries keep working.
   seoTitle?: string | null;
+  // Optional answer-first lead (about 40–60 words), shown above the body.
+  summary?: string | null;
+  seo?: BlogSeo | null;
+  sources?: BlogSource[] | null;
   thumbnailImage?: StrapiMedia | null;
   bannerImage?: StrapiMedia | null;
   author?: BlogAuthor | null;
@@ -73,7 +107,7 @@ function serverUrl() {
   return process.env.SERVER_URL?.replace(/\/+$/, "") ?? "";
 }
 
-async function strapiFetch(path: string): Promise<StrapiList | null> {
+export async function strapiFetch(path: string): Promise<StrapiList | null> {
   const base = serverUrl();
 
   if (!base) {
@@ -103,7 +137,7 @@ async function strapiFetch(path: string): Promise<StrapiList | null> {
  * Flattens Strapi v4 `{ data: { attributes } }` envelopes into plain objects so
  * the rest of the code can use the flat shape the old site relied on.
  */
-function unwrap(value: unknown): unknown {
+export function unwrap(value: unknown): unknown {
   if (Array.isArray(value)) {
     return value.map(unwrap);
   }
@@ -290,7 +324,150 @@ export const ignoredSectionKeys = new Set([
   "updatedAt",
   "publishedAt",
   "locale",
+  // blog.heading's "h2" | "h3": picks the heading tag, never shown as text.
+  "level",
 ]);
+
+// Dynamic-zone blocks with their own renderer (see blog-sections.tsx). Every
+// other block, including all of blog.heading / blog.paragraph / blog.image,
+// goes through the generic renderer.
+export const BLOG_HEADING = "blog.heading";
+export const BLOG_TABLE = "blog.table";
+export const BLOG_FAQ = "blog.faq";
+
+export function sectionComponent(section: BlogSection): string | null {
+  return typeof section === "string" || typeof section.__component !== "string"
+    ? null
+    : section.__component;
+}
+
+/** Heading tag a blog.heading block asked for; null leaves the default. */
+export function sectionHeadingLevel(section: BlogSection): "h2" | "h3" | null {
+  if (sectionComponent(section) !== BLOG_HEADING) {
+    return null;
+  }
+
+  const level = (section as Record<string, unknown>).level;
+  return level === "h2" || level === "h3" ? level : null;
+}
+
+/**
+ * Parses a blog.table's CSV: comma-separated, one row per line, cells with
+ * commas or line breaks in double quotes ("" for a literal quote). Blank lines
+ * are skipped and short rows are padded, so every row has the same width.
+ */
+export function parseCsv(text: string): string[][] {
+  const rows: string[][] = [];
+  let row: string[] = [];
+  let cell = "";
+  let quoted = false;
+
+  const endCell = () => {
+    row.push(cell.trim());
+    cell = "";
+  };
+  const endRow = () => {
+    endCell();
+    if (row.some(Boolean)) {
+      rows.push(row);
+    }
+    row = [];
+  };
+
+  for (let i = 0; i < text.length; i += 1) {
+    const char = text[i];
+
+    if (quoted) {
+      if (char === '"' && text[i + 1] === '"') {
+        cell += '"';
+        i += 1;
+      } else if (char === '"') {
+        quoted = false;
+      } else {
+        cell += char;
+      }
+    } else if (char === '"' && !cell.trim()) {
+      quoted = true;
+      cell = "";
+    } else if (char === ",") {
+      endCell();
+    } else if (char === "\n" || char === "\r") {
+      endRow();
+      if (char === "\r" && text[i + 1] === "\n") {
+        i += 1;
+      }
+    } else {
+      cell += char;
+    }
+  }
+
+  if (cell.trim() || row.length) {
+    endRow();
+  }
+
+  const width = Math.max(0, ...rows.map((item) => item.length));
+  return rows.map((item) => [...item, ...Array(width - item.length).fill("")]);
+}
+
+/** A blog.table block as caption + header row + body rows; null when empty. */
+export function sectionTable(section: BlogSection) {
+  if (sectionComponent(section) !== BLOG_TABLE) {
+    return null;
+  }
+
+  const record = section as Record<string, unknown>;
+  const rows = parseCsv(typeof record.csv === "string" ? record.csv : "");
+
+  if (!rows.length) {
+    return null;
+  }
+
+  // Strapi defaults hasHeaderRow to true; only an explicit false turns it off.
+  const hasHeader = record.hasHeaderRow !== false;
+  const caption = typeof record.caption === "string" ? record.caption.trim() : "";
+
+  return {
+    caption: caption || null,
+    header: hasHeader ? rows[0] : null,
+    rows: hasHeader ? rows.slice(1) : rows,
+  };
+}
+
+export type BlogFaq = { question: string; answer: string };
+
+/** A blog.faq block's title and complete Q&As; null when it has none. */
+export function sectionFaq(section: BlogSection) {
+  if (sectionComponent(section) !== BLOG_FAQ) {
+    return null;
+  }
+
+  const record = section as Record<string, unknown>;
+  const items = (Array.isArray(record.items) ? record.items : []).flatMap((item) => {
+    const { question, answer } = (item ?? {}) as Record<string, unknown>;
+
+    return typeof question === "string" &&
+      question.trim() &&
+      typeof answer === "string" &&
+      answer.trim()
+      ? [{ question: question.trim(), answer: answer.trim() }]
+      : [];
+  });
+  const title = typeof record.title === "string" ? record.title.trim() : "";
+
+  return items.length
+    ? { title: title || "Frequently asked questions", items }
+    : null;
+}
+
+/** Every Q&A in the post's FAQ blocks, as shown on the page (for FAQPage). */
+export function blogFaqs(blog: Blog): BlogFaq[] {
+  return (blog.sections ?? []).flatMap((section) =>
+    (sectionFaq(section)?.items ?? []).map((item) => ({
+      question: item.question,
+      answer: plainText(item.answer),
+    })),
+  );
+}
 
 export function isMedia(value: unknown): value is StrapiMedia {
   return (
@@ -304,6 +481,11 @@ export function isMedia(value: unknown): value is StrapiMedia {
 export function sectionBodies(section: BlogSection): string[] {
   if (typeof section === "string") {
     return [section];
+  }
+
+  // Raw CSV would read as gibberish in excerpts.
+  if (sectionComponent(section) === BLOG_TABLE) {
+    return [];
   }
 
   return Object.entries(section)
@@ -332,7 +514,7 @@ export function sectionHeading(section: BlogSection): string | null {
   return null;
 }
 
-function plainText(markdown: string) {
+export function plainText(markdown: string) {
   return markdown
     .replace(/<(script|style)[^>]*>[\s\S]*?<\/\1>/gi, " ")
     .replace(/<[^>]+>/g, " ")
@@ -357,6 +539,46 @@ export function blogExcerpt(blog: Blog, length = 180) {
   return text.length > length
     ? `${text.slice(0, length).replace(/\s+\S*$/, "")}…`
     : text;
+}
+
+/** <title>: Strapi's seo.metaTitle, then the older seoTitle, then the title. */
+export function blogSeoTitle(blog: Blog) {
+  return blog.seo?.metaTitle?.trim() || blog.seoTitle?.trim() || blog.title;
+}
+
+/** Meta description: seo.metaDescription, else the excerpt, else the title. */
+export function blogMetaDescription(blog: Blog) {
+  const explicit = blog.seo?.metaDescription ? plainText(blog.seo.metaDescription) : "";
+  return explicit || blogExcerpt(blog, 160) || blog.title;
+}
+
+/** The answer-first lead shown above the body, or null. */
+export function blogSummary(blog: Blog) {
+  return typeof blog.summary === "string" && blog.summary.trim()
+    ? blog.summary.trim()
+    : null;
+}
+
+/** Cited sources with a valid http(s) URL, de-duplicated by URL. */
+export function blogSources(blog: Blog) {
+  const seen = new Set<string>();
+
+  return (Array.isArray(blog.sources) ? blog.sources : []).flatMap((source) => {
+    const url = source?.url?.trim();
+
+    if (!url || !/^https?:\/\/\S+$/i.test(url) || seen.has(url)) {
+      return [];
+    }
+
+    seen.add(url);
+    return [
+      {
+        title: source.title?.trim() || url,
+        url,
+        publisher: source.publisher?.trim() || null,
+      },
+    ];
+  });
 }
 
 export function readingMinutes(blog: Blog) {

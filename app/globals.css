@@ -888,6 +888,15 @@ details[open] .theme-panel {
   font-weight: 600;
 }
 
+/* blog.table captions */
+.blog-prose :where(caption) {
+  caption-side: top;
+  color: #626268;
+  font-size: 0.875rem;
+  padding-bottom: 0.6rem;
+  text-align: left;
+}
+
 .blog-prose :where(hr) {
   border: 0;
   border-top: 1px solid rgba(32, 32, 44, 0.16);
