@@ -6,6 +6,7 @@ import {
   displayTelephone,
   officeAddressLines,
   officeLocations,
+  officeMapUrl,
   telephoneHref,
 } from "@/app/content/site";
 
@@ -74,6 +75,19 @@ export default function ContactFormClient({
                       </Fragment>
                     ))}
                   </p>
+                  <a
+                    href={officeMapUrl(office)}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="mt-1 inline-flex items-center gap-1 text-sm font-medium text-[var(--signal-contrast)] hover:underline dark:text-[#a594fd]"
+                  >
+                    <MapPin className="h-4 w-4" aria-hidden="true" />
+                    View on map
+                    <span className="sr-only">
+                      {" "}
+                      ({office.label} office, opens in a new tab)
+                    </span>
+                  </a>
                   <div className="flex gap-4 items-center">
                     <div className="text-[var(--signal-contrast)] mt-1 shrink-0">
                       <Phone className="h-6 w-6" />

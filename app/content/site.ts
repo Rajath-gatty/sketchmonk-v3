@@ -7,7 +7,8 @@ export const company = {
   location: "Bangalore, Karnataka, India",
   email: "sales@sketchmonk.com",
   phone: "+91-888-411-5206",
-  address: "Salarpuria Tower, Hosur Road, Koramangala, Bangalore 560034, India",
+  address:
+    "No 60, Tank Shore Road, EWS Colony, BTM Layout 2nd Stage, Bengaluru, Karnataka 560076, India",
   logo: "/favicon.png",
   logoWordmark: "/logo-text.avif",
   logoIcon: "/logo-icon.avif",
@@ -21,17 +22,22 @@ export const company = {
 // shows the same NAP (name, address, phone) everywhere.
 export const officeLocations = [
   {
+    id: "office-in",
     label: "India",
-    streetAddress: "Salarpuria Tower, Hosur Road, Koramangala",
+    streetAddress: "No 60, Tank Shore Road, EWS Colony, BTM Layout 2nd Stage",
     locality: "Bengaluru",
     region: "Karnataka",
-    postalCode: "560034",
+    postalCode: "560076",
     country: "IN",
     countryName: "India",
     telephone: company.phone,
     hours: "Mon–Fri, 8am–8pm IST",
+    // The same hours as `hours`, in local time, for structured data.
+    opens: "08:00",
+    closes: "20:00",
   },
   {
+    id: "office-ae",
     label: "UAE",
     streetAddress: "6.13, Za'abeel 1, Zaa'beel Palace St",
     locality: "Dubai",
@@ -41,6 +47,8 @@ export const officeLocations = [
     countryName: "United Arab Emirates",
     telephone: "+971 58 546 5206",
     hours: "Mon–Fri, 8am–8pm GST",
+    opens: "08:00",
+    closes: "20:00",
   },
 ] as const;
 
@@ -50,6 +58,19 @@ export type OfficeLocation = (typeof officeLocations)[number];
 export function officeAddressLines(office: OfficeLocation) {
   const city = [office.locality, office.postalCode].filter(Boolean).join(" ");
   return [office.streetAddress, city, office.countryName];
+}
+
+/** Google Maps search for the office's street address. */
+export function officeMapUrl(office: OfficeLocation) {
+  const address = [
+    office.streetAddress,
+    office.locality,
+    office.postalCode,
+    office.countryName,
+  ]
+    .filter(Boolean)
+    .join(", ");
+  return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(address)}`;
 }
 
 /** "+91-888-411-5206" -> "tel:+918884115206" */

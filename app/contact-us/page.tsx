@@ -1,7 +1,7 @@
 import { PageShell, JsonLd } from "../components/page-sections";
 import { pageMetadata } from "../content/metadata";
-import { breadcrumbSchema } from "../content/schema";
-import { siteUrl } from "../content/site";
+import { breadcrumbSchema, officeSchema } from "../content/schema";
+import { officeLocations, siteUrl } from "../content/site";
 import { isContactService } from "../components/contact-form-fields";
 import ContactFormClient from "./contact-form-client";
 
@@ -36,6 +36,12 @@ export default async function ContactUsPage({
         }}
       />
       <JsonLd data={breadcrumbSchema([{ name: "Contact", path: "/contact-us" }])} />
+      <JsonLd
+        data={{
+          "@context": "https://schema.org",
+          "@graph": officeLocations.map(officeSchema),
+        }}
+      />
       <ContactFormClient initialServices={initialServices} />
     </PageShell>
   );

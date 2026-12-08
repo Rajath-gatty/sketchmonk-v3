@@ -32,9 +32,9 @@ Worked through on 30 Nov 2026. Items still open need content or decisions from t
 
 - [ ] `High` **Use one set of office addresses and phones everywhere (NAP).**
   - [x] Footer renders `officeLocations` (address and phone); the old `offices` list ("One Zabeel" / "Shams, Sharjah") is removed.
-  - [x] Contact page renders both offices from `officeLocations`, so it now shows Koramangala 560034 and `+91-888-411-5206`. **Confirm these with the business**; if they change, edit `officeLocations` in `app/content/site.ts` only.
+  - [x] Contact page renders both offices from `officeLocations`, so it now shows No 60, Tank Shore Road, EWS Colony, BTM Layout 2nd Stage, Bengaluru 560076 (updated 2026-12-07) and `+91-888-411-5206`. **Confirm the phone with the business**; if they change, edit `officeLocations` in `app/content/site.ts` only.
   - [x] Office hours carry a time zone ("Mon–Fri, 8am–8pm IST" / "GST"), stored as `hours` on each office.
-  - [ ] Optional: add a map embed per office on `/contact-us`.
+  - [x] Optional: map per office on `/contact-us`. Each office has a "View on map" link (Google Maps search for the street address, `officeMapUrl()` in `app/content/site.ts`) instead of an iframe embed, so the page loads no third-party scripts or cookies. Swap in a Google Business Profile link once the listings exist.
 - [ ] `High` **Complete `sameAs` and show social links.**
   - [x] Footer renders `socialLinks` (`app/content/site.ts`); `socialProfiles` (schema `sameAs`) is derived from it.
   - [ ] Add YouTube, Instagram and any other official profile URLs to `socialLinks` once confirmed.
@@ -73,11 +73,11 @@ Worked through on 30 Nov 2026. Items still open need content or decisions from t
 7. [ ] `Quick Win` **Proper social share images.** *Waiting on design's 1200×630 image (decided 28 Nov 2026 not to generate cards in code). Once it arrives: add it to `public/`, point `shareImage` at it, and switch `twitter:card` to `summary_large_image` in `pageMetadata()` and the root layout.* `pageMetadata()` (`app/content/metadata.ts`) and the root layout use the 512×512 favicon (`shareImage`, `app/content/site.ts:53`) with `twitter:card` "summary". Create a 1200×630 default OG image (or per-route `opengraph-image.tsx`), use it in `shareImage`, and switch to `summary_large_image`.
 8. [ ] `Quick Win` **Use a real logo in the Organization schema.** *Waiting on design's logo file: Google needs at least 112×112 px, and the only other PNG (`logo-dark.png`) is 204×42.* `logo` points at `/favicon.png` (`app/content/schema.ts:25`); use a proper logo PNG.
 9. [x] `Quick Win` **Trim meta descriptions to ≤160 characters** (all 30 sitemap pages now ≤160 with no duplicates; `pageMetadata()` warns in dev when a title is >60 or a description is >160):
-  - [ ] Homepage — 177 (`app/page.tsx:17`)
-  - [ ] `/industries` — 215 (`app/industries/page.tsx:149`)
-  - [ ] `/contact-us` — 172 (`app/contact-us/page.tsx:11`)
-  - [ ] `/blogs` — 166 (`app/blogs/page.tsx:21`)
-  - [ ] `/industries/retail` — 190, `/solutions/healthcare-and-wellness` — 191, `/solutions/ecommerce-solutions` — 184, `/solutions/defensive-modernization` — 163 (`app/content/industries.ts`, `app/content/solutions.ts`)
+  - [x] Homepage — 177 (`app/page.tsx:17`)
+  - [x] `/industries` — 215 (`app/industries/page.tsx:149`)
+  - [x] `/contact-us` — 172 (`app/contact-us/page.tsx:11`)
+  - [x] `/blogs` — 166 (`app/blogs/page.tsx:21`)
+  - [x] `/industries/retail` — 190, `/solutions/healthcare-and-wellness` — 191, `/solutions/ecommerce-solutions` — 184, `/solutions/defensive-modernization` — 163 (`app/content/industries.ts`, `app/content/solutions.ts`)
 10. [x] `Quick Win` **Trim titles to ~60 characters** (all 30 sitemap pages now ≤60, no duplicates): `/projects` 77 (`app/projects/page.tsx`), homepage 65, `/contact-us` 65, `/about` 63, `/blogs` 63, `/php2shell` 63, `/industries/education` 63.
 11. [x] `Quick Win` **Update the `/projects` meta description** (now names the five case-study clients; also moved the `/ai-services.md` and `/ai-portfolio.md` builders into `ai-resources.ts` and removed the unused copies): it lists PocketBits, QuickDok, BlockWiz, etc., which have no case-study pages (`app/projects/page.tsx:14`). Name the clients that do.
 12. [x] `Quick Win` **Expand `ai-faq.md` answers to 40–60 words** (6 answers, 45–52 words, each with links to the backing pages), each linking to the matching page (`buildFaqMarkdown`, `app/content/ai-resources.ts:141`).
@@ -85,9 +85,9 @@ Worked through on 30 Nov 2026. Items still open need content or decisions from t
     - **Skipped (decided 2026-11-28):** Google's Speakable is still beta and only applies to news articles in US English on Google Assistant, so these pages don't qualify. No AI engine has said it reads Speakable markup. It would also add CSS selectors to the schema that break silently when the layout changes. Revisit only if Google opens it up beyond news.
 14. [x] `Optional` Add `HowTo` schema to step-based content (PHP2Shell four-phase framework). Google retired HowTo rich results in 2023, so the benefit is mainly for AI engines.
     - **Skipped (decided 2026-11-28):** the four phases are a service Sketchmonk performs, not instructions the reader follows, so `HowTo` would misdescribe the page. Google no longer shows HowTo rich results. If it's ever wanted, the phases could go in the existing `Service` node (`app/php2shell/page.tsx`) as a `hasOfferCatalog`, built from the `phases` array.
-15. [ ] `Optional` Add a `LocalBusiness` / `ProfessionalService` node per office, if local search matters.
-    - **On hold (decided 2026-11-28), waiting for Rajath's NAP task and the business to confirm the office addresses.** Today `/contact-us` shows the India office as BTM Layout 560076 / `+91 95053 66819`, while `officeLocations` has Koramangala 560034 / `+91-888-411-5206`. Office markup on that page has to match the visible text, so building it now would add to the mismatch.
-    - **When unblocked:** add `officeSchema(office)` to `app/content/schema.ts`, built from `officeLocations`. Each office is a `ProfessionalService` with `@id` `/contact-us#office-in` or `#office-ae`, `parentOrganization` set to the Organization, plus address, phone, email, URL and opening hours (Mon–Fri 08:00–20:00). Render both as one `@graph` on `/contact-us`. Add `geo` / `hasMap` only with real coordinates and map links.
+15. [x] `Optional` Add a `LocalBusiness` / `ProfessionalService` node per office, if local search matters.
+    - **Done (2026-12-08):** the NAP mismatch is gone: `/contact-us` now renders from `officeLocations`. `officeSchema(office)` in `app/content/schema.ts` builds a `ProfessionalService` per office (`@id` `/contact-us#office-in` / `#office-ae`, `parentOrganization` → Organization, address, phone, email, URL, Mon–Fri opening hours from `opens` / `closes`, and `hasMap` set to the visible "View on map" link). Both render as one `@graph` on `/contact-us`.
+    - `geo` is left out until someone has real coordinates. If the business changes an address or phone, edit `officeLocations` only; the page and the markup both follow it.
 16. [x] `Optional` When a blog slug changes in Strapi (e.g. the "word-press" slug), add the old → new 301 in `movedPages` (`next.config.ts:5`).
     - **Done differently:** renamed posts go in `renamedBlogSlugs` (`app/content/blogs.ts`), not `movedPages`. The blog page sends a 308 to the new slug only when Strapi has no post at the old one. That means the code can ship before or after the Strapi rename and neither order breaks the post. A `movedPages` entry would send readers to a 404 if it deployed before the rename.
     - **Already mapped:** `…-exploited-in-word-press-within-hours` → `…-exploited-in-wordpress-within-hours`. The redirect starts working once the slug is changed in Strapi.
@@ -116,7 +116,7 @@ These come from the audit but aren't code changes. They are listed for reference
 
 ### Business decisions and data needed before some code tasks
 
-- [ ] Confirm the official office addresses and phone numbers (India: Koramangala 560034 vs BTM Layout 560076 vs Clutch's 560095; UAE: Za'abeel 1 vs One Zabeel; is Sharjah still an office?) and the office-hours time zone.
+- [ ] Confirm the official office addresses and phone numbers. India address set to BTM Layout 2nd Stage 560076 on 2026-12-07; still to confirm: the India phone, Clutch's 560095 listing, UAE Za'abeel 1 vs One Zabeel, whether Sharjah is still an office, and the office-hours time zone.
 - [ ] Collect measurable outcomes and client approval for public figures for the DRDO-DYSL, Anlyz × Trend Micro, Cleanstart, Fort AI and Eventus case studies. Defence work may need clearance.
 - [ ] Get real, sourced metrics for each industry page to replace the duplicated or projected ones.
 - [ ] Decide whether to restore case-study pages for clients named elsewhere (PocketBits, CULT.FIT, QuickDok, ANSCER Robotics, etc.) or stop naming them as proof.

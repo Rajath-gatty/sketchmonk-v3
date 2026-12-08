@@ -3,6 +3,8 @@
 import {
   company,
   officeLocations,
+  officeMapUrl,
+  type OfficeLocation,
   siteUrl,
   socialProfiles,
   teamMemberPath,
@@ -51,6 +53,41 @@ export function organizationSchema() {
       availableLanguage: ["English"],
     })),
     sameAs: [...socialProfiles],
+  };
+}
+
+/**
+ * One office as a ProfessionalService, part of the Organization. Built from
+ * officeLocations, the list /contact-us renders, so the markup matches the
+ * visible address, phone and hours. Has no @context: wrap it in an @graph.
+ */
+export function officeSchema(office: OfficeLocation) {
+  const url = absoluteUrl("/contact-us");
+
+  return {
+    "@type": "ProfessionalService",
+    "@id": `${url}#${office.id}`,
+    name: `${company.name} ${office.label}`,
+    url,
+    image: `${siteUrl}${company.logo}`,
+    telephone: office.telephone,
+    email: company.email,
+    address: {
+      "@type": "PostalAddress",
+      streetAddress: office.streetAddress,
+      addressLocality: office.locality,
+      addressRegion: office.region,
+      ...(office.postalCode ? { postalCode: office.postalCode } : {}),
+      addressCountry: office.country,
+    },
+    openingHoursSpecification: {
+      "@type": "OpeningHoursSpecification",
+      dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
+      opens: office.opens,
+      closes: office.closes,
+    },
+    hasMap: officeMapUrl(office),
+    parentOrganization: organizationRef,
   };
 }
 
