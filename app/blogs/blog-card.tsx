@@ -27,6 +27,42 @@ export function BlogMeta({
   );
 }
 
+/**
+ * The byline on a card. Links to the author's page when they have one; sits
+ * above the card's stretched title link (see BlogCard) so both stay clickable.
+ */
+export function BlogCardAuthor({
+  name,
+  href,
+}: {
+  name: string | null;
+  href: string | null;
+}) {
+  const label = name ?? "Sketchmonk";
+
+  if (!href) {
+    return <span className="text-sm text-[#20202c]/64">{label}</span>;
+  }
+
+  return (
+    <Link
+      href={href}
+      rel="author"
+      className="interactive-link relative z-10 text-sm text-[#20202c]/64 hover:text-[var(--signal-contrast)]"
+    >
+      {label}
+    </Link>
+  );
+}
+
+/**
+ * Makes a link cover its whole card: its ::after stretches over the nearest
+ * positioned ancestor (the card). Lets a card hold a second link (the author)
+ * without nesting <a> inside <a>.
+ */
+export const stretchedLinkClassName =
+  "after:absolute after:inset-0 after:content-['']";
+
 export const blogGridFourClassName =
   "grid border-y border-[#20202c]/16 md:grid-cols-2 xl:grid-cols-4";
 
@@ -69,7 +105,13 @@ export function BlogCard({
         readingMinutes={blog.readingMinutes}
       />
       <h3 className="mt-6 text-2xl font-normal leading-tight tracking-tight text-[#20202c]">
-        {blog.title}
+        {linked ? (
+          <Link href={`/blogs/${blog.slug}`} className={stretchedLinkClassName}>
+            {blog.title}
+          </Link>
+        ) : (
+          blog.title
+        )}
       </h3>
       {blog.excerpt ? (
         <p className="mt-4 line-clamp-3 leading-7 text-[#626268]">
@@ -77,9 +119,7 @@ export function BlogCard({
         </p>
       ) : null}
       <div className="mt-auto flex items-center justify-between gap-4 pt-8">
-        <span className="text-sm text-[#20202c]/64">
-          {blog.authorName ?? "Sketchmonk"}
-        </span>
+        <BlogCardAuthor name={blog.authorName} href={blog.authorHref} />
         {linked ? (
           <span
             aria-hidden="true"
@@ -96,12 +136,13 @@ export function BlogCard({
     return <article className={baseClassName}>{content}</article>;
   }
 
+  // The title's link stretches over the card, so the whole card stays
+  // clickable while the author name keeps its own link.
   return (
-    <Link
-      href={`/blogs/${blog.slug}`}
+    <article
       className={`interactive-card premium-sheen motion-press group transition duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] hover:bg-[#f7f7f4] ${baseClassName}`}
     >
       {content}
-    </Link>
+    </article>
   );
 }

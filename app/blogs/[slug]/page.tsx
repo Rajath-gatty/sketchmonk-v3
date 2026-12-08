@@ -10,10 +10,10 @@ import {
 } from "../../components/page-sections";
 import {
   asAuthor,
-  authorPath,
   authorPersonSchema,
 } from "../../content/authors";
 import {
+  blogAuthorHref,
   blogDate,
   blogExcerpt,
   blogFaqs,
@@ -42,7 +42,6 @@ import {
   findTeamMember,
   shareImage,
   siteUrl,
-  teamMemberPath,
 } from "../../content/site";
 import { BlogCard, BlogMeta, blogGridClassName } from "../blog-card";
 import { BlogSections } from "../blog-sections";
@@ -129,11 +128,7 @@ export default async function BlogPage({ params }: Props) {
   // Person @id. Others on the team fall back to their /about card.
   const pageAuthor = asAuthor(blog.author);
   const authorMember = pageAuthor ? undefined : findTeamMember(blog.author?.name);
-  const authorHref = pageAuthor
-    ? authorPath(pageAuthor)
-    : authorMember
-      ? teamMemberPath(authorMember)
-      : undefined;
+  const authorHref = blogAuthorHref(blog.author) ?? undefined;
   const published = formatBlogDate(blogDate(blog));
   const updated = formatBlogDate(blog.updatedAt);
   const minutes = readingMinutes(blog);

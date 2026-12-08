@@ -11,7 +11,7 @@ import { getBlogs, toBlogSummary, type BlogSummary } from "../content/blogs";
 import { pageMetadata } from "../content/metadata";
 import { breadcrumbSchema, organizationRef } from "../content/schema";
 import { company, siteUrl } from "../content/site";
-import { BlogMeta } from "./blog-card";
+import { BlogCardAuthor, BlogMeta, stretchedLinkClassName } from "./blog-card";
 import { BlogList } from "./blog-list";
 import { paginateBlogs } from "./pagination";
 
@@ -86,8 +86,7 @@ function FeaturedBlog({ blog }: { blog: BlogSummary }) {
   return (
     <section className="section-after-hero bg-[#e8e8e5] text-[#20202c]">
       <div className="site-container">
-        <Link
-          href={`/blogs/${blog.slug}`}
+        <article
           className="premium-reveal interactive-card premium-sheen group grid border-y border-[#20202c]/16 bg-[#f0f0ef] transition duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] hover:bg-[#f7f7f4] lg:grid-cols-[minmax(0,1.18fr)_minmax(21rem,0.82fr)]"
         >
           <div className="premium-media relative min-h-[18rem] overflow-hidden bg-[#101018] sm:min-h-[24rem] lg:min-h-[32rem]">
@@ -113,7 +112,10 @@ function FeaturedBlog({ blog }: { blog: BlogSummary }) {
           <div className="flex flex-col p-6 sm:p-8 lg:p-10">
             <BlogMeta date={blog.date} readingMinutes={blog.readingMinutes} />
             <h2 className="mt-8 text-3xl font-normal leading-[1.08] tracking-tight text-[#20202c] sm:text-4xl lg:text-[2.75rem]">
-              {blog.title}
+              {/* Stretches over the card, so the author link can sit inside it */}
+              <Link href={`/blogs/${blog.slug}`} className={stretchedLinkClassName}>
+                {blog.title}
+              </Link>
             </h2>
             {blog.excerpt ? (
               <p className="mt-6 line-clamp-4 text-lg leading-8 text-[#55555b]">
@@ -121,15 +123,13 @@ function FeaturedBlog({ blog }: { blog: BlogSummary }) {
               </p>
             ) : null}
             <div className="mt-auto flex flex-wrap items-center justify-between gap-6 pt-10">
-              <span className="text-sm text-[#20202c]/64">
-                {blog.authorName ?? "Sketchmonk"}
-              </span>
+              <BlogCardAuthor name={blog.authorName} href={blog.authorHref} />
               <span className="border border-[#20202c] px-5 py-3 text-xs font-semibold uppercase tracking-[0.16em] text-[#20202c] transition duration-300 group-hover:bg-[#20202c] group-hover:text-[#f4f4f1]">
                 Read blog
               </span>
             </div>
           </div>
-        </Link>
+        </article>
       </div>
     </section>
   );

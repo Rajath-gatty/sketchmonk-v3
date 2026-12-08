@@ -1,4 +1,5 @@
 import "server-only";
+import { findTeamMember, teamMemberPath } from "./site";
 import { solutions } from "./solutions";
 
 /**
@@ -87,6 +88,8 @@ export type BlogSummary = {
   excerpt: string;
   image: { src: string; alt: string } | null;
   authorName: string | null;
+  // The author's profile page (see blogAuthorHref), or null.
+  authorHref: string | null;
   date: string | null;
   readingMinutes: number;
 };
@@ -586,6 +589,22 @@ export function readingMinutes(blog: Blog) {
   return Math.max(1, Math.round(words / 220));
 }
 
+/**
+ * Where a byline links: the author's /authors/<slug> page when Strapi gives
+ * them a slug (same rule as asAuthor / authorPath in ./authors), else their
+ * /about card when they're on the team, else nowhere.
+ */
+export function blogAuthorHref(author: BlogAuthor | null | undefined) {
+  const slug = author?.slug?.trim();
+
+  if (author?.name?.trim() && slug) {
+    return `/authors/${slug}`;
+  }
+
+  const member = findTeamMember(author?.name);
+  return member ? teamMemberPath(member) : null;
+}
+
 export function toBlogSummary(blog: Blog): BlogSummary {
   // Cards use the purpose-made thumbnail; the banner is a wide hero crop.
   const media = blog.thumbnailImage?.url ? blog.thumbnailImage : blog.bannerImage;
@@ -597,6 +616,7 @@ export function toBlogSummary(blog: Blog): BlogSummary {
     excerpt: blogExcerpt(blog),
     image: src ? { src, alt: media?.alternativeText || blog.title } : null,
     authorName: blog.author?.name ?? null,
+    authorHref: blogAuthorHref(blog.author),
     date: formatBlogDate(blogDate(blog)),
     readingMinutes: readingMinutes(blog),
   };
