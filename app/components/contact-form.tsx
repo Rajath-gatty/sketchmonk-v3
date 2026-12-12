@@ -2,8 +2,9 @@
 
 import React, { useState, FormEvent } from "react";
 import { useRouter } from "next/navigation";
-import { Check, Loader2 } from "lucide-react";
+import { CalendarDays, Check, Loader2 } from "lucide-react";
 import { cn } from "@/lib/utils";
+import { calendlyUrl } from "@/app/content/site";
 import { sendContactEnquiry } from "@/app/contact-us/actions";
 import { THANK_YOU_PATH } from "@/app/thank-you/access";
 import {
@@ -390,8 +391,8 @@ export default function ContactForm({
         </div>
       )}
 
-      {/* Submit Button */}
-      <div>
+      {/* Submit, or skip the form and book a call directly */}
+      <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
         <button
           type="submit"
           disabled={isSubmitting}
@@ -406,6 +407,17 @@ export default function ContactForm({
             "Submit"
           )}
         </button>
+        <span className="text-center text-xs text-[#626268] dark:text-zinc-400">or</span>
+        <a
+          href={calendlyUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="interactive-lift motion-press flex w-full sm:w-auto items-center justify-center gap-2 border border-[#20202c] dark:border-[#f4f4f1] px-8 py-4 text-xs font-semibold uppercase tracking-[0.18em] text-[#20202c] dark:text-[#f4f4f1] transition duration-300 hover:bg-[#20202c] hover:text-[#f4f4f1] dark:hover:bg-[#f4f4f1] dark:hover:text-[#20202c]"
+        >
+          <CalendarDays aria-hidden="true" className="h-4 w-4" />
+          Book a call
+          <span className="sr-only"> on Calendly (opens in a new tab)</span>
+        </a>
       </div>
     </form>
   );

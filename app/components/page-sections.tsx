@@ -212,12 +212,23 @@ export function RelatedLinks({
   );
 }
 
+export type CtaQuestionnaire = {
+  title: string;
+  copy: string;
+  href: string;
+  label: string;
+};
+
+const ctaButtonClassName =
+  "interactive-lift motion-press border border-[#f4f4f1]/70 bg-[#f4f4f1] px-6 py-4 text-center text-sm font-semibold uppercase tracking-[0.18em] text-[#20202c] transition duration-300 hover:bg-transparent hover:text-[#f4f4f1]";
+
 export function FinalCta({
   eyebrow,
   title = "Build with us. Deploy with us. Win with us",
   copy = "We don't deliver projects and walk away. We build with you, inside your mission.",
   ctaLabel = "Book a strategic consultation",
   service,
+  questionnaire,
 }: {
   eyebrow?: string;
   title?: string;
@@ -225,7 +236,62 @@ export function FinalCta({
   ctaLabel?: string;
   // Pre-selects this service in the contact form
   service?: string;
+  // Splits the band in two: the screening questionnaire on the left, the
+  // strategic consultation on the right
+  questionnaire?: CtaQuestionnaire;
 } = {}) {
+  const contactHref = service
+    ? `/contact-us?service=${encodeURIComponent(service)}`
+    : "/contact-us";
+
+  if (questionnaire) {
+    return (
+      <section
+        id="contact"
+        className="section-cta-band bg-[#e8e8e5] text-[#20202c]"
+      >
+        <div className="site-container border-t border-[#20202c]/28 pt-7">
+          <div className="premium-sheen premium-reveal mt-6 grid bg-[#20202c] text-[#f4f4f1] lg:grid-cols-2">
+            <div className="flex flex-col border-b border-[#f4f4f1]/16 p-7 sm:p-10 lg:border-b-0 lg:border-r lg:p-14">
+              <p className="text-xs font-semibold uppercase tracking-[0.24em] text-[var(--signal)]">
+                Technical screening
+              </p>
+              <h2 className="mt-6 max-w-xl text-3xl font-normal leading-tight tracking-tight sm:text-5xl">
+                {questionnaire.title}
+              </h2>
+              <p className="mt-6 mb-10 max-w-xl text-lg leading-8 text-[#d4d4d0]">
+                {questionnaire.copy}
+              </p>
+              <Link
+                href={questionnaire.href}
+                className={`${ctaButtonClassName} mt-auto self-start`}
+              >
+                {questionnaire.label}
+              </Link>
+            </div>
+            <div className="flex flex-col p-7 sm:p-10 lg:p-14">
+              <p className="text-xs font-semibold uppercase tracking-[0.24em] text-[var(--signal)]">
+                Talk to us
+              </p>
+              <h2 className="mt-6 max-w-xl text-3xl font-normal leading-tight tracking-tight sm:text-5xl">
+                Book a strategic consultation
+              </h2>
+              <p className="mt-6 mb-10 max-w-xl text-lg leading-8 text-[#d4d4d0]">
+                {copy}
+              </p>
+              <Link
+                href={contactHref}
+                className={`${ctaButtonClassName} mt-auto self-start`}
+              >
+                Book a call
+              </Link>
+            </div>
+          </div>
+        </div>
+      </section>
+    );
+  }
+
   return (
     <section
       id="contact"
@@ -246,14 +312,7 @@ export function FinalCta({
               {copy}
             </p>
           </div>
-          <Link
-            href={
-              service
-                ? `/contact-us?service=${encodeURIComponent(service)}`
-                : "/contact-us"
-            }
-            className="interactive-lift motion-press border border-[#f4f4f1]/70 bg-[#f4f4f1] px-6 py-4 text-center text-sm font-semibold uppercase tracking-[0.18em] text-[#20202c] transition duration-300 hover:bg-transparent hover:text-[#f4f4f1]"
-          >
+          <Link href={contactHref} className={ctaButtonClassName}>
             {ctaLabel}
           </Link>
         </div>

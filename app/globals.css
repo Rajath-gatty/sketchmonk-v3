@@ -4,8 +4,8 @@
 
 @custom-variant dark (&:is(.dark *));
 
-/* AI transformation questionnaire (/aitransformationqa) tokens, from the
-   "SM" design system in Figma */
+/* Questionnaire tokens (/aitransformationqa, /defensivemodernisationqa),
+   from the "SM" design system in Figma */
 @theme {
   --color-qa-ink: #20202c;
   --color-qa-surface: #ffffff;
@@ -25,6 +25,9 @@
   --color-qa-amber-soft: #fdf4e4;
   --color-qa-amber-ink: #8a5a12;
   --color-qa-danger: #b0121b;
+  /* "Suspect a compromise?" panel */
+  --color-qa-urgent: #6b0d13;
+  --color-qa-urgent-soft: #f4cfd2;
 }
 
 :root {

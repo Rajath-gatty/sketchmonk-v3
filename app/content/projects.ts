@@ -239,7 +239,7 @@ export const supportingProjects = [
       title: "Dechen x Lear corporation",
       sector: "Manufacturing",
       description:
-        "Co-created inventory app for Lear. Zebra and RFID powered. Saved millions",
+        "Co-created an inventory app for Lear, powered by Zebra devices and RFID.",
     }, 
    {
     client: "Threat X",
@@ -255,7 +255,7 @@ export const supportingProjects = [
     title: "Analyzers",
     sector: "Cyber Security",
     description:
-      "An Open source platform designed to analzye rogue URL’s and Malware’s",
+      "An open-source platform designed to analyze rogue URLs and malware.",
   }, 
     {
     client: "Confidential",

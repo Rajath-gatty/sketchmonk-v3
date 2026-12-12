@@ -151,7 +151,7 @@ export default async function Php2ShellPage() {
             Neutralize PHP2Shell Risks & Protect your websites Before Exploitation
           </h1>
           <p className="premium-reveal premium-delay-2 mt-8 max-w-2xl text-lg leading-8 text-zinc-300 sm:text-xl">
-            Critical vulnerabilities are exposing risks in legacy PHP environments apps or websities. Our structured approach helps identify security gaps, reduce immediate exposure, and plan a phased migration to modern Node.js architecture. Start with a free legacy PHP risk assessment.
+            Critical vulnerabilities are exposing risks in legacy PHP environments apps or websites. Our structured approach helps identify security gaps, reduce immediate exposure, and plan a phased migration to modern Node.js architecture. Start with a free legacy PHP risk assessment.
           </p>
           <div className="premium-reveal premium-delay-2 mt-10 flex flex-col gap-5 sm:flex-row sm:items-center">
             <a

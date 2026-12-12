@@ -364,7 +364,10 @@ export default async function SolutionPage({ params }: Props) {
             ))}
           </div>
         </section> */}
-        <FinalCta service={solution.contactService} />
+        <FinalCta
+          service={solution.contactService}
+          questionnaire={solution.questionnaire}
+        />
       </PageShell>
     </>
   );

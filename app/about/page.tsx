@@ -12,6 +12,10 @@ import { advisors, company, metrics, siteUrl, team, testimonials } from "../cont
 import Link from "next/link";
 import { InsightsSection } from "./insights-section";
 
+// ISR: the insights section lists the latest Strapi posts; re-check every
+// 5 minutes, same as /blogs.
+export const revalidate = 300;
+
 export const metadata = pageMetadata({
   path: "/about",
   title: "About Sketchmonk | Mission-Critical Product Engineering",
@@ -162,12 +166,10 @@ export default function AboutPage() {
                 </p>
                 <div className="mt-8 flex flex-col sm:flex-row sm:items-start gap-6 sm:gap-12">
                   <p className="text-sm leading-relaxed text-[#68686d] max-w-md">
-                    At our offices around the world, we&apos;ve assembled a team
-                    that combines practical expertise in distributed systems
-                    infrastructure, big data processing, user experience design,
-                    and data science. Whatever their role, each Palantirian
-                    combines an uncompromising engineering mindset with an
-                    unwavering focus on executing in service of the mission.
+                    A 16-year team of engineers, designers and AI builders who
+                    have shipped software for defence and cybersecurity teams.
+                    We modernise old systems, build new products and put AI to
+                    work, securely and without the fluff.
                   </p>
                   <Link
                     href="/about#leaders"

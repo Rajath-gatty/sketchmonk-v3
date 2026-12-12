@@ -1,4 +1,5 @@
 import type { ContactService } from "../components/contact-form-fields";
+import type { CtaQuestionnaire } from "../components/page-sections";
 
 export type SolutionItem = {
   title: string;
@@ -36,6 +37,8 @@ export type Solution = {
   slug: string;
   // Pre-selected in the contact form when arriving from this solution's CTA
   contactService?: ContactService;
+  // Screening questionnaire shown beside the consultation CTA
+  questionnaire?: CtaQuestionnaire;
   title: string;
   innerPageTitle?: string;
   eyebrow: string;
@@ -75,6 +78,13 @@ export const solutions: Solution[] = [
   {
     slug: "ai-automation",
     contactService: "AI and Automation",
+    // The questionnaire opens on the business owner path: 10 questions
+    questionnaire: {
+      title: "Get started with your AI Transformation",
+      copy: "Quick 10 questions to get started.",
+      href: "/aitransformationqa",
+      label: "Start the questionnaire",
+    },
     title: "Intelligence That Executes",
     eyebrow: "AI and automation",
     description:
@@ -343,7 +353,7 @@ export const solutions: Solution[] = [
       {
         title: "Anlyz x Trend Micro",
         description:
-          "Reimagined Analyz X usability with Trend Micro. Co-built under pressure. Led to acquisition",
+          "Reimagined Anlyz usability with Trend Micro. Co-built under pressure. Led to acquisition.",
         image: '/media/projects/analyz-micro.avif',
         slug: '/projects/anlyz-x-trend-micro'
       },
@@ -726,6 +736,12 @@ export const solutions: Solution[] = [
   {
     slug: "defensive-modernization",
     contactService: "Cybersecurity Products",
+    questionnaire: {
+      title: "Get started with your Defensive Modernization Sprint",
+      copy: "28 questions, about 20 minutes, to scope your sprint.",
+      href: "/defensivemodernisationqa",
+      label: "Start the questionnaire",
+    },
     hideRelatedProof: true,
     title: "Transforming Legacy Debt into Secure Architecture",
     innerPageTitle:

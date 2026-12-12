@@ -63,13 +63,6 @@ export const industries: Industry[] = [
           "Training, simulation and after-action reporting tools that turn exercises and field data into usable reports.",
       },
     ],
-    numbers: [
-      { label: "A", value: "200 hours \u2192 15 seconds", description: "Reduction in operational data review time" },
-      { label: "B", value: "57\u201373%", description: "Faster mission planning cycles" },
-      { label: "C", value: "22%", description: "Reduction in system downtime" },
-      { label: "D", value: "96%", description: "Projected automation coverage by 2026" },
-      { label: "E", value: "94%", description: "Reduction in manual reporting overhead" },
-    ],
     resultsBanner: {
       heading: "AI-POWERED CAPABILITIES WITH TRANSFORMATIVE RESULTS",
       backgroundColor: "#8b7d6b",
@@ -119,13 +112,6 @@ export const industries: Industry[] = [
           "One view across plants, assets and processes, connecting sensor, ERP and maintenance data.",
       },
     ],
-    numbers: [
-      { label: "A", value: "200 hours \u2192 15 seconds", description: "Reduction in mBOM approval time" },
-      { label: "B", value: "57\u201373%", description: "Faster contract review cycles" },
-      { label: "C", value: "22%", description: "Reduction in late orders" },
-      { label: "D", value: "96%", description: "Projected backlog clearance by November 2026" },
-      { label: "E", value: "94%", description: "Reduction in monthly material planning time" },
-    ],
     resultsBanner: {
       heading: "INTELLIGENT AUTOMATION DRIVING OPERATIONAL EXCELLENCE",
       backgroundColor: "#6b7d8b",
@@ -172,13 +158,6 @@ export const industries: Industry[] = [
           "Booking, reminders, rescheduling and payments that cut no-shows and front-desk work.",
       },
     ],
-    numbers: [
-      { label: "A", value: "48 hours \u2192 3 minutes", description: "Reduction in appointment scheduling time" },
-      { label: "B", value: "62\u201378%", description: "Faster patient onboarding cycles" },
-      { label: "C", value: "31%", description: "Reduction in missed appointments" },
-      { label: "D", value: "98%", description: "Projected digital records adoption" },
-      { label: "E", value: "89%", description: "Reduction in prescription processing time" },
-    ],
     resultsBanner: {
       heading: "PRECISION SYSTEMS BUILT FOR PATIENT-FIRST OUTCOMES",
       backgroundColor: "#7b8b6b",
@@ -223,13 +202,6 @@ export const industries: Industry[] = [
         description:
           "Portfolio, performance and risk views that turn financial data into decisions.",
       },
-    ],
-    numbers: [
-      { label: "A", value: "120 hours → 8 seconds", description: "Reduction in KYC verification time" },
-      { label: "B", value: "45–68%", description: "Faster transaction settlement cycles" },
-      { label: "C", value: "27%", description: "Reduction in failed transactions" },
-      { label: "D", value: "99%", description: "Projected uptime for trading systems" },
-      { label: "E", value: "91%", description: "Reduction in manual compliance checks" },
     ],
     resultsBanner: {
       heading: "SECURE FINANCIAL SYSTEMS WITH MEASURABLE IMPACT",

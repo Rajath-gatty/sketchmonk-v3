@@ -84,14 +84,18 @@ export function displayTelephone(telephone: string) {
 }
 
 // Official profiles elsewhere. The footer links to them and schema.org
-// sameAs lists them. Add YouTube and Instagram here once their URLs are
-// confirmed.
+// sameAs lists them.
 export const socialLinks = [
   { label: "LinkedIn", href: "https://www.linkedin.com/company/sketchmonk" },
+  { label: "Instagram", href: "https://www.instagram.com/sketchmonk_/" },
+  { label: "YouTube", href: "https://www.youtube.com/@sketchmonk" },
   { label: "Clutch", href: "https://clutch.co/profile/sketchmonk" },
 ] as const;
 
 export const socialProfiles = socialLinks.map((profile) => profile.href);
+
+// Self-serve booking, offered beside the contact form's submit button
+export const calendlyUrl = "https://calendly.com/sketchmonk-sales";
 
 export const shareImage = {
   url: `${siteUrl}${company.logo}`,
