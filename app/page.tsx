@@ -15,7 +15,7 @@ export const metadata = pageMetadata({
   path: "/",
   title: "Sketchmonk | Mission-Critical Engineering & AI Automation",
   description:
-    "Sketchmonk builds mission-critical software for defence, cyber security, AI automation, robotics, fintech, healthcare, manufacturing and retail teams.",
+    "Product engineering, Defensive modernization, AI implementation. Forward deployed engineering team for cybersecurity, defence and legacy modernization.",
   ogDescription:
     "Serious technology products for high-stakes operations across defence, cyber security, AI automation, robotics, and enterprise systems.",
 });
@@ -34,7 +34,7 @@ export default function Home() {
       <PartnersSection />
       {/* <TestimonialsSection /> */}
       <EngagementSection />
-      <FinalCtaSection />
+      <FinalCtaSection copy="We don't deliver projects and walk away. Our engineers sit with yours until it's in production." />
     </main>
   );
 }

@@ -1,5 +1,6 @@
 import type { ContactService } from "../components/contact-form-fields";
 import type { CtaQuestionnaire } from "../components/page-sections";
+import { company } from "./site";
 
 export type SolutionItem = {
   title: string;
@@ -52,6 +53,8 @@ export type Solution = {
   rationale: {
     title: string;
     copy: string;
+    // Short callout shown in a box beside the rationale copy
+    note?: string;
   };
   offerings: SolutionItem[];
   serviceModules?: SolutionModule[];
@@ -93,8 +96,7 @@ export const solutions: Solution[] = [
     metadataTitle: "AI Automation Solutions | Sketchmonk",
     metadataDescription:
       "Sketchmonk builds AI agentic solutions, intelligent process automation, AI-powered analytics, computer vision tools, and custom AI products.",
-    summary:
-      "Designed to work within your context, our AI and automation solutions drive efficiency, innovation, and measurable growth.",
+    summary: `Designed to work within your context, our AI and automation solutions drive efficiency, innovation, and measurable growth. ${company.description}`,
     heroImage: "/media/services/ai-automation/ai-hero.jpg",
     rationale: {
       title: "Why AI & Automation",
@@ -239,6 +241,10 @@ export const solutions: Solution[] = [
         question: "What types of AI systems does Sketchmonk build?",
         answer: "Our work includes AI agents, workflow automation, predictive analytics, decision intelligence platforms, computer vision systems, recommendation engines, knowledge assistants, and custom machine learning applications",
       },
+      {
+        question: "Do your engineers work with our team?",
+        answer: `Yes. That is how we work, we embed. ${company.description} On AI work, they sit with the people who run the workflows being automated, so the system fits how your team already operates.`,
+      },
     ],
     relatedProjects: [
       "eventus",
@@ -258,8 +264,7 @@ export const solutions: Solution[] = [
     metadataTitle: "AI Cybersecurity Product Engineering | Sketchmonk",
     metadataDescription:
       "Sketchmonk builds AI cybersecurity products, SOC dashboards, threat investigation workflows, secure reporting systems, and risk platforms.",
-    summary:
-      "Sketchmonk designs and engineers cybersecurity platforms, intelligence systems, and operational workflows that help security teams detect faster, investigate deeper, and respond with confidence.",
+    summary: `Sketchmonk designs and engineers cybersecurity platforms, intelligence systems, and operational workflows that help security teams detect faster, investigate deeper, and respond with confidence. ${company.description}`,
     heroImage: "/media/services/cyber-security/hero-bg.avif",
     rationale: {
       title: "Why Cyber Resilience Matters",
@@ -399,6 +404,10 @@ export const solutions: Solution[] = [
         question: "What makes Sketchmonk different from a typical software development company?",
         answer:
           "We combine cybersecurity domain understanding, product thinking, user experience design, and engineering execution. The result is software that is not only secure and scalable, but also usable by the teams who depend on it every day.",
+      },
+      {
+        question: "Do your engineers work with our team?",
+        answer: `Yes. That is how we work, we embed. ${company.description} On security work, they follow your access rules and work alongside your analysts and engineers.`,
       },
     ],
     relatedProjects: [
@@ -751,12 +760,13 @@ export const solutions: Solution[] = [
       "We help organizations modernize aging software, reduce architectural risk, and build secure, maintainable systems.",
     metadataTitle: "Defensive Modernization | Sketchmonk",
     metadataDescription:
-      "Sketchmonk modernizes legacy software, fixes vulnerable dependencies and runtimes, and builds secure, maintainable architecture without disrupting operations.",
+      "Product engineering, Defensive modernization, AI implementation. Forward deployed engineering team for cybersecurity, defence and legacy modernization.",
     summary:
       "We help organizations modernize aging software, reduce architectural risk, and build secure, maintainable systems without losing sight of the operations that depend on them.",
     heroImage: "/media/solutions/defensive-modernization.png",
     rationale: {
       title: "Security Starts With the Systems You Already Run",
+      note: "Our engineers work alongside your IT and security team for the 14-day sprint, then stay through the fixes.",
       copy: "Legacy software can carry years of accumulated technical debt, unsupported dependencies, outdated frameworks, and architectural decisions that make security harder to maintain. As threats evolve, these weaknesses can become operational liabilities.<br /><br />Modernization is more than replacing old code. It means understanding the existing system, identifying exposure, strengthening its foundations, and evolving the architecture to support secure, reliable operations.<br /><br />Sketchmonk combines software engineering, security-minded architecture, and product design to help organizations move from fragile legacy systems toward maintainable, resilient software—through targeted remediation, incremental upgrades, or deeper architectural transformation.",
     },
     buildTitle: "Modernization Systems Built for Security and Continuity",
@@ -906,7 +916,7 @@ export const solutions: Solution[] = [
       {
         question: "Can you work with our existing engineering and security teams?",
         answer:
-          "Yes. We can collaborate with internal engineering, IT, and security teams to assess the current environment, prioritize work, modernize selected components, and establish a sustainable path for future improvements.",
+          "Yes. That is how we work, we embed. Our engineers work alongside your internal engineering, IT, and security teams to assess the current environment, prioritize work, modernize selected components, and establish a sustainable path for future improvements.",
       },
     ],
     relatedProjects: [],

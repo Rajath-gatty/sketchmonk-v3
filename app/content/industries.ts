@@ -37,7 +37,7 @@ export const industries: Industry[] = [
     title: "Defense & National Security",
     eyebrow: "High-stakes domain",
     description:
-      "Mission-critical software interfaces, dashboards, robotics control surfaces, and secure workflows for high-stakes teams.",
+      "Embedded alongside programme teams, in smaller phases, with public details kept high-level. Mission-critical software interfaces, dashboards, robotics control surfaces, and secure workflows for high-stakes teams.",
     metadataTitle: "Defence Technology Software Partner | Sketchmonk",
     metadataDescription:
       "Sketchmonk builds mission-critical product interfaces, secure dashboards, robotics control surfaces, and operational software for defence-sector contexts.",

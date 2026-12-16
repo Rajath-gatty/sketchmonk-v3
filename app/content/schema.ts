@@ -36,6 +36,13 @@ export function organizationSchema() {
     email: company.email,
     telephone: company.phone,
     description: company.description,
+    knowsAbout: [
+      "Defensive modernization",
+      "Legacy PHP security",
+      "AI implementation",
+      "Cybersecurity product engineering",
+      "Defence software",
+    ],
     address: officeLocations.map((office) => ({
       "@type": "PostalAddress",
       name: `${company.name} ${office.label}`,

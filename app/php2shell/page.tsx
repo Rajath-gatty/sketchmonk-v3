@@ -95,7 +95,7 @@ const phases = [
   {
     number: "Four",
     icon: RefreshCw,
-    title: "Modernisation & Migration",
+    title: "Modernization & Migration",
     action:
       "Relying on outdated technology makes security, maintenance and future growth harder. We gradually move vulnerable components to a modern, more secure and scalable technology platform.",
   },

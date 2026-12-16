@@ -116,12 +116,25 @@ export default async function SolutionPage({ params }: Props) {
           </div>
         </section>
         <section className="bg-[#e8e8e5] py-24">
-          <div className="site-container">
+          <div
+            className={
+              solution.rationale.note
+                ? "site-container grid gap-10 lg:grid-cols-[minmax(0,1fr)_22rem] lg:gap-16"
+                : "site-container"
+            }
+          >
             <SectionIntro
               eyebrow=""
               title={solution.rationale.title}
               copy={solution.rationale.copy}
             />
+            {solution.rationale.note ? (
+              <aside className="premium-reveal premium-delay-2 premium-sheen flex min-h-72 flex-col justify-end bg-[#20202c] p-6 lg:mt-44 sm:p-8">
+                <p className="text-xl font-normal leading-snug text-[#f4f4f1]">
+                  {solution.rationale.note}
+                </p>
+              </aside>
+            ) : null}
           </div>
         </section>
         {/* Add the projects section here */}

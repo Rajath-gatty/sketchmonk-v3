@@ -88,6 +88,7 @@ export const projects: Project[] = [
     challenge:
       "Responding to an incident means pulling case data, extracting indicators, enriching them and acting, often across several tools. Cleanstart's product had to let analysts build that response once as a playbook and run it every time.",
     contribution: [
+      "Our team worked inside Cleanstart's product team, co-building the product with them",
       "Visual playbook builder for response workflows",
       "Case data, indicator extraction and enrichment steps",
       "Performance tuning for a fast, clean interface",
@@ -114,8 +115,8 @@ export const projects: Project[] = [
     challenge:
       "Anlyz needed its security operations product to work for the analysts using it every day, and it had to get there on a tight timeline while working alongside Trend Micro.",
     contribution: [
+      "Our team worked inside Anlyz's product team, alongside Trend Micro",
       "Usability overhaul of analyst case and alert workflows",
-      "Co-building with the Anlyz and Trend Micro teams",
       "Interface patterns for security operations",
     ],
     outcome:

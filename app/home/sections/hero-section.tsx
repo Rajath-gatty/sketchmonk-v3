@@ -1,5 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
+import { company } from "../../content/site";
+import { HeroNote } from "./hero-note";
 
 export function HeroSection() {
   return (
@@ -48,6 +50,7 @@ export function HeroSection() {
           </div> */}
         </div>
       </div>
+      <HeroNote text={company.description} />
     </section>
   );
 }

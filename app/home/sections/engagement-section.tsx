@@ -14,10 +14,16 @@ export function EngagementSection() {
               How We Build
             </h2>
           </div>
-          <p className="premium-reveal premium-delay-1 max-w-2xl text-lg leading-8 text-[#55555b] lg:pt-12">
-            We map the mission, define the product path, and deliver the first
-            deployable system
-          </p>
+          <div className="premium-reveal premium-delay-1 grid max-w-2xl gap-4 text-lg leading-8 text-[#55555b] lg:pt-12">
+            <p>
+              We map the mission, define the product path, and deliver the first
+              deployable system
+            </p>
+            <p>
+              We achieve this by embedding with your team &amp; ideas, your
+              tools, your standups, your access rules.
+            </p>
+          </div>
         </div>
 
         <div className="premium-stagger mt-14 grid border-y border-[#20202c]/16 lg:grid-cols-5">

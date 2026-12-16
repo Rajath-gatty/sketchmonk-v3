@@ -1,4 +1,4 @@
-// Content and validation for the Defensive Modernisation Sprint
+// Content and validation for the Defensive Modernization Sprint
 // questionnaire. Shared by the stepper (client) and its server action so both
 // read the same questions and validate submissions with the same rules.
 //
@@ -86,7 +86,7 @@ export const STEPS: Step[] = [
           "End-of-life or unsupported components",
           "Compliance or customer security requirement",
           "Suspected compromise or incident",
-          "Groundwork for a larger modernisation",
+          "Groundwork for a larger modernization",
         ],
       },
       {
@@ -123,7 +123,7 @@ export const STEPS: Step[] = [
           "Runtimes and frameworks on supported versions",
           "Smaller internet-facing attack surface",
           "Pass an upcoming audit or assessment",
-          "A roadmap for longer-term modernisation",
+          "A roadmap for longer-term modernization",
           "A better patching and deployment process",
         ],
       },

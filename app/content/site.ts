@@ -14,7 +14,7 @@ export const company = {
   logoIcon: "/logo-icon.avif",
   logo3d: "/logo-3d.avif",
   description:
-    "Sketchmonk is a mission-critical product engineering company building AI automation, defence-sector software interfaces, cyber security products, robotics dashboards, and secure enterprise platforms.",
+    "SketchMonk is a forward deployed engineering team. Our engineers join your product, security or defence team and stay until the result is live, whether that's a new platform, an AI system or a hardened stack.",
 };
 
 // The agreed address, phone and hours for each office (28 Nov 2026). The one
@@ -176,6 +176,12 @@ export const footerLinkGroups = [
   },
 ] as const;
 
+// Shown in the footer's bottom bar on every page.
+export const legalLinks = [
+  { label: "Privacy Policy", href: "/privacy-policy" },
+  { label: "Terms and Conditions", href: "/terms-and-conditions" },
+] as const;
+
 export const priorityDomains = [
   "Defence",
   "Cyber security",
@@ -274,6 +280,8 @@ export const staticPageRoutes = [
   "/php2shell",
   "/contact-us",
   "/ai-content-index",
+  "/privacy-policy",
+  "/terms-and-conditions",
 ] as const;
 
 // Plain-text and Markdown files for AI agents. Linked from the AI content

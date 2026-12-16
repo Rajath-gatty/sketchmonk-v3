@@ -83,10 +83,17 @@ export function DomainsSection() {
               Building Systems That Cannot Fail
             </h2>
           </div>
-          <p className="premium-reveal premium-delay-1 max-w-2xl text-lg leading-8 text-[#55555b] lg:pt-12">
-            Engineered systems. Human clarity. Mission critical products built
-            without compromise
-          </p>
+          <div className="premium-reveal premium-delay-1 grid max-w-2xl gap-4 text-lg leading-8 text-[#55555b] lg:pt-12">
+            <p>
+              Engineered systems. Human clarity. Mission critical products built
+              without compromise
+            </p>
+            <p>
+              We don&apos;t deliver projects and walk away. Our engineers sit
+              with yours until it&apos;s in production. Unmatched support over
+              16+ years in action.
+            </p>
+          </div>
         </div>
         <div className="premium-stagger mt-14 grid border border-[#20202c]/16 sm:grid-cols-2 lg:grid-cols-5">
           {domains.map((domain, index) => (

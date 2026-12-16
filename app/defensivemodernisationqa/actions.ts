@@ -101,8 +101,8 @@ export async function submitDefensiveModernisationQuestionnaire(
 
   // Q24: a live or suspected compromise goes to incident response first
   const urgent = isCompromise(answers);
-  const heading = `${urgent ? "URGENT: possible compromise. " : ""}Defensive Modernisation Sprint questionnaire`;
-  const subject = `${urgent ? "URGENT: possible compromise · " : ""}Defensive modernisation questionnaire from ${details.companyName}`;
+  const heading = `${urgent ? "URGENT: possible compromise. " : ""}Defensive Modernization Sprint questionnaire`;
+  const subject = `${urgent ? "URGENT: possible compromise · " : ""}Defensive modernization questionnaire from ${details.companyName}`;
 
   const error = await sendEnquiryMail({
     heading,

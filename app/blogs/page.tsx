@@ -20,9 +20,9 @@ export const revalidate = 300;
 
 export const metadata = pageMetadata({
   path: "/blogs",
-  title: "Sketchmonk Blog | Legacy Modernisation & App Security",
+  title: "Sketchmonk Blog | Legacy Modernization & App Security",
   description:
-    "Sketchmonk articles on legacy PHP modernisation, application security, compliance and engineering software that has to keep running for years.",
+    "Sketchmonk articles on legacy PHP modernization, application security, compliance and engineering software that has to keep running for years.",
 });
 
 export default async function BlogsPage() {

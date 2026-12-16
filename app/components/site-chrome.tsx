@@ -9,6 +9,7 @@ import {
   company,
   displayTelephone,
   footerLinkGroups,
+  legalLinks,
   officeAddressLines,
   officeLocations,
   primaryNav,
@@ -184,6 +185,24 @@ export function SiteFooter() {
             </div>
           ))}
         </div>
+      </div>
+      <div className="site-container mt-10 flex flex-col gap-4 border-t border-white/10 pt-6 sm:flex-row sm:items-center sm:justify-between">
+        <p className="text-xs leading-5 text-zinc-500">
+          &copy; <span suppressHydrationWarning>{new Date().getFullYear()}</span>{" "}
+          {company.legalName}. All rights reserved.
+        </p>
+        <ul className="flex flex-wrap gap-x-6 gap-y-2" aria-label="Legal">
+          {legalLinks.map((link) => (
+            <li key={link.href}>
+              <Link
+                href={link.href}
+                className="interactive-link text-xs leading-5 text-zinc-400 transition hover:text-white"
+              >
+                {link.label}
+              </Link>
+            </li>
+          ))}
+        </ul>
       </div>
     </footer>
   );

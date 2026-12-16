@@ -97,7 +97,7 @@ function writeDraft(draft: Draft | null) {
 // ---------------------------------------------------------------------------
 // Static content
 
-const PAGE_TITLE = "Defensive Modernisation Sprint";
+const PAGE_TITLE = "Defensive Modernization Sprint";
 
 const EMERGENCY_LINES = officeLocations.map((office) => ({
   city: office.locality,
@@ -130,7 +130,7 @@ const NEXT_STEPS = [
   {
     index: "/0.3",
     title: "Sprint scope & initial estimate",
-    body: "A realistic Defensive Modernisation Sprint for your systems, with an initial estimate.",
+    body: "A realistic Defensive Modernization Sprint for your systems, with an initial estimate.",
   },
 ];
 
@@ -291,7 +291,7 @@ export default function DefensiveModernisationQuestionnaire() {
         {/* Form bar */}
         <div className="flex items-center gap-4 border-b border-qa-line pt-5 pb-3">
           <p className={cn(fonts.monoCaps, "flex min-w-0 flex-1 items-center gap-2")}>
-            <span className="hidden shrink-0 text-qa-muted sm:inline">Defensive Modernisation</span>
+            <span className="hidden shrink-0 text-qa-muted sm:inline">Defensive Modernization</span>
             <span aria-hidden className="hidden text-qa-faint sm:inline">
               /
             </span>
@@ -379,10 +379,10 @@ export default function DefensiveModernisationQuestionnaire() {
                         Stage 1 screening · {QUESTION_COUNT} questions · {DURATION}
                       </p>
                       <p className={cn(fonts.body18, "text-qa-muted")}>
-                        Thank you for considering Sketchmonk to secure and modernise your legacy
+                        Thank you for considering Sketchmonk to secure and modernize your legacy
                         systems. This short questionnaire helps our engineering team understand what
                         you run, where it is exposed, and how safely it can be changed. Your answers
-                        let us scope a realistic Defensive Modernisation Sprint and an initial
+                        let us scope a realistic Defensive Modernization Sprint and an initial
                         estimate before a deeper technical discovery call.
                       </p>
                     </div>

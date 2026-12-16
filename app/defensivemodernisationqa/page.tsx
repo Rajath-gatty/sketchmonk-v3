@@ -2,9 +2,9 @@ import type { Metadata } from "next";
 import Questionnaire from "./questionnaire";
 
 export const metadata: Metadata = {
-  title: "Defensive Modernisation Sprint – Technical Screening Questionnaire | Sketchmonk",
+  title: "Defensive Modernization Sprint – Technical Screening Questionnaire | Sketchmonk",
   description:
-    "Tell us what you run, where it is exposed and how safely it can be changed, so Sketchmonk can scope a Defensive Modernisation Sprint and an initial estimate.",
+    "Tell us what you run, where it is exposed and how safely it can be changed, so Sketchmonk can scope a Defensive Modernization Sprint and an initial estimate.",
   alternates: {
     canonical: "/defensivemodernisationqa",
   },

@@ -121,6 +121,10 @@ export default function ContactForm({
         <h2 className="text-3xl font-medium tracking-tight text-[#20202c] dark:text-[#f4f4f1] sm:text-4xl">
           Get In Touch
         </h2>
+        <p className="mt-3 text-base leading-7 text-[#20202c] dark:text-[#f4f4f1]">
+          Tell us the result you need. We&apos;ll propose who from our team
+          works alongside yours.
+        </p>
         <p className="mt-2 text-sm text-[#626268] dark:text-zinc-400">
           Fill up the form and our team will get back to you within 24 Hours
         </p>

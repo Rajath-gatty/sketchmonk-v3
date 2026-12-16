@@ -20,7 +20,7 @@ export const metadata = pageMetadata({
   path: "/about",
   title: "About Sketchmonk | Mission-Critical Product Engineering",
   description:
-    "Founded in 2011 in Bangalore, Sketchmonk is a 25+ person product engineering company serving 300+ clients across serious technology domains.",
+    "Product engineering, Defensive modernization, AI implementation. Forward deployed engineering team for cybersecurity, defence and legacy modernization.",
 });
 
 export default function AboutPage() {
@@ -46,7 +46,7 @@ export default function AboutPage() {
         />
         <PageHero
           eyebrow="About"
-          title="Founded in 2011. Built for serious product work."
+          title="Founded in 2011. A forward deployed engineering team for cybersecurity and defence."
           copy="Sketchmonk is based in Bangalore and brings product strategy, interface design, engineering, and operational support into one focused team."
         />
         <section className="bg-[#e8e8e5] py-24">
@@ -127,22 +127,18 @@ export default function AboutPage() {
             {/* Row 1 */}
             <div className="border-t border-[#20202c]/16 py-16 grid gap-10 lg:grid-cols-[1fr_1.2fr] lg:items-start">
               <h3 className="text-2xl md:text-3xl font-medium leading-tight text-[#20202c]">
-                We make products for human-driven analysis of real-world data
+                We embed with your team
               </h3>
               <div>
                 <p className="text-xl md:text-2xl font-semibold leading-snug text-[#20202c]">
-                  We&apos;re focused on creating the world&apos;s best user
-                  experience for working with data, one that empowers people to
-                  ask and answer complex questions without requiring them to
-                  master querying languages, statistical modeling, or the command
-                  line.
+                  Our engineers join your security, IT or defence team instead
+                  of working from a distance.
                 </p>
                 <div className="mt-8 flex flex-col sm:flex-row sm:items-start gap-6 sm:gap-12">
                   <p className="text-sm leading-relaxed text-[#68686d] max-w-md">
-                    To achieve this, we build platforms for integrating,
-                    managing, and securing data on top of which we layer
-                    applications for fully interactive human-driven,
-                    machine-assisted analysis.
+                    They work in your tools, join your standups and follow your
+                    access rules. Decisions get made with the people who run the
+                    systems, so nothing is lost in a hand-off.
                   </p>
                   <Link
                     href="/solutions"
@@ -158,18 +154,18 @@ export default function AboutPage() {
             {/* Row 2 */}
             <div className="border-t border-[#20202c]/16 py-16 grid gap-10 lg:grid-cols-[1fr_1.2fr] lg:items-start">
               <h3 className="text-2xl md:text-3xl font-medium leading-tight text-[#20202c]">
-                We build our company around mission-driven engineering
+                The people who build it sit with you
               </h3>
               <div>
                 <p className="text-xl md:text-2xl font-semibold leading-snug text-[#20202c]">
-                  We&apos;re engineers, not academics.
+                  The engineers you meet are the engineers who do the work.
                 </p>
                 <div className="mt-8 flex flex-col sm:flex-row sm:items-start gap-6 sm:gap-12">
                   <p className="text-sm leading-relaxed text-[#68686d] max-w-md">
                     A 16-year team of engineers, designers and AI builders who
                     have shipped software for defence and cybersecurity teams.
-                    We modernise old systems, build new products and put AI to
-                    work, securely and without the fluff.
+                    The people who scope your work are the people who build it
+                    alongside your team.
                   </p>
                   <Link
                     href="/about#leaders"
@@ -200,7 +196,9 @@ export default function AboutPage() {
                     optimizing their workflows, and producing operational results
                     in weeks, not years. By establishing a true partnership, we
                     help customers get the most out of our products and
-                    engineering expertise.
+                    engineering expertise. A forward deployed engineering team
+                    that engineers and supports your team to achieve goals
+                    faster.
                   </p>
                   <Link
                     href="/projects"
