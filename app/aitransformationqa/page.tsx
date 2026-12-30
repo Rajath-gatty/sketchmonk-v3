@@ -1,20 +1,13 @@
-import type { Metadata } from "next";
+import { pageMetadata } from "../content/metadata";
 import Questionnaire from "./questionnaire";
 import { isRole } from "./questions";
 
-export const metadata: Metadata = {
-  title: "Agentic Transformation – Technical Screening Questionnaire | Sketchmonk",
+export const metadata = pageMetadata({
+  path: "/aitransformationqa",
+  title: "Agentic Transformation Screening Questionnaire | Sketchmonk",
   description:
     "Tell us how your systems work so Sketchmonk can propose a realistic approach and an initial estimate for bringing AI agents into them.",
-  alternates: {
-    canonical: "/aitransformationqa",
-  },
-  // Shared by direct link with prospects, so kept out of search results
-  robots: {
-    index: false,
-    follow: false,
-  },
-};
+});
 
 export default async function AiTransformationQaPage({
   searchParams,

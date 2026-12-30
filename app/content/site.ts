@@ -272,6 +272,8 @@ export const staticPageRoutes = [
   "/about",
   "/blogs",
   "/php2shell",
+  "/aitransformationqa",
+  "/defensivemodernisationqa",
   "/contact-us",
   "/ai-content-index",
 ] as const;
