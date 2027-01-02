@@ -81,7 +81,7 @@ export const projects: Project[] = [
   {
     slug: "cleanstart",
     client: "Cleanstart",
-    title: "Security orchestration and playbook builder",
+    title: "Software supply chain security platform",
     sector: "Cyber Security",
     summary:
       "Co-built a cybersecurity product with Cleanstart. Engineered for speed, with optimized performance and a clean, intuitive UX.",
